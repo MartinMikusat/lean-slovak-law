@@ -1,0 +1,6 @@
+name = "lean-slovak-law"
+version = "0.1.0"
+defaultTargets = ["SkLaw"]
+
+[[lean_lib]]
+name = "SkLaw"
