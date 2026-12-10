@@ -17,11 +17,13 @@ export const translations = {
 		brandTitle: 'Slovenské právo v Lean 4',
 		brandSub: 'Zbierka zákonov SR · Formálna verifikácia',
 		nav: {
-			notable: 'Nájdené chyby',
-			corpus: 'Prehľad korpusu',
+			overview: 'Prehľad',
+			corpus: 'Korpus',
 			explorer: 'Register chýb',
-			methodology: 'Verifikácia a aktualizácie'
+			methodology: 'Metodológia'
 		},
+		openFullRegister: (n: string) => `Otvoriť celý register (${n} nálezov)`,
+		notableSubtitleCount: (n: string) => `4 vybrané príklady z ${n} nájdených vnútorných chýb`,
 		themeToDark: 'Prepnúť na tmavý režim',
 		themeToLight: 'Prepnúť na svetlý režim',
 		hero: {
@@ -199,11 +201,13 @@ export const translations = {
 		brandTitle: 'Lean Slovak Law',
 		brandSub: 'Zbierka zákonov SR · Formal Verification',
 		nav: {
-			notable: 'Notable Defects',
+			overview: 'Overview',
 			corpus: 'Corpus',
 			explorer: 'Fault Register',
-			methodology: 'Verification & Sync'
+			methodology: 'Methodology'
 		},
+		openFullRegister: (n: string) => `Browse full register (${n} findings)`,
+		notableSubtitleCount: (n: string) => `4 selected examples out of ${n} internal faults`,
 		themeToDark: 'Switch to dark theme',
 		themeToLight: 'Switch to light theme',
 		hero: {
