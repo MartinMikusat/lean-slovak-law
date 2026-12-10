@@ -58,6 +58,7 @@ jobs:
           python3 tools/generate_plain_cross.py
           python3 tools/generate_verify_faults.py
           python3 tools/generate_verify_plain_cross.py
+          python3 tools/generate_verify_cross_top.py
 
       - name: Verify all Lean 4 proofs & audit
         run: |

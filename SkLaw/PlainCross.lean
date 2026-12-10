@@ -100,6 +100,35 @@ namespace SkLaw.PlainCross
 
 def checkPlainCross (lookup : String → String → Option (List Bool) → Bool) (refs : List CrossRefWitness) : List (String × String × String) := refs.filterMap fun r => if lookup r.targetIri r.targetAnchor r.path then none else some (r.site, r.targetIri, r.targetAnchor)
 
+theorem checkPlainCross_passing_resolve
+    {lookup : String → String → Option (List Bool) → Bool} {refs : List CrossRefWitness}
+    {r : CrossRefWitness} (hr : r ∈ refs)
+    (h : (r.site, r.targetIri, r.targetAnchor) ∉ checkPlainCross lookup refs) :
+    lookup r.targetIri r.targetAnchor r.path = true := by
+  cases hc : lookup r.targetIri r.targetAnchor r.path with
+  | true => rfl
+  | false =>
+      exfalso
+      apply h
+      simp only [checkPlainCross, List.mem_filterMap]
+      exact ⟨r, hr, by simp [hc]⟩
+
+theorem checkPlainCross_fault_origin
+    {lookup : String → String → Option (List Bool) → Bool} {refs : List CrossRefWitness}
+    {site tiri tanc : String}
+    (h : (site, tiri, tanc) ∈ checkPlainCross lookup refs) :
+    ∃ r ∈ refs, r.site = site ∧ r.targetIri = tiri ∧
+      r.targetAnchor = tanc ∧ lookup tiri tanc r.path = false := by
+  simp only [checkPlainCross, List.mem_filterMap] at h
+  obtain ⟨r, hr, hfr⟩ := h
+  cases hc : lookup r.targetIri r.targetAnchor r.path with
+  | true => simp [hc] at hfr
+  | false =>
+      simp [hc] at hfr
+      refine ⟨r, hr, hfr.1, hfr.2.1, hfr.2.2, ?_⟩
+      rw [← hfr.2.1, ← hfr.2.2]
+      exact hc
+
 private noncomputable def act_1948_114_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1948/123" => act_1948_123_anchorTree.checkMember tanc p
   | _ => false
