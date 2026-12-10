@@ -41,8 +41,8 @@ def main():
         env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
 
     t0 = time.time()
-    print("[build] Layer 1 & 2: SkLaw.Basic, SkLaw.Index", flush=True)
-    run_lake(["SkLaw.Basic", "SkLaw.Index"], env)
+    print("[build] Layer 1 & 2: SkLaw.Basic, SkLaw.Index, SkLaw.Proofs", flush=True)
+    run_lake(["SkLaw.Basic", "SkLaw.Index", "SkLaw.Proofs"], env)
 
     act_mods = sorted(f"SkLaw.Acts.{p.stem}" for p in Path("SkLaw/Acts").glob("Shard*.lean"))
     batch = max(1, args.jobs)
@@ -62,6 +62,12 @@ def main():
             chunk = cross_mods[i : i + cbatch]
             print(f"[build]   cross {i + 1}..{min(i + cbatch, len(cross_mods))}/{len(cross_mods)} ({time.time()-t0:.0f}s)", flush=True)
             run_lake(chunk, env)
+
+    for extra in ("SkLaw.PlainCross", "SkLaw.VerifyFaults", "SkLaw.AuditAxioms"):
+        extra_path = Path(extra.replace(".", "/") + ".lean")
+        if extra_path.exists():
+            print(f"[build] Layer 5 / Verification: {extra} ({time.time()-t0:.0f}s)", flush=True)
+            run_lake([extra], env)
 
     print("[build] Root module: SkLaw", flush=True)
     run_lake(["SkLaw"], env)
