@@ -732,7 +732,7 @@ def main():
 
     # Write root SkLaw.lean (Cross shards imported after the act shards)
     extra_mods = [
-        m for m in ("SkLaw.PlainCross", "SkLaw.VerifyFaults", "SkLaw.VerifyPlainCross", "SkLaw.VerifyCrossTop", "SkLaw.AuditAxioms")
+        m for m in ("SkLaw.PlainCross", "SkLaw.VerifyFaults", "SkLaw.VerifyPlainCross", "SkLaw.VerifyCrossTop", "SkLaw.VerifyPlainInternalTop", "SkLaw.AuditAxioms")
         if Path(m.replace(".", "/") + ".lean").exists()
     ]
     root_lines = [

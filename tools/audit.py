@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import csv
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -38,6 +39,7 @@ REQUIRED_LEAN_FILES = [
     Path("SkLaw/VerifyFaults.lean"),
     Path("SkLaw/VerifyPlainCross.lean"),
     Path("SkLaw/VerifyCrossTop.lean"),
+    Path("SkLaw/VerifyPlainInternalTop.lean"),
     Path("SkLaw/PlainCross.lean"),
     Path("SkLaw/AuditAxioms.lean"),
 ]
@@ -132,6 +134,7 @@ def theorem_counts() -> dict:
         "SkLaw/VerifyFaults.lean": count_theorems(Path("SkLaw/VerifyFaults.lean")),
         "SkLaw/VerifyPlainCross.lean": count_theorems(Path("SkLaw/VerifyPlainCross.lean")),
         "SkLaw/VerifyCrossTop.lean": count_theorems(Path("SkLaw/VerifyCrossTop.lean")),
+        "SkLaw/VerifyPlainInternalTop.lean": count_theorems(Path("SkLaw/VerifyPlainInternalTop.lean")),
         "SkLaw/PlainCross.lean": count_theorems(Path("SkLaw/PlainCross.lean")),
     }
     acts_dir = Path("SkLaw/Acts")
@@ -271,7 +274,7 @@ def audit_cross_anchor_faults(data_dir: Path, results_dir: Path) -> dict:
     truly_missing = 0
     parser_bug = 0
     checked = 0
-    for r in _evenly_spaced(rows, 30):
+    for r in _evenly_spaced(rows, 50):
         y, n = r["target_iri"].split("/")
         hp = data_dir / "raw" / y / f"{n}.html"
         if not hp.exists():
@@ -414,6 +417,38 @@ def audit_fault_clusters(data_dir: Path, results_dir: Path) -> dict:
             "present_in_raw_html_parser_bug": in_raw_predpis,
         }
 
+    # Deterministic plain-internal spot-verify: 50 rows (seed 42) against raw HTML.
+    plain_path = results_dir / "plain-internal-faults.csv"
+    if plain_path.exists():
+        with plain_path.open(encoding="utf-8") as f:
+            plain_rows = list(csv.DictReader(f))
+        sample = random.Random(42).sample(plain_rows, min(50, len(plain_rows)))
+        checked = 0
+        truly_missing = 0
+        parser_bug = 0
+        for r in sample:
+            iri = r.get("iri", "")
+            target = r.get("target", "")
+            if "/" not in iri or not target:
+                continue
+            y, n = iri.split("/", 1)
+            hp = data_dir / "raw" / y / f"{n}.html"
+            if not hp.exists():
+                continue
+            html = hp.read_text(encoding="utf-8")
+            idx = html.find('id="predpis"')
+            body = html[idx:] if idx != -1 else html
+            checked += 1
+            if f'id="{target}"' in body:
+                parser_bug += 1
+            else:
+                truly_missing += 1
+        report["plain_internal_raw_spot_check"] = {
+            "checked": checked,
+            "truly_missing_from_raw_html": truly_missing,
+            "present_in_raw_html_parser_bug": parser_bug,
+        }
+
     cross = audit_cross_anchor_faults(data_dir, results_dir)
     if cross:
         report["cross-anchor-faults.csv"] = cross["summary"]
@@ -441,6 +476,22 @@ def main():
                 f"{plain_cross_raw.get('false_positive_examples', [])[:3]}"
             )
     clusters = audit_fault_clusters(data_dir, results_dir)
+    spot_errs = []
+    if not ci_mode and (data_dir / "raw").exists():
+        plain_internal_spot = clusters.get("plain_internal_raw_spot_check") or {}
+        if plain_internal_spot.get("present_in_raw_html_parser_bug", 0) > 0:
+            spot_errs.append(
+                "Plain-internal raw-HTML spot check failed: "
+                f"{plain_internal_spot['present_in_raw_html_parser_bug']} present_in_raw_html_parser_bug "
+                f"(target id present in raw HTML) in plain_internal_raw_spot_check: {plain_internal_spot}"
+            )
+        cross_spot = clusters.get("cross_anchor_raw_spot_check") or {}
+        if cross_spot.get("present_in_target_html_parser_bug", 0) > 0:
+            spot_errs.append(
+                "Cross-anchor raw-HTML spot check failed: "
+                f"{cross_spot['present_in_target_html_parser_bug']} present_in_target_html_parser_bug "
+                f"(target id present in raw HTML) in cross_anchor_raw_spot_check: {cross_spot}"
+            )
 
     print("=== LEAN SOUNDNESS GATE ===")
     print("PASS (0 sorry/axiom/native_decide)" if not sound_errs else f"FAIL: {sound_errs}")
@@ -451,6 +502,9 @@ def main():
     for label in (
         "SkLaw/Proofs.lean",
         "SkLaw/VerifyFaults.lean",
+        "SkLaw/VerifyPlainCross.lean",
+        "SkLaw/VerifyCrossTop.lean",
+        "SkLaw/VerifyPlainInternalTop.lean",
         "SkLaw/PlainCross.lean",
         "SkLaw/Acts/Shard*.lean",
         "SkLaw/Cross/Cross*.lean",
@@ -487,8 +541,10 @@ def main():
 
     print("\n=== FAULT CLUSTER & RAW-HTML SPOT AUDIT ===")
     print(json.dumps(clusters, indent=2, ensure_ascii=False))
+    if spot_errs:
+        print(f"FAIL: {spot_errs}")
 
-    if sound_errs or golden_errs or plain_cross_errs:
+    if sound_errs or golden_errs or plain_cross_errs or spot_errs:
         sys.exit(1)
 
 
