@@ -1,4 +1,4 @@
-name: Lean 4 Kernel Verification
+name: Lean 4 & Web Verification
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  verify:
+  verify-lean:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,3 +21,21 @@ jobs:
 
       - name: Run Lean soundness gate & fault audit
         run: python3 tools/audit.py --ci
+
+  verify-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install & build SvelteKit site
+        working-directory: web
+        run: |
+          npm ci
+          npm run check
+          npm run build

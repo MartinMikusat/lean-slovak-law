@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .DS_Store
 *.log
+web/node_modules/
+web/.svelte-kit/
+web/build/
+

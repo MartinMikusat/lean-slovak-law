@@ -54,6 +54,15 @@ A naive `List.get?` lookup over `25,922` statutes inside `by decide` traverses t
 - **Historical-version citations separated:** `148` plain-text citations explicitly qualified with *„v znení účinnom do ...“* are separated from live plain-text faults.
 - **Pre-1993 Czechoslovak federal Collection:** Acts enacted by Czech regional bodies (*Česká národní rada*) prior to 1993 remain marked active in Slov-Lex because Slovakia did not formally repeal them; `results/plain-internal-faults.csv` includes both historical and post-1993 Slovak acts (filterable by year prefix in `iri`).
 
+## Website & Continuous Sync
+
+- **Interactive SvelteKit site (`web/`):** Static dashboard displaying headline kernel-verified metrics, notable defects, corpus charts, longitudinal snapshot history, and a searchable Fault Explorer linking directly to official Slov-Lex acts.
+  - Run locally: `make web-dev` (or `cd web && npm run dev`)
+  - Build static bundle: `make web-build` (outputs to `web/build/`)
+- **Keeping up with future laws:**
+  - Local incremental sync: `make update` (fast check of recent years & expiring versions) or `make update-full` (full refresh of all active acts for amendments/repeals), which re-runs `generate_lean.py`, `lake build`, `audit.py`, updates `results/history.jsonl`, and rebuilds the site.
+  - Automated CI: `.github/workflows/update-law.yml` runs every Monday at 05:00 UTC (plus manual dispatch), verifies all Lean 4 proofs, and commits any legislative changes; `.github/workflows/deploy-web.yml` automatically deploys the updated static site to GitHub Pages.
+
 ## Reproducing
 
 Requirements: **Python 3** (stdlib only, zero third-party packages) and **Lean 4** (`lean-toolchain` = `leanprover/lean4:v4.23.0`).

@@ -1,0 +1,82 @@
+name: Weekly Slov-Lex Law Sync
+
+on:
+  schedule:
+    # Every Monday at 05:00 UTC
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Sync mode (full checks all active acts for amendments/repeals; fast checks recent years)'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - fast
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Slov-Lex raw HTML snapshot
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: slovlex-data-${{ github.run_id }}
+          restore-keys: |
+            slovlex-data-
+
+      - name: Install Lean 4 (elan)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Sync latest Slov-Lex changes
+        id: sync
+        run: |
+          SNAP_DATE=$(date -u +%Y-%m-%d)
+          echo "snapshot_date=$SNAP_DATE" >> "$GITHUB_OUTPUT"
+          MODE="${{ github.event.inputs.mode || 'full' }}"
+          if [ ! -f data/history_index.jsonl ]; then
+            python3 tools/fetch_slovlex.py --mode full --snapshot-date "$SNAP_DATE" --workers 16
+          else
+            python3 tools/sync_slovlex.py --mode "$MODE" --snapshot-date "$SNAP_DATE" --workers 16
+          fi
+
+      - name: Regenerate Lean 4 shards & results
+        run: python3 tools/generate_lean.py --shard-size 40
+
+      - name: Verify all Lean 4 proofs & audit
+        run: |
+          lake build
+          python3 tools/audit.py
+
+      - name: Rebuild SvelteKit static data & verify site
+        run: |
+          python3 tools/build_web_data.py --snapshot-date "${{ steps.sync.outputs.snapshot_date }}"
+          cd web && npm ci && npm run check && npm run build
+
+      - name: Commit and push updated laws & findings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SkLaw.lean SkLaw results web/src/lib/data/summary.json web/static/data/faults.json
+          if git diff --cached --quiet; then
+            echo "No legislative changes detected for ${{ steps.sync.outputs.snapshot_date }}."
+          else
+            git commit -m "chore(law): sync Slov-Lex snapshot ${{ steps.sync.outputs.snapshot_date }}"
+            git push
+          fi

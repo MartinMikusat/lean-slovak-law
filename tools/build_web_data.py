@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""
+Builds enriched static JSON data bundles for the SvelteKit site (`web/src/lib/data/`)
+from `results/*.csv`, `results/counts.json`, and `data/year_catalog.json` (if present),
+and records a longitudinal snapshot entry in `results/history.jsonl`.
+
+Zero external dependencies (Python 3 stdlib only).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+def slovlex_url(iri: str) -> str:
+    y, n = iri.split("/")
+    return f"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/{y}/{n}/"
+
+
+def load_catalog(data_dir: Path) -> dict[str, dict]:
+    p = data_dir / "year_catalog.json"
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def act_meta(catalog: dict[str, dict], iri: str) -> tuple[str, str, str]:
+    m = catalog.get(iri)
+    if m:
+        return m.get("citation", iri), m.get("title", ""), m.get("kind", "other")
+    y, n = iri.split("/")
+    return f"{n}/{y} Z. z.", "", "other"
+
+
+def load_csv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def update_history(results_dir: Path, snapshot_date: str, counts: dict) -> list[dict]:
+    hist_path = results_dir / "history.jsonl"
+    entries: dict[str, dict] = {}
+    if hist_path.exists():
+        for line in hist_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                entries[rec["date"]] = rec
+
+    entries[snapshot_date] = {
+        "date": snapshot_date,
+        "catalog_total_acts": counts.get("catalog_total_acts", 0),
+        "catalog_repealed_acts": counts.get("catalog_repealed_acts", 0),
+        "instruments": counts.get("instruments", 0),
+        "sections": counts.get("sections", 0),
+        "subdivisions": counts.get("subdivisions", 0),
+        "tagged_internal_faults": counts.get("tagged_internal_faults", 0),
+        "tagged_repealed_external_refs": counts.get("tagged_repealed_external_refs", 0),
+        "plain_int_faults": counts.get("plain_int_faults", 0),
+        "duplicate_sections": counts.get("duplicate_sections", 0),
+    }
+
+    ordered = [entries[d] for d in sorted(entries.keys())]
+    hist_path.write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in ordered) + "\n",
+        encoding="utf-8",
+    )
+    return ordered
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data-dir", type=Path, default=Path("data"))
+    ap.add_argument("--results-dir", type=Path, default=Path("results"))
+    ap.add_argument("--out-dir", type=Path, default=Path("web/src/lib/data"))
+    ap.add_argument("--snapshot-date", default=datetime.date.today().isoformat())
+    args = ap.parse_args()
+
+    counts = json.loads((args.results_dir / "counts.json").read_text(encoding="utf-8"))
+    catalog = load_catalog(args.data_dir)
+    history = update_history(args.results_dir, args.snapshot_date, counts)
+
+    int_rows = load_csv(args.results_dir / "internal-faults.csv")
+    dup_rows = load_csv(args.results_dir / "duplicate-sections.csv")
+    plain_int_rows = load_csv(args.results_dir / "plain-internal-faults.csv")
+    plain_ext_rows = load_csv(args.results_dir / "plain-external-faults.csv")
+    rep_ext_rows = load_csv(args.results_dir / "repealed-external-refs.csv")
+
+    # Enrich tagged internal faults
+    internal_faults = []
+    for r in int_rows:
+        cit, title, kind = act_meta(catalog, r["iri"])
+        internal_faults.append({
+            "iri": r["iri"],
+            "year": int(r["iri"].split("/")[0]),
+            "citation": cit,
+            "title": title,
+            "kind": kind,
+            "site": r["site"],
+            "target": r["target"],
+            "url": slovlex_url(r["iri"]),
+        })
+
+    # Enrich duplicate sections
+    duplicate_sections = []
+    for r in dup_rows:
+        cit, title, kind = act_meta(catalog, r["iri"])
+        duplicate_sections.append({
+            "iri": r["iri"],
+            "year": int(r["iri"].split("/")[0]),
+            "citation": cit,
+            "title": title,
+            "kind": kind,
+            "ctx": r["ctx"],
+            "label": r["label"],
+            "id": r["id"],
+            "url": slovlex_url(r["iri"]),
+        })
+
+    # Enrich plain external faults
+    plain_external_faults = []
+    for r in plain_ext_rows:
+        cit, title, kind = act_meta(catalog, r["iri"])
+        plain_external_faults.append({
+            "iri": r["iri"],
+            "year": int(r["iri"].split("/")[0]),
+            "citation": cit,
+            "title": title,
+            "site": r["site"],
+            "target": r["target"],
+            "url": slovlex_url(r["iri"]),
+        })
+
+    # Enrich plain internal faults (compact table + post-1993 count)
+    plain_internal_faults = []
+    post_1993_plain_faults = 0
+    plain_by_iri: Counter[str] = Counter()
+    plain_by_decade: Counter[str] = Counter()
+    for r in plain_int_rows:
+        iri = r["iri"]
+        year = int(iri.split("/")[0])
+        if year >= 1993:
+            post_1993_plain_faults += 1
+        plain_by_iri[iri] += 1
+        plain_by_decade[f"{(year // 10) * 10}s"] += 1
+        cit, title, kind = act_meta(catalog, iri)
+        plain_internal_faults.append({
+            "iri": iri,
+            "year": year,
+            "citation": cit,
+            "title": title[:140],
+            "kind": kind,
+            "site": r["site"],
+            "target": r["target"],
+        })
+
+    # Aggregate repealed external references by target repealed statute
+    rep_target_counts: Counter[str] = Counter()
+    rep_target_citers: dict[str, set[str]] = defaultdict(set)
+    for r in rep_ext_rows:
+        t = r["target_repealed_iri"]
+        rep_target_counts[t] += 1
+        rep_target_citers[t].add(r["iri"])
+
+    repealed_by_target = []
+    for target_iri, cnt in rep_target_counts.most_common():
+        cit, title, kind = act_meta(catalog, target_iri)
+        citers = sorted(rep_target_citers[target_iri])
+        repealed_by_target.append({
+            "iri": target_iri,
+            "year": int(target_iri.split("/")[0]),
+            "citation": cit,
+            "title": title,
+            "kind": kind,
+            "ref_count": cnt,
+            "citing_acts": len(citers),
+            "sample_citers": citers[:5],
+            "url": slovlex_url(target_iri),
+        })
+
+    top_faulty_acts = []
+    for iri, cnt in plain_by_iri.most_common(30):
+        cit, title, kind = act_meta(catalog, iri)
+        top_faulty_acts.append({
+            "iri": iri,
+            "year": int(iri.split("/")[0]),
+            "citation": cit,
+            "title": title,
+            "kind": kind,
+            "fault_count": cnt,
+            "url": slovlex_url(iri),
+        })
+
+    summary = {
+        "snapshot_date": args.snapshot_date,
+        "counts": counts,
+        "post_1993_plain_int_faults": post_1993_plain_faults,
+        "unique_repealed_targets_cited": len(repealed_by_target),
+        "history": history,
+        "plain_by_decade": sorted(plain_by_decade.items()),
+        "top_repealed_targets": repealed_by_target[:25],
+        "top_faulty_acts": top_faulty_acts,
+        "notable_cases": [
+            {
+                "iri": "2005/300",
+                "citation": "300/2005 Z. z.",
+                "name": "Trestný zákon (Criminal Code)",
+                "site": "§ 39 ods. 3 písm. a)",
+                "target": "§ 425 ods. 2",
+                "kind": "Plain-text internal fault",
+                "explanation": "Cites \"neľudskosti podľa § 425 ods. 2\" for extraordinary sentence reduction, but § 425 (Neľudskosť) has no ods. 2 — it is a single unnumbered paragraph.",
+                "url": slovlex_url("2005/300"),
+            },
+            {
+                "iri": "2005/300",
+                "citation": "300/2005 Z. z.",
+                "name": "Trestný zákon (Criminal Code)",
+                "site": "§ 135d ods. 1 písm. a)",
+                "target": "§ 135 ods. 2",
+                "kind": "Plain-text internal fault",
+                "explanation": "The active drug-quantity threshold definition cites \"v § 135 ods. 2\", but § 135 no longer exists in the consolidated Criminal Code after being replaced by § 135a–135d.",
+                "url": slovlex_url("2005/300"),
+            },
+            {
+                "iri": "2005/301",
+                "citation": "301/2005 Z. z.",
+                "name": "Trestný poriadok (Criminal Procedure Code)",
+                "site": "§ 567a ods. 1",
+                "target": "§ 12 ods. 1 písm. b)",
+                "kind": "Tagged internal fault",
+                "explanation": "Carries a broken Slov-Lex hyperlink pointing to #paragraf-12.odsek-1.pismeno-b, which does not exist in the consolidated statute.",
+                "url": slovlex_url("2005/301"),
+            },
+            {
+                "iri": "1976/50",
+                "citation": "50/1976 Zb.",
+                "name": "Stavebný zákon (1976 Building Act)",
+                "site": "526 active references",
+                "target": "Repealed statute",
+                "kind": "Repealed external reference",
+                "explanation": "The most frequently cited repealed statute in live Slovak law, still referenced 526 times across active laws, regulations, and footnotes.",
+                "url": slovlex_url("1976/50"),
+            },
+        ],
+    }
+
+    faults = {
+        "internal_faults": internal_faults,
+        "duplicate_sections": duplicate_sections,
+        "plain_external_faults": plain_external_faults,
+        "plain_internal_faults": plain_internal_faults,
+        "repealed_by_target": repealed_by_target,
+    }
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    static_data_dir = args.out_dir.parent.parent.parent / "static" / "data"
+    static_data_dir.mkdir(parents=True, exist_ok=True)
+    (args.out_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (static_data_dir / "faults.json").write_text(
+        json.dumps(faults, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+    print(
+        f"[web-data] Wrote {args.out_dir}/summary.json and {static_data_dir}/faults.json "
+        f"({len(plain_internal_faults)} plain faults, {len(repealed_by_target)} repealed targets, "
+        f"{len(history)} history snapshots)"
+    )
+
+
+if __name__ == "__main__":
+    main()
