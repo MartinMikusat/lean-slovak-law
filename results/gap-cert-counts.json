@@ -1,0 +1,15 @@
+{
+  "gap_shards": 113,
+  "acts_certified": 960,
+  "unique_anchor_targets_certified": 3569,
+  "unique_external_targets_certified": 49,
+  "total_unique_targets_certified": 3618,
+  "total_gap_theorems": 1876,
+  "by_class_unique_targets": {
+    "tagged_internal": 9,
+    "plain_internal": 2276,
+    "cross_anchor": 1282,
+    "plain_cross": 53,
+    "plain_external": 49
+  }
+}

@@ -1,6 +1,8 @@
 import Lean
 import SkLaw.Basic
 import SkLaw.Proofs
+import SkLaw.GapCert
+import SkLaw.Rules.LabourCode
 import SkLaw.VerifyFaults
 import SkLaw.VerifyPlainCross
 import SkLaw.VerifyPlainCrossLarge1
@@ -8,6 +10,8 @@ import SkLaw.VerifyPlainCrossLarge2
 import SkLaw.VerifyCrossTop
 import SkLaw.VerifyPlainInternalTop
 import SkLaw.VerifyExternalFaults
+import SkLaw.VerifyGaps.Gap000
+import SkLaw.VerifyGaps.External
 import SkLaw.PlainCross
 import SkLaw.Acts.Shard000
 import SkLaw.Cross.Cross000

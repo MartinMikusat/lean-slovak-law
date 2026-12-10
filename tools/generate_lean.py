@@ -731,10 +731,16 @@ def main():
     totals["cross_shards"] = len(cross_mods)
 
     # Write root SkLaw.lean (Cross shards imported after the act shards)
+    gap_mods = sorted(
+        f"SkLaw.VerifyGaps.{p.stem}" for p in Path("SkLaw/VerifyGaps").glob("*.lean")
+    ) if Path("SkLaw/VerifyGaps").exists() else []
+    rule_mods = sorted(
+        f"SkLaw.Rules.{p.stem}" for p in Path("SkLaw/Rules").glob("*.lean")
+    ) if Path("SkLaw/Rules").exists() else []
     extra_mods = [
-        m for m in ("SkLaw.PlainCross", "SkLaw.VerifyFaults", "SkLaw.VerifyPlainCross", "SkLaw.VerifyPlainCrossLarge1", "SkLaw.VerifyPlainCrossLarge2", "SkLaw.VerifyCrossTop", "SkLaw.VerifyPlainInternalTop", "SkLaw.VerifyExternalFaults", "SkLaw.AuditAxioms")
+        m for m in ("SkLaw.GapCert", "SkLaw.PlainCross", "SkLaw.VerifyFaults", "SkLaw.VerifyPlainCross", "SkLaw.VerifyPlainCrossLarge1", "SkLaw.VerifyPlainCrossLarge2", "SkLaw.VerifyCrossTop", "SkLaw.VerifyPlainInternalTop", "SkLaw.VerifyExternalFaults")
         if Path(m.replace(".", "/") + ".lean").exists()
-    ]
+    ] + gap_mods + rule_mods + (["SkLaw.AuditAxioms"] if Path("SkLaw/AuditAxioms.lean").exists() else [])
     root_lines = [
         "import SkLaw.Basic",
         "import SkLaw.Index",

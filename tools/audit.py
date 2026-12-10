@@ -36,6 +36,8 @@ LEAN_TOKEN_RE = re.compile(r"/-|-/|--|\"|\n")
 
 REQUIRED_LEAN_FILES = [
     Path("SkLaw/Proofs.lean"),
+    Path("SkLaw/GapCert.lean"),
+    Path("SkLaw/Rules/LabourCode.lean"),
     Path("SkLaw/VerifyFaults.lean"),
     Path("SkLaw/VerifyPlainCross.lean"),
     Path("SkLaw/VerifyPlainCrossLarge1.lean"),
@@ -43,6 +45,7 @@ REQUIRED_LEAN_FILES = [
     Path("SkLaw/VerifyCrossTop.lean"),
     Path("SkLaw/VerifyPlainInternalTop.lean"),
     Path("SkLaw/VerifyExternalFaults.lean"),
+    Path("SkLaw/VerifyGaps/External.lean"),
     Path("SkLaw/PlainCross.lean"),
     Path("SkLaw/AuditAxioms.lean"),
 ]
@@ -134,6 +137,8 @@ def count_theorems(path: Path) -> int:
 def theorem_counts() -> dict:
     counts = {
         "SkLaw/Proofs.lean": count_theorems(Path("SkLaw/Proofs.lean")),
+        "SkLaw/GapCert.lean": count_theorems(Path("SkLaw/GapCert.lean")),
+        "SkLaw/Rules/LabourCode.lean": count_theorems(Path("SkLaw/Rules/LabourCode.lean")),
         "SkLaw/VerifyFaults.lean": count_theorems(Path("SkLaw/VerifyFaults.lean")),
         "SkLaw/VerifyPlainCross.lean": count_theorems(Path("SkLaw/VerifyPlainCross.lean")),
         "SkLaw/VerifyPlainCrossLarge1.lean": count_theorems(Path("SkLaw/VerifyPlainCrossLarge1.lean")),
@@ -151,6 +156,10 @@ def theorem_counts() -> dict:
     counts["SkLaw/Cross/Cross*.lean"] = sum(
         count_theorems(p) for p in sorted(cross_dir.glob("Cross*.lean"))
     )
+    gaps_dir = Path("SkLaw/VerifyGaps")
+    counts["SkLaw/VerifyGaps/*.lean"] = sum(
+        count_theorems(p) for p in sorted(gaps_dir.glob("*.lean"))
+    ) if gaps_dir.exists() else 0
     counts["total"] = sum(counts.values())
     return counts
 
