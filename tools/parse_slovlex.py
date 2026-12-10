@@ -41,8 +41,16 @@ PLAIN_EXT_ZZ_RE = re.compile(
     r"(?:č\.\s*)(\d{1,4})/(\d{4})\s*Z\.\s*z\.|č\.\s*(\d{1,4})/(\d{4})\s*Zb\.",
 )
 PLAIN_INT_PAR_RE = re.compile(
-    r"§\s*(\d+[a-z]{0,3})(?:\s+ods\.\s*(\d+))?",
+    r"§\s*(\d+[a-z]{0,3})(?:\s+ods\.\s*(\d+))?(?:\s+písm\.\s*([a-z]{1,2})\))?",
 )
+# Constitutional article citations (Arabic numerals only; never Roman "čl. I" amending-article labels)
+PLAIN_INT_CL_RE = re.compile(r"\bčl\.\s*(\d+[a-z]{0,2})(?:\s+ods\.\s*(\d+))?", re.I)
+# Commencement sentences in omnibus acts cite sections of other laws inside amending articles
+COMMENCEMENT_RE = re.compile(
+    r"(?:nadobúda\s+účinnosť|nadobúdajú\s+účinnosť|nabývá\s+účinnosti)",
+    re.I,
+)
+ROMAN_CLANOK_REF_RE = re.compile(r"\b(?:v\s+)?čl\.\s*[IVXLCDM]+\b")
 OTHER_ACT_CONTEXT_RE = re.compile(
     r"(?:osobitn\w+\s+(?:predpis|zákon)|zákona\s+č\.|zákonom\s+č\.|predpisu\s+č\.|"
     r"nariadenia\s+(?:vlády\s+)?č\.|vyhlášky\s+č\.|opatrenia\s+č\.|"
@@ -55,7 +63,10 @@ OTHER_ACT_CONTEXT_RE = re.compile(
     re.I,
 )
 HISTORICAL_VERSION_RE = re.compile(
-    r"v\s+znení\s+(?:účinnom|platnom)\s+(?:do|ku\s+dňu|pred)",
+    r"v\s+znení\s+(?:účinnom|platnom)\s+(?:do|ku\s+dňu|pred)"
+    r"|(?:predpisov|zákona|nariadenia|vyhlášky|ustanovení|ustanovenia)\s+"
+    r"(?:účinn(?:ých|ého|ej|om)|platn(?:ých|ého|ej|om))\s+(?:do|ku\s+dňu|pred)"
+    r"|(?:účinn(?:ých|ého|ej|om)|platn(?:ých|ého|ej|om))\s+do\s+\d{1,2}\.",
     re.I,
 )
 
@@ -89,6 +100,8 @@ class ParsedInstrument:
     plain_int_refs: list[tuple[str, str]] = field(default_factory=list)      # (site, target_anchor)
     historical_int_refs: list[tuple[str, str]] = field(default_factory=list) # citations explicitly "v znení účinnom do ..."
     plain_ext_refs: list[tuple[str, str]] = field(default_factory=list)      # (site, target_iri)
+    cross_anchor_refs: list[tuple[str, str, str]] = field(default_factory=list)  # (site, target_iri, target_anchor)
+    commencement_int_refs: list[tuple[str, str]] = field(default_factory=list)   # § cites inside "nadobúda účinnosť" sentences naming čl. I..
     duplicate_sections: list[tuple[str, str, str]] = field(default_factory=list)  # (ctx, label, id)
     amending_articles_skipped: int = 0
     has_predpis_div: bool = False
@@ -157,6 +170,9 @@ class _SlovLexHTMLParser(HTMLParser):
         self.plain_int_refs: list[tuple[str, str]] = []
         self.historical_int_refs: list[tuple[str, str]] = []
         self.plain_ext_refs: list[tuple[str, str]] = []
+        self.plain_cl_refs: list[tuple[str, str]] = []
+        self.cross_anchor_refs: list[tuple[str, str, str]] = []
+        self.commencement_int_refs: list[tuple[str, str]] = []
 
     def _active_ctx(self) -> str:
         parts = []
@@ -316,6 +332,7 @@ class _SlovLexHTMLParser(HTMLParser):
 
         # Untagged internal § citations (skip if sentence clearly refers to another statute;
         # separate explicit historical-version citations "v znení účinnom do ...")
+        is_commencement = bool(COMMENCEMENT_RE.search(text) and ROMAN_CLANOK_REF_RE.search(text))
         for m in PLAIN_INT_PAR_RE.finditer(text):
             start = max(0, m.start() - 60)
             end = min(len(text), m.end() + 90)
@@ -324,11 +341,32 @@ class _SlovLexHTMLParser(HTMLParser):
                 continue
             par = m.group(1)
             ods = m.group(2)
-            target = f"paragraf-{par}.odsek-{ods}" if ods else f"paragraf-{par}"
+            pism = m.group(3)
+            if ods and pism:
+                target = f"paragraf-{par}.odsek-{ods}.pismeno-{pism}"
+            elif ods:
+                target = f"paragraf-{par}.odsek-{ods}"
+            else:
+                target = f"paragraf-{par}"
             if HISTORICAL_VERSION_RE.search(window):
                 self.historical_int_refs.append((site, target))
+            elif is_commencement:
+                self.commencement_int_refs.append((site, target))
             else:
                 self.plain_int_refs.append((site, target))
+
+        # Untagged constitutional article citations (Arabic numerals only; merged at the end
+        # only for instruments that actually contain ustavnyclanok sections)
+        for m in PLAIN_INT_CL_RE.finditer(text):
+            start = max(0, m.start() - 60)
+            end = min(len(text), m.end() + 90)
+            window = text[start:end]
+            if OTHER_ACT_CONTEXT_RE.search(window) or HISTORICAL_VERSION_RE.search(window):
+                continue
+            cl = m.group(1)
+            ods = m.group(2)
+            target = f"ustavnyclanok-{cl}.odsek-{ods}" if ods else f"ustavnyclanok-{cl}"
+            self.plain_cl_refs.append((site, target))
 
     def handle_endtag(self, tag: str):
         if tag == "a" and self.in_a:
@@ -357,6 +395,10 @@ class _SlovLexHTMLParser(HTMLParser):
                             self.external_footnote_refs.append((site, target_iri))
                         else:
                             self.external_refs.append((site, target_iri))
+                        if "#" in href:
+                            fragment = href.split("#", 1)[1].strip()
+                            if fragment:
+                                self.cross_anchor_refs.append((site, target_iri, fragment))
                     else:
                         self.non_zz_refs.append((site, href))
             return
@@ -442,6 +484,10 @@ def parse_instrument_html(
     p.feed(html_slice)
     p.close()
 
+    # Constitutional-article plain citations only apply to instruments that have ustavnyclanok sections
+    if any(s.id.startswith("ustavnyclanok-") for s in p.sections):
+        p.plain_int_refs.extend(p.plain_cl_refs)
+
     # Detect duplicate (ctx, label) within the same instrument
     seen: set[tuple[str, str]] = set()
     dups: list[tuple[str, str, str]] = []
@@ -470,6 +516,8 @@ def parse_instrument_html(
         plain_int_refs=p.plain_int_refs,
         historical_int_refs=p.historical_int_refs,
         plain_ext_refs=p.plain_ext_refs,
+        cross_anchor_refs=p.cross_anchor_refs,
+        commencement_int_refs=p.commencement_int_refs,
         duplicate_sections=dups,
         amending_articles_skipped=p.amending_articles_skipped,
         has_predpis_div=p.has_predpis,

@@ -1,1 +1,1 @@
-{"date": "2026-12-10", "catalog_total_acts": 25922, "catalog_repealed_acts": 8545, "instruments": 4885, "sections": 71399, "subdivisions": 469101, "tagged_internal_faults": 9, "tagged_repealed_external_refs": 17137, "plain_int_faults": 2949, "duplicate_sections": 19}
+{"date": "2026-12-10", "catalog_total_acts": 25922, "catalog_repealed_acts": 8545, "instruments": 4865, "sections": 71354, "subdivisions": 468654, "tagged_internal_faults": 9, "tagged_repealed_external_refs": 16849, "plain_int_faults": 2912, "duplicate_sections": 19, "cross_anchor_faults": 1968}

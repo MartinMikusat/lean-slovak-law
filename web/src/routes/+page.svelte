@@ -11,9 +11,13 @@
 		c.tagged_footnote_refs +
 		c.tagged_external_refs +
 		c.tagged_external_footnote_refs +
-		c.plain_int_refs;
-	const totalTheorems = c.instruments * 5;
+		c.plain_int_refs +
+		c.cross_anchor_refs +
+		c.plain_ext_refs;
+	// 7 per-act theorems plus 1 cross-statute theorem per citing act with active fragment links
+	const totalTheorems = c.instruments * 7 + (c.cross_theorems ?? 0);
 	const totalInternalFaults = c.tagged_internal_faults + c.plain_int_faults;
+	const totalBrokenRefs = totalInternalFaults + c.cross_anchor_faults;
 </script>
 
 <svelte:head>
@@ -56,15 +60,16 @@
 			<div class="ledger-val num">{appState.fmt(totalKernelRefs)}</div>
 			<div class="ledger-label">{t.kpi.refs}</div>
 			<div class="ledger-sub">
-				{t.kpi.refsSub(appState.fmt(c.shards), appState.fmt(totalTheorems))}
+				{t.kpi.refsSub(appState.fmt(c.shards + c.cross_shards), appState.fmt(totalTheorems))}
 			</div>
 		</a>
 		<a href="{base}/register" class="ledger-cell">
-			<div class="ledger-val num bad">{appState.fmt(totalInternalFaults)}</div>
+			<div class="ledger-val num bad">{appState.fmt(totalBrokenRefs)}</div>
 			<div class="ledger-label">{t.kpi.dangling}</div>
 			<div class="ledger-sub">
 				{t.kpi.danglingSub(
 					appState.fmt(c.tagged_internal_faults),
+					appState.fmt(c.cross_anchor_faults),
 					appState.fmt(summary.post_1993_plain_int_faults)
 				)}
 			</div>
@@ -88,7 +93,7 @@
 				{t.notableSubtitleCount(appState.fmt(totalInternalFaults))}
 			</p>
 			<a href="{base}/register" class="cta-link">
-				{t.openFullRegister(appState.fmt(totalInternalFaults + c.tagged_repealed_external_refs))}
+				{t.openFullRegister(appState.fmt(totalBrokenRefs + c.tagged_repealed_external_refs))}
 				<svg
 					width="14"
 					height="14"

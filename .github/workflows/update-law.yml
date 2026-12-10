@@ -57,7 +57,7 @@ jobs:
 
       - name: Verify all Lean 4 proofs & audit
         run: |
-          lake build
+          python3 tools/build_lean.py --jobs 2 --cross-jobs 1
           python3 tools/audit.py
 
       - name: Rebuild SvelteKit static data & verify site

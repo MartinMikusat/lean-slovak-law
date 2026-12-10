@@ -17,7 +17,7 @@ jobs:
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
       - name: Build and verify all Lean 4 proofs
-        run: lake build
+        run: python3 tools/build_lean.py --jobs 2 --cross-jobs 1
 
       - name: Run Lean soundness gate & fault audit
         run: python3 tools/audit.py --ci

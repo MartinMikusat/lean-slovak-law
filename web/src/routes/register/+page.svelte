@@ -5,7 +5,13 @@
 	import { translations } from '$lib/i18n';
 	import { appState, slovlexUrl } from '$lib/state.svelte';
 
-	type TabKey = 'plain_internal' | 'internal' | 'repealed' | 'duplicates' | 'plain_external';
+	type TabKey =
+		| 'cross_anchor'
+		| 'plain_internal'
+		| 'internal'
+		| 'repealed'
+		| 'duplicates'
+		| 'plain_external';
 	type EraFilter = 'post1993' | 'all' | 'pre1993';
 
 	interface InternalFault {
@@ -63,18 +69,33 @@
 		url: string;
 	}
 
+	interface CrossAnchorFault {
+		iri: string;
+		year: number;
+		citation: string;
+		title: string;
+		site: string;
+		target_iri: string;
+		target_citation: string;
+		target_title: string;
+		target_anchor: string;
+		url: string;
+		target_url: string;
+	}
+
 	interface FaultsBundle {
 		internal_faults: InternalFault[];
 		duplicate_sections: DuplicateSection[];
 		plain_external_faults: PlainExternalFault[];
 		plain_internal_faults: PlainInternalFault[];
+		cross_anchor_faults: CrossAnchorFault[];
 		repealed_by_target: RepealedTarget[];
 	}
 
 	const t = $derived(translations[appState.lang]);
 	const c = summary.counts;
 
-	let activeTab = $state<TabKey>('plain_internal');
+	let activeTab = $state<TabKey>('cross_anchor');
 	let eraFilter = $state<EraFilter>('post1993');
 	let search = $state('');
 	let pageNum = $state(1);
@@ -165,7 +186,33 @@
 		);
 	});
 
+	const crossPost1993Count = $derived.by(() => {
+		if (!faults) return 0;
+		return (faults.cross_anchor_faults ?? []).filter((r) => r.year >= 1993).length;
+	});
+
+	const filteredCrossAnchor = $derived.by(() => {
+		if (!faults) return [];
+		const rows = faults.cross_anchor_faults ?? [];
+		return rows.filter((r) => {
+			if (eraFilter === 'post1993' && r.year < 1993) return false;
+			if (eraFilter === 'pre1993' && r.year >= 1993) return false;
+			if (!q) return true;
+			return (
+				r.iri.includes(q) ||
+				r.citation.toLowerCase().includes(q) ||
+				r.title.toLowerCase().includes(q) ||
+				r.target_iri.includes(q) ||
+				r.target_citation.toLowerCase().includes(q) ||
+				r.target_title.toLowerCase().includes(q) ||
+				r.site.toLowerCase().includes(q) ||
+				r.target_anchor.toLowerCase().includes(q)
+			);
+		});
+	});
+
 	const activeRowCount = $derived.by(() => {
+		if (activeTab === 'cross_anchor') return filteredCrossAnchor.length;
 		if (activeTab === 'internal') return filteredInternal.length;
 		if (activeTab === 'plain_internal') return filteredPlainInternal.length;
 		if (activeTab === 'repealed') return filteredRepealed.length;
@@ -190,6 +237,17 @@
 	</div>
 
 	<div class="tabs-bar" role="tablist">
+		<button
+			type="button"
+			role="tab"
+			aria-selected={activeTab === 'cross_anchor'}
+			class="tab"
+			class:active={activeTab === 'cross_anchor'}
+			onclick={() => setTab('cross_anchor')}
+		>
+			{t.explorer.tabs.cross_anchor}
+			<span class="tab-n mono">{appState.fmt(c.cross_anchor_faults)}</span>
+		</button>
 		<button
 			type="button"
 			role="tab"
@@ -272,7 +330,9 @@
 			/>
 		</div>
 
-		{#if activeTab === 'plain_internal'}
+		{#if activeTab === 'plain_internal' || activeTab === 'cross_anchor'}
+			{@const postCount = activeTab === 'cross_anchor' ? crossPost1993Count : summary.post_1993_plain_int_faults}
+			{@const allCount = activeTab === 'cross_anchor' ? c.cross_anchor_faults : c.plain_int_faults}
 			<div class="era-group" role="group">
 				<button
 					type="button"
@@ -283,7 +343,7 @@
 						pageNum = 1;
 					}}
 				>
-					{t.explorer.era.post1993(appState.fmt(summary.post_1993_plain_int_faults))}
+					{t.explorer.era.post1993(appState.fmt(postCount))}
 				</button>
 				<button
 					type="button"
@@ -294,7 +354,7 @@
 						pageNum = 1;
 					}}
 				>
-					{t.explorer.era.all(appState.fmt(c.plain_int_faults))}
+					{t.explorer.era.all(appState.fmt(allCount))}
 				</button>
 				<button
 					type="button"
@@ -318,6 +378,33 @@
 			<div class="empty">{t.explorer.loading}</div>
 		{:else if activeRowCount === 0}
 			<div class="empty">{t.explorer.empty(search)}</div>
+		{:else if activeTab === 'cross_anchor'}
+			<table class="data-table">
+				<thead>
+					<tr>
+						<th>{t.explorer.cols.citingStatute}</th>
+						<th>{t.explorer.cols.title}</th>
+						<th>{t.explorer.cols.site}</th>
+						<th>{t.explorer.cols.targetStatute}</th>
+						<th>{t.explorer.cols.missingAnchor}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each filteredCrossAnchor.slice(sliceStart, sliceEnd) as r}
+						<tr>
+							<td class="mono nowrap">
+								<a href={r.url} target="_blank" rel="noreferrer">{r.citation}</a>
+							</td>
+							<td class="title-cell">{r.title}</td>
+							<td class="mono">{appState.formatAnchor(r.site)}</td>
+							<td class="mono nowrap">
+								<a href={r.target_url} target="_blank" rel="noreferrer">{r.target_citation}</a>
+							</td>
+							<td class="mono bad">{appState.formatAnchor(r.target_anchor)}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
 		{:else if activeTab === 'internal'}
 			<table class="data-table">
 				<thead>

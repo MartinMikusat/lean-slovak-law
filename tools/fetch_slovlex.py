@@ -149,7 +149,7 @@ def classify_title(title: str) -> tuple[str, bool]:
         )
         and re.search(
             r"(?:,\s*|\s+)(?:ktor(?:ým|ou|é|í)|kter(?:ým|ou|é|í)|jímž|jíž|jimiž)\s+(?:sa|se)\s+"
-            r"(?:mení|mění|dopĺňa|doplňuje|zrušuje|zrušují|menia|mění|dopĺňajú|doplňují|novelizuje)",
+            r"(?:mení|mění|dopĺňa|doplňuje|zrušuje|zrušujú|zrušují|menia|mění|dopĺňajú|doplňují|novelizuje)",
             tl[:360],
         )
     )

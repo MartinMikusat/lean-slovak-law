@@ -92,6 +92,16 @@
 								<td class="right mono bad">{appState.fmt(c.plain_int_faults)}</td>
 							</tr>
 							<tr>
+								<td>{t.corpus.matrixRows.crossAnchor}</td>
+								<td class="right mono">{appState.fmt(c.cross_anchor_refs)}</td>
+								<td class="right mono bad">{appState.fmt(c.cross_anchor_faults)}</td>
+							</tr>
+							<tr>
+								<td>{t.corpus.matrixRows.plainExt}</td>
+								<td class="right mono">{appState.fmt(c.plain_ext_refs)}</td>
+								<td class="right mono warn">{appState.fmt(c.plain_ext_faults)}</td>
+							</tr>
+							<tr>
 								<td>{t.corpus.matrixRows.dups}</td>
 								<td class="right mono">{appState.fmt(c.sections)}</td>
 								<td class="right mono warn">{appState.fmt(c.duplicate_sections)}</td>
@@ -136,6 +146,38 @@
 					{/each}
 				</div>
 			</div>
+
+			{#if summary.cross_anchor_faults_by_target?.length}
+				<div class="cross-block">
+					<h3>{t.corpus.crossTitle}</h3>
+					<p class="muted small-note">
+						{t.corpus.crossDesc(appState.fmt(c.cross_anchor_faults))}
+						{t.kpi.crossSub(appState.fmt(c.cross_anchor_refs), appState.fmt(c.cross_anchor_faults))}.
+					</p>
+					<table class="ledger-table">
+						<thead>
+							<tr>
+								<th>{t.corpus.crossColTarget}</th>
+								<th>{t.explorer.cols.title}</th>
+								<th class="right">{t.corpus.crossColFaults}</th>
+								<th class="right">{t.corpus.crossColCiting}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each summary.cross_anchor_faults_by_target.slice(0, 10) as r}
+								<tr>
+									<td class="mono nowrap">
+										<a href={r.url} target="_blank" rel="noreferrer">{r.citation}</a>
+									</td>
+									<td class="title-cell">{r.title}</td>
+									<td class="right mono bad">{appState.fmt(r.fault_count)}</td>
+									<td class="right mono">{appState.fmt(r.citing_acts)}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
 		</div>
 	</div>
 </section>
@@ -182,6 +224,16 @@
 	.decade-block {
 		padding-top: 32px;
 		border-top: 1px solid var(--rule);
+	}
+	.cross-block {
+		padding-top: 32px;
+		border-top: 1px solid var(--rule);
+	}
+	.cross-block .small-note {
+		margin-bottom: 16px;
+	}
+	.cross-block .title-cell {
+		color: var(--ink-muted);
 	}
 	.decade-head {
 		display: flex;

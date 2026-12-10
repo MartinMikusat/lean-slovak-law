@@ -64,6 +64,7 @@ def update_history(results_dir: Path, snapshot_date: str, counts: dict) -> list[
         "tagged_repealed_external_refs": counts.get("tagged_repealed_external_refs", 0),
         "plain_int_faults": counts.get("plain_int_faults", 0),
         "duplicate_sections": counts.get("duplicate_sections", 0),
+        "cross_anchor_faults": counts.get("cross_anchor_faults", 0),
     }
 
     ordered = [entries[d] for d in sorted(entries.keys())]
@@ -91,6 +92,7 @@ def main():
     plain_int_rows = load_csv(args.results_dir / "plain-internal-faults.csv")
     plain_ext_rows = load_csv(args.results_dir / "plain-external-faults.csv")
     rep_ext_rows = load_csv(args.results_dir / "repealed-external-refs.csv")
+    cross_anchor_rows = load_csv(args.results_dir / "cross-anchor-faults.csv")
 
     # Enrich tagged internal faults
     internal_faults = []
@@ -160,6 +162,43 @@ def main():
             "target": r["target"],
         })
 
+    # Enrich cross-statute anchor faults (link to an existing act, but the #anchor is missing there)
+    cross_anchor_faults = []
+    cross_by_target: Counter[str] = Counter()
+    cross_target_citers: dict[str, set[str]] = defaultdict(set)
+    for r in cross_anchor_rows:
+        iri = r["iri"]
+        target_iri = r["target_iri"]
+        cit, title, _kind = act_meta(catalog, iri)
+        t_cit, t_title, _t_kind = act_meta(catalog, target_iri)
+        cross_by_target[target_iri] += 1
+        cross_target_citers[target_iri].add(iri)
+        cross_anchor_faults.append({
+            "iri": iri,
+            "year": int(iri.split("/")[0]),
+            "citation": cit,
+            "title": title,
+            "site": r["site"],
+            "target_iri": target_iri,
+            "target_citation": t_cit,
+            "target_title": t_title,
+            "target_anchor": r["target_anchor"],
+            "url": slovlex_url(iri),
+            "target_url": slovlex_url(target_iri),
+        })
+
+    cross_anchor_faults_by_target = []
+    for target_iri, cnt in cross_by_target.most_common(20):
+        t_cit, t_title, _t_kind = act_meta(catalog, target_iri)
+        cross_anchor_faults_by_target.append({
+            "iri": target_iri,
+            "citation": t_cit,
+            "title": t_title,
+            "fault_count": cnt,
+            "citing_acts": len(cross_target_citers[target_iri]),
+            "url": slovlex_url(target_iri),
+        })
+
     # Aggregate repealed external references by target repealed statute
     rep_target_counts: Counter[str] = Counter()
     rep_target_citers: dict[str, set[str]] = defaultdict(set)
@@ -206,6 +245,7 @@ def main():
         "plain_by_decade": sorted(plain_by_decade.items()),
         "top_repealed_targets": repealed_by_target[:25],
         "top_faulty_acts": top_faulty_acts,
+        "cross_anchor_faults_by_target": cross_anchor_faults_by_target,
         "notable_cases": [
             {
                 "iri": "2005/300",
@@ -256,6 +296,7 @@ def main():
         "plain_external_faults": plain_external_faults,
         "plain_internal_faults": plain_internal_faults,
         "repealed_by_target": repealed_by_target,
+        "cross_anchor_faults": cross_anchor_faults,
     }
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -269,7 +310,8 @@ def main():
     )
     print(
         f"[web-data] Wrote {args.out_dir}/summary.json and {static_data_dir}/faults.json "
-        f"({len(plain_internal_faults)} plain faults, {len(repealed_by_target)} repealed targets, "
+        f"({len(plain_internal_faults)} plain faults, {len(cross_anchor_faults)} cross-anchor faults, "
+        f"{len(repealed_by_target)} repealed targets, "
         f"{len(history)} history snapshots)"
     )
 

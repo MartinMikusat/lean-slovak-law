@@ -3,18 +3,26 @@
 Generates Lean 4 structural data and kernel-checked `by decide` reference theorems
 from parsed Slov-Lex HTML instruments, plus machine-readable CSV/JSON reports.
 
-Architecture:
-- `SkLaw/Index.lean`: balanced `IdxTree String` of all Zbierka zákonov IRIs
-  (chunked into <=256-leaf subtrees so Lean elaboration stays shallow & fast)
-  and all repealed IRIs.
-- `SkLaw/Acts/ShardNNN.lean`: sharded Lean modules, each containing ~20–40 instruments
-  with four kernel-checked `by decide` theorems per instrument:
-    1. `internal_faults_eq`   : exact list of dangling internal anchor references
-    2. `footnote_faults_eq`   : exact list of dangling footnote references
-    3. `external_faults_eq`   : exact list of external ZZ references absent from the Collection index
-    4. `repealed_ext_verified`: proof that every claimed repealed external reference is in `repealedActsTree`
-- `SkLaw.lean`: root module importing `Basic`, `Index`, and all shards.
+Architecture (4 layers):
+- `SkLaw/Index.lean`: balanced `BST` trees (`allActsTree`, `repealedActsTree`)
+  of all Zbierka zákonov IRIs and all repealed IRIs, chunked so Lean
+  elaboration stays shallow, plus kernel-checked sortedness proofs.
+- `SkLaw/Acts/ShardNNN.lean`: sharded Lean modules, each containing ~20-40
+  instruments as `noncomputable def ... : Instr` with nine kernel-checked
+  `by decide` theorems per instrument (anchor/footnote tree sortedness,
+  internal/plain-internal/footnote/external/plain-external faults, the
+  repealed-external check, and duplicate sections).
+- `SkLaw/Cross/CrossNNN.lean`: cross-statute anchor checks. Each shard
+  imports the act shards it cites or references, defines a local
+  `lookupCross` over the target instruments' `anchorTree`s, and proves the
+  exact `crossAnchorFaults` list per citing instrument by `decide`.
+- `SkLaw.lean`: root module importing `Basic`, `Index`, all act shards,
+  then all cross shards.
 - `results/`: machine-readable CSV fault tables + `counts.json`.
+
+All large definitions are `noncomputable` (never attribute-forced outlines): this skips
+C code generation for the huge terms while `by decide` proofs remain fully
+kernel-checked.
 """
 
 from __future__ import annotations
@@ -28,6 +36,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from parse_slovlex import ParsedInstrument, parse_instrument_html
+
+
+def write_if_changed(path: Path, text: str) -> None:
+    """Write `text` only if `path` does not exist or its content differs (preserves Lake .olean cache)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
+    path.write_text(text, encoding="utf-8")
 
 
 def lean_str(s: str) -> str:
@@ -44,8 +60,9 @@ def lean_str(s: str) -> str:
 
 def build_tree_and_paths(items: list[str]) -> tuple[object, dict[str, list[bool]]]:
     """
-    Build a balanced binary tree structure and exact bit-path map for O(log N) Lean lookup.
-    Node representation: None (empty), str (leaf), or (left, right).
+    Build a balanced `IdxTree String` and exact bit-path map for O(log N) Lean lookup
+    using ONLY `String.beq` (no `String.lt` in the kernel).
+    Node representation: `None` (empty), `str` (leaf), or `(left, right)`.
     """
     uniq = sorted(set(items))
     paths: dict[str, list[bool]] = {}
@@ -75,10 +92,11 @@ def render_tree_inline(node) -> str:
     return f"(.node {render_tree_inline(left)} {render_tree_inline(right)})"
 
 
-def render_chunked_tree(name: str, node, max_inline_depth: int = 7) -> list[str]:
+def render_chunked_tree(name: str, node, max_inline_depth: int = 6) -> list[str]:
     """
-    Emit a large `IdxTree String` by splitting subtrees at `max_inline_depth` into
-    helper `private def` chunks so Lean never hits recursion/expression depth limits.
+    Emit a large `IdxTree String` by splitting subtrees deeper than `max_inline_depth`
+    into `private noncomputable def` chunks so Lean never hits recursion depth limits
+    and skips C code generation for huge data terms.
     """
     lines: list[str] = []
     chunk_counter = [0]
@@ -92,7 +110,7 @@ def render_chunked_tree(name: str, node, max_inline_depth: int = 7) -> list[str]
         if n is None:
             return ".empty"
         if isinstance(n, str):
-            return f".leaf {lean_str(n)}"
+            return f"(.leaf {lean_str(n)})"
         if tree_depth(n) <= max_inline_depth:
             return render_tree_inline(n)
         left_expr = emit(n[0])
@@ -100,11 +118,13 @@ def render_chunked_tree(name: str, node, max_inline_depth: int = 7) -> list[str]
         cid = chunk_counter[0]
         chunk_counter[0] += 1
         cname = f"{name}_c{cid}"
-        lines.append(f"@[noinline] private def {cname} : IdxTree String := .node {left_expr} {right_expr}")
+        lines.append(
+            f"private noncomputable def {cname} : IdxTree String := .node {left_expr} {right_expr}"
+        )
         return cname
 
     root_expr = emit(node)
-    lines.append(f"@[noinline] def {name} : IdxTree String := {root_expr}")
+    lines.append(f"noncomputable def {name} : IdxTree String := {root_expr}")
     return lines
 
 
@@ -117,24 +137,38 @@ def render_chunked_list(name: str, elem_type: str, items: list[str], chunk_size:
     for i in range(0, len(items), chunk_size):
         pname = f"{name}_p{i // chunk_size}"
         part_names.append(pname)
-        lines.append(f"@[noinline] private def {pname} : List {elem_type} := [" + ", ".join(items[i:i + chunk_size]) + "]")
+        lines.append(f"private noncomputable def {pname} : List {elem_type} := [" + ", ".join(items[i:i + chunk_size]) + "]")
     return lines, " ++ ".join(part_names)
 
 
-def render_bool_list(bits: list[bool]) -> str:
+def render_opt_path(bits: list[bool] | None) -> str:
+    if bits is None:
+        return "none"
     if not bits:
-        return "[]"
-    return "[" + ", ".join("true" if b else "false" for b in bits) + "]"
+        return "some []"
+    return "some [" + ", ".join("true" if b else "false" for b in bits) + "]"
 
 
-def render_ref_witness(site: str, target: str, path: list[bool]) -> str:
-    return f"⟨{lean_str(site)}, {lean_str(target)}, {render_bool_list(path)}⟩"
+def render_ref(site: str, target: str, path: list[bool] | None) -> str:
+    """Render a `RefWitness` as `⟨site, target, some path | none⟩`."""
+    return f"⟨{lean_str(site)}, {lean_str(target)}, {render_opt_path(path)}⟩"
+
+
+def render_cross_ref(site: str, target_iri: str, target_anchor: str, path: list[bool] | None) -> str:
+    """Render a `CrossRefWitness` as `⟨site, targetIri, targetAnchor, some path | none⟩`."""
+    return f"⟨{lean_str(site)}, {lean_str(target_iri)}, {lean_str(target_anchor)}, {render_opt_path(path)}⟩"
 
 
 def render_pair_list(pairs: list[tuple[str, str]]) -> str:
     if not pairs:
         return "[]"
     return "[" + ", ".join(f"({lean_str(a)}, {lean_str(b)})" for a, b in pairs) + "]"
+
+
+def render_triple_list(triples: list[tuple[str, str, str]]) -> str:
+    if not triples:
+        return "[]"
+    return "[" + ", ".join(f"({lean_str(a)}, {lean_str(b)}, {lean_str(c)})" for a, b, c in triples) + "]"
 
 
 def iri_to_ident(iri: str) -> str:
@@ -147,6 +181,7 @@ def generate_index_lean(
     all_iris: list[str],
     repealed_iris: list[str],
 ) -> tuple[dict[str, list[bool]], dict[str, list[bool]]]:
+    """Emit `SkLaw/Index.lean`; return the path maps of both trees."""
     all_tree, all_paths = build_tree_and_paths(all_iris)
     rep_tree, rep_paths = build_tree_and_paths(repealed_iris)
 
@@ -168,8 +203,7 @@ def generate_index_lean(
     lines.append("end SkLaw")
     lines.append("")
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines), encoding="utf-8")
+    write_if_changed(out_path, "\n".join(lines))
     return all_paths, rep_paths
 
 
@@ -178,8 +212,10 @@ def generate_shard_lean(
     instruments: list[ParsedInstrument],
     all_paths: dict[str, list[bool]],
     rep_paths: dict[str, list[bool]],
+    anchor_trees_by_iri: dict[str, tuple[object, dict[str, list[bool]]]],
+    active_formalized_iris: set[str],
     out_dir: Path,
-) -> tuple[str, dict]:
+) -> tuple[str, dict, dict[str, str]]:
     mod_name = f"SkLaw.Acts.Shard{shard_idx:03d}"
     out_file = out_dir / f"Shard{shard_idx:03d}.lean"
 
@@ -190,6 +226,7 @@ def generate_shard_lean(
         f"/-! Generated shard {shard_idx:03d} ({len(instruments)} instruments). Do not edit by hand. -/",
         "",
         "set_option maxRecDepth 16384",
+        "set_option maxHeartbeats 1000000",
         "",
         "namespace SkLaw",
         "",
@@ -218,61 +255,34 @@ def generate_shard_lean(
         "historical_int_refs": 0,
         "plain_ext_refs": 0,
         "plain_ext_faults": [],
+        "cross_anchor_refs": [],
+        "commencement_int_refs": 0,
     }
+
+    iri_to_shard_mod: dict[str, str] = {}
 
     for inst in instruments:
         ident = iri_to_ident(inst.iri)
-        anchor_tree, anchor_paths = build_tree_and_paths(inst.anchors)
+        iri_to_shard_mod[inst.iri] = mod_name
+        anchor_tree, anchor_paths = anchor_trees_by_iri[inst.iri]
         fn_tree, fn_paths = build_tree_and_paths(inst.footnotes)
 
-        # Build witnessed lists & expected fault lists
-        int_witnesses = []
-        int_faults = []
-        for site, target in inst.internal_refs:
-            p = anchor_paths.get(target)
-            if p is not None:
-                int_witnesses.append((site, target, p))
-            else:
-                int_witnesses.append((site, target, []))
-                int_faults.append((site, target))
-
-        plain_int_witnesses = []
-        plain_int_faults = []
-        for site, target in inst.plain_int_refs:
-            p = anchor_paths.get(target)
-            if p is not None:
-                plain_int_witnesses.append((site, target, p))
-            else:
-                plain_int_witnesses.append((site, target, []))
-                plain_int_faults.append((site, target))
-
-        fn_witnesses = []
-        fn_faults = []
-        for site, target in inst.footnote_refs:
-            p = fn_paths.get(target)
-            if p is not None:
-                fn_witnesses.append((site, target, p))
-            else:
-                fn_witnesses.append((site, target, []))
-                fn_faults.append((site, target))
+        int_faults = [(s, t) for s, t in inst.internal_refs if t not in anchor_paths]
+        plain_int_faults = [(s, t) for s, t in inst.plain_int_refs if t not in anchor_paths]
+        fn_faults = [(s, t) for s, t in inst.footnote_refs if t not in fn_paths]
 
         all_ext = inst.external_refs + inst.external_footnote_refs
-        ext_witnesses = []
-        ext_faults = []
-        rep_ext_witnesses = []
-        for site, target in all_ext:
-            p = all_paths.get(target)
-            if p is not None:
-                ext_witnesses.append((site, target, p))
-                rp = rep_paths.get(target)
-                if rp is not None:
-                    rep_ext_witnesses.append((site, target, rp))
-                    shard_stats["repealed_ext_refs"].append((inst.iri, site, target))
-            else:
-                ext_witnesses.append((site, target, []))
-                ext_faults.append((site, target))
+        ext_faults = [(s, t) for s, t in all_ext if t not in all_paths]
+        plain_ext_faults = [(s, t) for s, t in inst.plain_ext_refs if t not in all_paths]
+        rep_ext_refs = [(s, t) for s, t in all_ext if t in rep_paths]
+        for s, t in rep_ext_refs:
+            shard_stats["repealed_ext_refs"].append((inst.iri, s, t))
 
-        # Emit anchorTree and footnoteTree for this instrument (chunked if large)
+        active_cross_refs = [
+            (s, ti, ta) for s, ti, ta in inst.cross_anchor_refs if ti in active_formalized_iris
+        ]
+        dup_pairs = [(ctx, label) for ctx, label, _id in inst.duplicate_sections]
+
         lines.extend(render_chunked_tree(f"{ident}_anchorTree", anchor_tree, max_inline_depth=6))
         lines.extend(render_chunked_tree(f"{ident}_footnoteTree", fn_tree, max_inline_depth=6))
 
@@ -286,28 +296,39 @@ def generate_shard_lean(
 
         sec_lines, sec_expr = render_chunked_list(f"{ident}_secs", "Section", sec_items, chunk_size=60)
         int_lines, int_expr = render_chunked_list(
-            f"{ident}_irefs", "RefWitness", [render_ref_witness(s, t, p) for s, t, p in int_witnesses], chunk_size=80
+            f"{ident}_irefs", "RefWitness", [render_ref(s, t, anchor_paths.get(t)) for s, t in inst.internal_refs], chunk_size=80
         )
         pint_lines, pint_expr = render_chunked_list(
-            f"{ident}_pirefs", "RefWitness", [render_ref_witness(s, t, p) for s, t, p in plain_int_witnesses], chunk_size=80
+            f"{ident}_pirefs", "RefWitness", [render_ref(s, t, anchor_paths.get(t)) for s, t in inst.plain_int_refs], chunk_size=80
         )
         fn_lines, fn_expr = render_chunked_list(
-            f"{ident}_frefs", "RefWitness", [render_ref_witness(s, t, p) for s, t, p in fn_witnesses], chunk_size=80
+            f"{ident}_frefs", "RefWitness", [render_ref(s, t, fn_paths.get(t)) for s, t in inst.footnote_refs], chunk_size=80
         )
         ext_lines, ext_expr = render_chunked_list(
-            f"{ident}_erefs", "RefWitness", [render_ref_witness(s, t, p) for s, t, p in ext_witnesses], chunk_size=80
+            f"{ident}_erefs", "RefWitness", [render_ref(s, t, all_paths.get(t)) for s, t in all_ext], chunk_size=80
+        )
+        pext_lines, pext_expr = render_chunked_list(
+            f"{ident}_perefs", "RefWitness", [render_ref(s, t, all_paths.get(t)) for s, t in inst.plain_ext_refs], chunk_size=80
         )
         rep_lines, rep_expr = render_chunked_list(
-            f"{ident}_rrefs", "RefWitness", [render_ref_witness(s, t, p) for s, t, p in rep_ext_witnesses], chunk_size=80
+            f"{ident}_rrefs", "RefWitness", [render_ref(s, t, rep_paths.get(t)) for s, t in rep_ext_refs], chunk_size=80
+        )
+        cross_lines, cross_expr = render_chunked_list(
+            f"{ident}_xrefs",
+            "CrossRefWitness",
+            [render_cross_ref(s, ti, ta, anchor_trees_by_iri[ti][1].get(ta)) for s, ti, ta in active_cross_refs],
+            chunk_size=80,
         )
         lines.extend(sec_lines)
         lines.extend(int_lines)
         lines.extend(pint_lines)
         lines.extend(fn_lines)
         lines.extend(ext_lines)
+        lines.extend(pext_lines)
         lines.extend(rep_lines)
+        lines.extend(cross_lines)
 
-        lines.append(f"def {ident} : Instr := {{")
+        lines.append(f"noncomputable def {ident} : Instr := {{")
         lines.append(f"  iri := {lean_str(inst.iri)}")
         lines.append(f"  citation := {lean_str(inst.citation)}")
         lines.append(f"  title := {lean_str(inst.title)}")
@@ -320,7 +341,9 @@ def generate_shard_lean(
         lines.append(f"  plainInternalRefs := {pint_expr}")
         lines.append(f"  footnoteRefs := {fn_expr}")
         lines.append(f"  externalRefs := {ext_expr}")
+        lines.append(f"  plainExternalRefs := {pext_expr}")
         lines.append(f"  repealedExtRefs := {rep_expr}")
+        lines.append(f"  crossAnchorRefs := {cross_expr}")
         lines.append("}")
         lines.append(
             f"theorem {ident}_internal : internalFaults {ident} = {render_pair_list(int_faults)} := by decide"
@@ -335,7 +358,13 @@ def generate_shard_lean(
             f"theorem {ident}_external : externalFaults allActsTree {ident} = {render_pair_list(ext_faults)} := by decide"
         )
         lines.append(
+            f"theorem {ident}_plain_external : plainExternalFaults allActsTree {ident} = {render_pair_list(plain_ext_faults)} := by decide"
+        )
+        lines.append(
             f"theorem {ident}_repealed_ext : repealedExtCheck repealedActsTree {ident} = [] := by decide"
+        )
+        lines.append(
+            f"theorem {ident}_duplicates : duplicateSectionFaults {ident} = {render_pair_list(dup_pairs)} := by decide"
         )
         lines.append("")
 
@@ -367,15 +396,126 @@ def generate_shard_lean(
             shard_stats["plain_int_faults"].append((inst.iri, s, t))
         shard_stats["historical_int_refs"] += len(inst.historical_int_refs)
         shard_stats["plain_ext_refs"] += len(inst.plain_ext_refs)
-        for s, t in inst.plain_ext_refs:
-            if t not in all_paths:
-                shard_stats["plain_ext_faults"].append((inst.iri, s, t))
+        for s, t in plain_ext_faults:
+            shard_stats["plain_ext_faults"].append((inst.iri, s, t))
+        shard_stats["commencement_int_refs"] += len(inst.commencement_int_refs)
+        for s, ti, ta in active_cross_refs:
+            shard_stats["cross_anchor_refs"].append((inst.iri, s, ti, ta))
 
     lines.append("end SkLaw")
     lines.append("")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_file.write_text("\n".join(lines), encoding="utf-8")
-    return mod_name, shard_stats
+    write_if_changed(out_file, "\n".join(lines))
+    return mod_name, shard_stats, iri_to_shard_mod
+
+
+def generate_cross_shards(
+    parsed: list[ParsedInstrument],
+    active_formalized_iris: set[str],
+    iri_to_shard_mod: dict[str, str],
+    anchors_by_iri: dict[str, set[str]],
+    cross_dir: Path,
+    max_instruments_per_shard: int = 25,
+    max_refs_per_shard: int = 400,
+) -> tuple[list[str], list[tuple[str, str, str, str]], int, int]:
+    """
+    Emit `SkLaw/Cross/CrossNNN.lean` (Layer 4).
+
+    Collects every parsed instrument with at least one active (formalized
+    target) cross-anchor ref, partitions them into cross-shards of at most
+    `max_instruments_per_shard` instruments or `max_refs_per_shard`
+    cross-anchor refs, and writes one module per shard. Each module imports
+    `SkLaw.Basic` plus the sorted act-shard modules of its citing
+    instruments and of every referenced target instrument, defines a local
+    `lookupCross` dispatching on target IRI to that instrument's
+    `anchorTree.contains`, and proves the exact `crossAnchorFaults` list
+    per citing instrument by `decide`.
+
+    Returns `(cross_mods, cross_fault_rows, active_cross_refs_count)` where
+    each fault row is `(iri, site, target_iri, target_anchor)`.
+    """
+    # Clean old cross shards before writing new ones
+    cross_dir.mkdir(parents=True, exist_ok=True)
+    for old in cross_dir.glob("Cross*.lean"):
+        old.unlink()
+
+    entries: list[tuple[ParsedInstrument, list[tuple[str, str, str]]]] = []
+    total_active_refs = 0
+    for inst in parsed:
+        active = [(s, ti, ta) for s, ti, ta in inst.cross_anchor_refs if ti in active_formalized_iris]
+        if active:
+            entries.append((inst, active))
+            total_active_refs += len(active)
+
+    # Greedy partition: up to max_instruments_per_shard instruments or
+    # max_refs_per_shard cross-anchor refs per shard (a single instrument
+    # with more refs than the cap forms its own oversized shard).
+    partitions: list[list[tuple[ParsedInstrument, list[tuple[str, str, str]]]]] = []
+    cur: list[tuple[ParsedInstrument, list[tuple[str, str, str]]]] = []
+    cur_refs = 0
+    for entry in entries:
+        n_refs = len(entry[1])
+        if cur and (len(cur) >= max_instruments_per_shard or cur_refs + n_refs > max_refs_per_shard):
+            partitions.append(cur)
+            cur = []
+            cur_refs = 0
+        cur.append(entry)
+        cur_refs += n_refs
+    if cur:
+        partitions.append(cur)
+
+    cross_mods: list[str] = []
+    cross_fault_rows: list[tuple[str, str, str, str]] = []
+
+    for shard_idx, chunk in enumerate(partitions):
+        mod_name = f"SkLaw.Cross.Cross{shard_idx:03d}"
+        cross_mods.append(mod_name)
+        out_file = cross_dir / f"Cross{shard_idx:03d}.lean"
+
+        needed_mods: set[str] = set()
+        target_iris: set[str] = set()
+        for inst, active in chunk:
+            needed_mods.add(iri_to_shard_mod[inst.iri])
+            for _s, ti, _ta in active:
+                target_iris.add(ti)
+                needed_mods.add(iri_to_shard_mod[ti])
+
+        lines = ["import SkLaw.Basic"]
+        lines.extend(f"import {m}" for m in sorted(needed_mods))
+        lines.extend([
+            "",
+            f"/-! Generated cross-anchor shard {shard_idx:03d} ({len(chunk)} instruments). Do not edit by hand. -/",
+            "",
+            "set_option maxRecDepth 16384",
+            "set_option maxHeartbeats 1000000",
+            "",
+            "namespace SkLaw",
+            "",
+        ])
+
+        for inst, active in chunk:
+            ident = iri_to_ident(inst.iri)
+            inst_targets = sorted({ti for _s, ti, _ta in active})
+            cross_faults = [
+                (s, ti, ta) for s, ti, ta in active if ta not in anchors_by_iri.get(ti, set())
+            ]
+            for s, ti, ta in cross_faults:
+                cross_fault_rows.append((inst.iri, s, ti, ta))
+            lines.append(
+                f"private noncomputable def {ident}_lookupCross (iri anchor : String) (path : Option (List Bool)) : Bool := match iri with"
+            )
+            for t_iri in inst_targets:
+                lines.append(f"  | {lean_str(t_iri)} => {iri_to_ident(t_iri)}.anchorTree.checkMember anchor path")
+            lines.append("  | _ => false")
+            lines.append(
+                f"theorem {ident}_cross_anchors : crossAnchorFaults {ident}_lookupCross {ident} = {render_triple_list(cross_faults)} := by decide"
+            )
+            lines.append("")
+
+        lines.append("end SkLaw")
+        lines.append("")
+        out_file.write_text("\n".join(lines), encoding="utf-8")
+
+    return cross_mods, cross_fault_rows, total_active_refs, len(entries)
 
 
 def write_csv(path: Path, header: list[str], rows: list[tuple]):
@@ -462,11 +602,14 @@ def main():
         if idx % 500 == 0 or idx == len(target_iris):
             print(f"[gen] Parsed {idx}/{len(target_iris)} ({len(parsed)} with body, {skipped_no_body} skipped)", file=sys.stderr)
 
-    # Clean old shards before writing new ones
+    # IRIs formalized in this run: cross-anchor refs target only these
+    active_formalized_iris = {inst.iri for inst in parsed}
+    anchor_trees_by_iri = {inst.iri: build_tree_and_paths(inst.anchors) for inst in parsed}
+    anchors_by_iri = {iri: set(paths.keys()) for iri, (_tree, paths) in anchor_trees_by_iri.items()}
+
+    # Clean stale act shards beyond current count (preserve unchanged shards' mtimes for Lake cache)
     acts_dir = Path("SkLaw/Acts")
-    if acts_dir.exists():
-        for old in acts_dir.glob("Shard*.lean"):
-            old.unlink()
+    acts_dir.mkdir(parents=True, exist_ok=True)
 
     # Shard instruments (keep very large codes in smaller shards so parallel `lake build` balances nicely)
     shards: list[list[ParsedInstrument]] = []
@@ -512,6 +655,11 @@ def main():
         "historical_int_refs": 0,
         "plain_ext_refs": 0,
         "plain_ext_faults": 0,
+        "cross_anchor_refs": 0,
+        "cross_anchor_faults": 0,
+        "cross_theorems": 0,
+        "cross_shards": 0,
+        "commencement_int_refs": 0,
         "shards": len(shards),
     }
 
@@ -526,9 +674,14 @@ def main():
     for inst in parsed:
         totals["by_kind"][inst.kind] = totals["by_kind"].get(inst.kind, 0) + 1
 
+    iri_to_shard_mod: dict[str, str] = {}
+
     for i, chunk in enumerate(shards):
-        mod, st = generate_shard_lean(i, chunk, all_paths, rep_paths, acts_dir)
+        mod, st, shard_iri_mod = generate_shard_lean(
+            i, chunk, all_paths, rep_paths, anchor_trees_by_iri, active_formalized_iris, acts_dir
+        )
         shard_mods.append(mod)
+        iri_to_shard_mod.update(shard_iri_mod)
         totals["instruments"] += st["instruments"]
         totals["sections"] += st["sections"]
         totals["repealed_sections"] += st["repealed_sections"]
@@ -544,6 +697,8 @@ def main():
         totals["plain_int_refs"] += st["plain_int_refs"]
         totals["historical_int_refs"] += st["historical_int_refs"]
         totals["plain_ext_refs"] += st["plain_ext_refs"]
+        totals["cross_anchor_refs"] += len(st["cross_anchor_refs"])
+        totals["commencement_int_refs"] += st["commencement_int_refs"]
 
         all_int_faults.extend(st["internal_faults"])
         all_fn_faults.extend(st["footnote_faults"])
@@ -553,6 +708,11 @@ def main():
         all_plain_int_faults.extend(st["plain_int_faults"])
         all_plain_ext_faults.extend(st["plain_ext_faults"])
 
+    for old in acts_dir.glob("Shard*.lean"):
+        idx_num = int(old.stem.replace("Shard", ""))
+        if idx_num >= len(shards):
+            old.unlink()
+
     totals["tagged_internal_faults"] = len(all_int_faults)
     totals["tagged_footnote_faults"] = len(all_fn_faults)
     totals["tagged_external_faults"] = len(all_ext_faults)
@@ -561,11 +721,20 @@ def main():
     totals["plain_int_faults"] = len(all_plain_int_faults)
     totals["plain_ext_faults"] = len(all_plain_ext_faults)
 
-    # Write root SkLaw.lean
+    print("[gen] Writing Cross shards (Layer 4)...", file=sys.stderr)
+    cross_mods, all_cross_faults, active_cross_refs_count, cross_theorems_count = generate_cross_shards(
+        parsed, active_formalized_iris, iri_to_shard_mod, anchors_by_iri, Path("SkLaw/Cross")
+    )
+    totals["cross_anchor_refs"] = active_cross_refs_count
+    totals["cross_anchor_faults"] = len(all_cross_faults)
+    totals["cross_theorems"] = cross_theorems_count
+    totals["cross_shards"] = len(cross_mods)
+
+    # Write root SkLaw.lean (Cross shards imported after the act shards)
     root_lines = [
         "import SkLaw.Basic",
         "import SkLaw.Index",
-    ] + [f"import {m}" for m in shard_mods] + [
+    ] + [f"import {m}" for m in shard_mods] + [f"import {m}" for m in cross_mods] + [
         "",
         "/-! Root module for Lean Slovak Law. Generated by tools/generate_lean.py. -/",
         "",
@@ -583,6 +752,7 @@ def main():
     write_csv(res_dir / "duplicate-sections.csv", ["iri", "ctx", "label", "id"], all_dup_secs)
     write_csv(res_dir / "plain-internal-faults.csv", ["iri", "site", "target"], all_plain_int_faults)
     write_csv(res_dir / "plain-external-faults.csv", ["iri", "site", "target"], all_plain_ext_faults)
+    write_csv(res_dir / "cross-anchor-faults.csv", ["iri", "site", "target_iri", "target_anchor"], all_cross_faults)
 
     print(f"[gen] Done in {time.time()-t0:.1f}s. Summary:", file=sys.stderr)
     print(json.dumps(totals, indent=2, ensure_ascii=False))

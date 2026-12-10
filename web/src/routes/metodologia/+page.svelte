@@ -36,6 +36,7 @@
 							<th class="right">{t.methodology.historyCols.sections}</th>
 							<th class="right">{t.methodology.historyCols.tagged}</th>
 							<th class="right">{t.methodology.historyCols.plain}</th>
+							<th class="right">{t.methodology.historyCols.cross}</th>
 							<th class="right">{t.methodology.historyCols.repealed}</th>
 						</tr>
 					</thead>
@@ -47,6 +48,7 @@
 								<td class="right mono">{appState.fmt(h.sections)}</td>
 								<td class="right mono bad">{appState.fmt(h.tagged_internal_faults)}</td>
 								<td class="right mono bad">{appState.fmt(h.plain_int_faults)}</td>
+								<td class="right mono bad">{appState.fmt(h.cross_anchor_faults ?? 0)}</td>
 								<td class="right mono warn">{appState.fmt(h.tagged_repealed_external_refs)}</td>
 							</tr>
 						{/each}

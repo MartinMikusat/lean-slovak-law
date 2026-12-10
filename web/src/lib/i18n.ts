@@ -23,7 +23,7 @@ export const translations = {
 			methodology: 'Metodológia'
 		},
 		openFullRegister: (n: string) => `Otvoriť celý register (${n} nálezov)`,
-		notableSubtitleCount: (n: string) => `4 vybrané príklady z ${n} nájdených vnútorných chýb`,
+		notableSubtitleCount: (n: string) => `6 vybraných príkladov z ${n} nájdených vnútorných chýb`,
 		themeToDark: 'Prepnúť na tmavý režim',
 		themeToLight: 'Prepnúť na svetlý režim',
 		hero: {
@@ -44,8 +44,11 @@ export const translations = {
 			instrumentsSub: (total: string) => `z ${total} v Zbierke (1918–2026)`,
 			refs: 'Overené odkazy',
 			refsSub: (shards: string, theorems: string) => `${shards} modulov · ${theorems} viet`,
-			dangling: 'Nefunkčné vnútorné odkazy',
-			danglingSub: (tagged: string, modern: string) => `${tagged} označených · ${modern} v zákonoch od 1993`,
+			dangling: 'Nefunkčné vnútorné a medzizákonné odkazy',
+			danglingSub: (tagged: string, cross: string, modern: string) =>
+				`${tagged} označených · ${cross} medzizákonných · ${modern} v zákonoch od 1993`,
+			crossSub: (checked: string, faults: string) =>
+				`${faults} z ${checked} overených medzizákonných odkazov`,
 			repealed: 'Odkazy na zrušené zákony',
 			repealedSub: (targets: string) => `smerujú na ${targets} zrušených predpisov`
 		},
@@ -88,6 +91,28 @@ export const translations = {
 					url: 'https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2005/301/'
 				},
 				{
+					iri: '1964/40',
+					citation: '40/1964 Zb.',
+					name: 'Občiansky zákonník',
+					site: '§ 20a ods. 4',
+					target: '513/1991 · #likvidacia_spolocnosti',
+					kind: 'Nefunkčná medzizákonná kotva',
+					explanation:
+						'Odkazuje na „likvidácia spoločnosti“ v Obchodnom zákone 513/1991, no kotva #likvidacia_spolocnosti v jeho účinnom znení neexistuje — hypertextový odkaz zo Slov-Lexu tak vedie do prázdna.',
+					url: 'https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/40/'
+				},
+				{
+					iri: '1991/455',
+					citation: '455/1991 Zb.',
+					name: 'Živnostenský zákon',
+					site: '§ 80e',
+					target: '§ 80e (dvakrát)',
+					kind: 'Duplicitné označenie paragrafu',
+					explanation:
+						'Paragraf § 80e sa v účinnom znení vyskytuje dvakrát s rovnakou kotvou, takže naň nemožno jednoznačne odkazovať.',
+					url: 'https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/'
+				},
+				{
 					iri: '1976/50',
 					citation: '50/1976 Zb.',
 					name: 'Stavebný zákon (1976)',
@@ -122,19 +147,28 @@ export const translations = {
 				taggedExt: 'Označené externé odkazy v Zbierke',
 				repealedExt: 'Externé odkazy → zrušené predpisy',
 				plainInt: 'Neoznačené textové vnútorné odkazy',
+				crossAnchor: 'Medzizákonné kotvy medzi predpismi',
+				plainExt: 'Neoznačené textové externé citácie',
 				dups: 'Duplicitné označenia paragrafov'
 			},
 			decadeTitle: 'Textové vnútorné chyby podľa desaťročia prijatia',
 			decadeNote: (pre: string, post: string) =>
 				`Federálne československé predpisy spred roku 1993 (vrátane zákonov Českej národnej rady vedených v Slov-Lexe ako účinné) tvoria ${pre} záznamov; zákony Slovenskej republiky od roku 1993 tvoria ${post} záznamov.`,
 			legendPre: 'Pred 1993 (ČSR)',
-			legendPost: 'Od 1993 (SR)'
+			legendPost: 'Od 1993 (SR)',
+			crossTitle: 'Cieľové predpisy s najväčším počtom nefunkčných medzizákonných odkazov',
+			crossDesc: (n: string) =>
+				`${n} nefunkčných fragmentových odkazov medzi dvoma účinnými predpismi — cieľový predpis takú kotvu vôbec neobsahuje.`,
+			crossColTarget: 'Cieľový predpis',
+			crossColFaults: 'Nefunkčné odkazy',
+			crossColCiting: 'Citujúce predpisy'
 		},
 		explorer: {
 			title: 'Register chýb a odkazov',
 			desc: (n: string) =>
 				`Prehľadávajte všetky strojovo overené chyby a odkazy na zrušené zákony naprieč ${n} účinnými predpismi. Kliknutím na citáciu otvoríte oficiálne znenie v Slov-Lexe.`,
 			tabs: {
+				cross_anchor: 'Medzizákonné odkazy',
 				internal: 'Označené vnútorné',
 				plain_internal: 'Textové vnútorné',
 				repealed: 'Zrušené zákony',
@@ -154,6 +188,9 @@ export const translations = {
 				statute: 'Predpis',
 				title: 'Názov',
 				site: 'Miesto odkazu',
+				citingStatute: 'Citujúci predpis',
+				targetStatute: 'Cieľový predpis',
+				missingAnchor: 'Chýbajúca kotva',
 				missingTarget: 'Chýbajúci cieľ',
 				repealedStatute: 'Zrušený predpis',
 				activeRefs: 'Aktívne odkazy',
@@ -172,9 +209,9 @@ export const translations = {
 		methodology: {
 			title: 'Architektúra dôkazov a priebežná aktualizácia',
 			desc: 'Projekt je navrhnutý tak, aby automaticky sledoval nové zákony, novely a zrušenia v Zbierke zákonov SR.',
-			archTitle: 'Ako Lean 4 overí 277 602 odkazov',
+			archTitle: 'Ako Lean 4 overí 324 133 odkazov',
 			archBody:
-				'Lineárne vyhľadávanie v zozname 25 922 zákonov v jadre Lean 4 vyčerpá pamäť. Každý register (allActsTree, repealedActsTree, anchorTree a footnoteTree) preto generujeme ako vyvážený binárny strom (IdxTree String) rozdelený do @[noinline] podstromov. Každý odkaz nesie vopred vypočítanú bitovú cestu, takže taktika by decide overí každý odkaz v čase O(log N) (~15 krokov jadra) bez jediného sorry alebo native_decide.',
+				'Overenie prebieha v štyroch vrstvách: SkLaw.Basic definuje dátové typy a strom IdxTree, SkLaw.Index obsahuje registre všetkých predpisov, SkLaw.Acts.* preveruje vnútorné odkazy každého predpisu a SkLaw.Cross.* páruje fragmentové kotvy medzi dvoma účinnými predpismi. Dáta sú označené noncomputable, aby ich jadro prijalo bez vyhodnotenia, a každý register je vyvážený binárny strom IdxTree String delený do @[noinline] podstromov. Každý odkaz nesie vopred vypočítanú bitovú cestu, takže by decide overí rozlíšenie v čase O(log N) (~15 krokov jadra) bez jediného sorry alebo native_decide.',
 			syncTitle: 'Automatické sledovanie zmien v zákone',
 			syncBody:
 				'Prírastkový synchronizátor (tools/sync_slovlex.py) kontroluje nové ročníky, nedávne predpisy, novelizácie a zrušenia na static.slov-lex.sk, nanovo vygeneruje moduly Lean 4, overí všetky vety cez lake build, zapíše nový bod do histórie a cez plánovaný GitHub Actions workflow každý týždeň aktualizuje túto stránku.',
@@ -186,6 +223,7 @@ export const translations = {
 				sections: 'Paragrafy',
 				tagged: 'Označené',
 				plain: 'Textové',
+				cross: 'Medzizákonné',
 				repealed: 'Zrušené'
 			}
 		},
@@ -207,7 +245,7 @@ export const translations = {
 			methodology: 'Methodology'
 		},
 		openFullRegister: (n: string) => `Browse full register (${n} findings)`,
-		notableSubtitleCount: (n: string) => `4 selected examples out of ${n} internal faults`,
+		notableSubtitleCount: (n: string) => `6 selected examples out of ${n} internal faults`,
 		themeToDark: 'Switch to dark theme',
 		themeToLight: 'Switch to light theme',
 		hero: {
@@ -228,8 +266,11 @@ export const translations = {
 			instrumentsSub: (total: string) => `of ${total} cataloged (1918–2026)`,
 			refs: 'Kernel-checked refs',
 			refsSub: (shards: string, theorems: string) => `${shards} shards · ${theorems} theorems`,
-			dangling: 'Dangling internal refs',
-			danglingSub: (tagged: string, modern: string) => `${tagged} tagged · ${modern} in post-1993 acts`,
+			dangling: 'Broken internal & cross-law refs',
+			danglingSub: (tagged: string, cross: string, modern: string) =>
+				`${tagged} tagged · ${cross} cross-law · ${modern} post-1993 plain`,
+			crossSub: (checked: string, faults: string) =>
+				`${faults} of ${checked} checked cross-statute links`,
 			repealed: 'Refs to repealed laws',
 			repealedSub: (targets: string) => `pointing to ${targets} repealed statutes`
 		},
@@ -272,6 +313,28 @@ export const translations = {
 					url: 'https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2005/301/'
 				},
 				{
+					iri: '1964/40',
+					citation: '40/1964 Zb.',
+					name: 'Civil Code (Občiansky zákonník)',
+					site: '§ 20a ods. 4',
+					target: '513/1991 · #likvidacia_spolocnosti',
+					kind: 'Broken cross-statute anchor',
+					explanation:
+						'Links to “likvidácia spoločnosti” in Commercial Code 513/1991, but the anchor #likvidacia_spolocnosti does not exist in its consolidated text, so the Slov-Lex hyperlink leads nowhere.',
+					url: 'https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/40/'
+				},
+				{
+					iri: '1991/455',
+					citation: '455/1991 Zb.',
+					name: 'Trade Licensing Act (Živnostenský zákon)',
+					site: '§ 80e',
+					target: '§ 80e (twice)',
+					kind: 'Duplicate section designation',
+					explanation:
+						'Section § 80e appears twice in the consolidated text with the same anchor, so it cannot be referenced unambiguously.',
+					url: 'https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/'
+				},
+				{
 					iri: '1976/50',
 					citation: '50/1976 Zb.',
 					name: '1976 Building Act (Stavebný zákon)',
@@ -306,19 +369,28 @@ export const translations = {
 				taggedExt: 'Tagged external catalog links',
 				repealedExt: 'External links → repealed acts',
 				plainInt: 'Plain-text internal citations',
+				crossAnchor: 'Cross-statute fragment anchors',
+				plainExt: 'Plain-text external citations',
 				dups: 'Duplicate section designations'
 			},
 			decadeTitle: 'Plain-text internal faults by enactment decade',
 			decadeNote: (pre: string, post: string) =>
 				`Pre-1993 federal Czechoslovak acts (including Czech National Council laws still marked active in Slov-Lex) account for ${pre} rows; post-1993 Slovak Republic acts account for ${post} rows.`,
 			legendPre: 'Pre-1993 (CS)',
-			legendPost: 'Post-1993 (SK)'
+			legendPost: 'Post-1993 (SK)',
+			crossTitle: 'Target statutes with the most broken incoming cross-statute links',
+			crossDesc: (n: string) =>
+				`${n} broken fragment links between two active statutes — the target act contains no such anchor at all.`,
+			crossColTarget: 'Target statute',
+			crossColFaults: 'Broken links',
+			crossColCiting: 'Citing statutes'
 		},
 		explorer: {
 			title: 'Fault & reference register',
 			desc: (n: string) =>
 				`Search every kernel-proved defect and repealed-statute citation across ${n} active instruments. Click any citation to open the official text on Slov-Lex.`,
 			tabs: {
+				cross_anchor: 'Cross-statute anchors',
 				internal: 'Tagged internal',
 				plain_internal: 'Plain-text internal',
 				repealed: 'Repealed laws cited',
@@ -338,6 +410,9 @@ export const translations = {
 				statute: 'Statute',
 				title: 'Title',
 				site: 'Citing site',
+				citingStatute: 'Citing statute',
+				targetStatute: 'Target statute',
+				missingAnchor: 'Missing anchor',
 				missingTarget: 'Missing target',
 				repealedStatute: 'Repealed statute',
 				activeRefs: 'Active refs',
@@ -356,9 +431,9 @@ export const translations = {
 		methodology: {
 			title: 'Kernel architecture & continuous sync',
 			desc: 'Built to stay synchronized with Zbierka zákonov SR automatically as Parliament enacts new laws and amendments.',
-			archTitle: 'How Lean 4 checks 277,602 references',
+			archTitle: 'How Lean 4 checks 324,133 references',
 			archBody:
-				'Linear list scans over 25,922 statutes inside Lean’s kernel exhaust memory. Instead, every index (allActsTree, repealedActsTree, anchorTree, and footnoteTree) is emitted as a balanced binary tree (IdxTree String) split into @[noinline] subtrees. Each reference carries its bit-path witness, so by decide verifies every resolution in O(log N) (~15 kernel steps) with zero sorry and zero native_decide.',
+				'Verification runs in four layers: SkLaw.Basic defines the data types and the IdxTree, SkLaw.Index holds the catalog registers, SkLaw.Acts.* checks every internal reference of each act, and SkLaw.Cross.* resolves fragment anchors between two active statutes. The data is marked noncomputable so the kernel accepts it without evaluation, and every register is a balanced IdxTree String split into @[noinline] subtrees. Each reference carries its bit-path witness, so by decide verifies every resolution in O(log N) (~15 kernel steps) with zero sorry and zero native_decide.',
 			syncTitle: 'Keeping up with future laws',
 			syncBody:
 				'An incremental updater (tools/sync_slovlex.py) checks new years, recent acts, amendments, and repeals on static.slov-lex.sk, regenerates the Lean 4 shards, verifies all proofs with lake build, appends a snapshot to history, and rebuilds this static site automatically via weekly GitHub Actions.',
@@ -370,6 +445,7 @@ export const translations = {
 				sections: 'Sections',
 				tagged: 'Tagged',
 				plain: 'Plain',
+				cross: 'Cross-law',
 				repealed: 'Repealed'
 			}
 		},
