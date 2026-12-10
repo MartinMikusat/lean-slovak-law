@@ -1,0 +1,11 @@
+/.lake/
+/data/
+/references/
+/results/
+/SkLaw/
+/SkLaw.lean
+/tools/
+/.env.local
+/web/node_modules/
+/web/.svelte-kit/
+/web/build/
