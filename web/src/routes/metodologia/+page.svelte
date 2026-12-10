@@ -4,6 +4,26 @@
 	import { appState } from '$lib/state.svelte';
 
 	const t = $derived(translations[appState.lang]);
+	const c = summary.counts;
+	const totalRefs =
+		c.tagged_internal_refs +
+		c.tagged_footnote_refs +
+		c.tagged_external_refs +
+		c.tagged_external_footnote_refs +
+		c.plain_int_refs +
+		c.plain_ext_refs +
+		(c.cross_anchor_refs ?? 0) +
+		(c.plain_cross_refs ?? 0);
+
+	function fill(tpl: string): string {
+		return tpl
+			.replace('{totalRefs}', appState.fmt(totalRefs))
+			.replace('{plainCrossRefs}', appState.fmt(c.plain_cross_refs ?? 0))
+			.replace('{plainCrossFaults}', appState.fmt(c.plain_cross_faults ?? 0))
+			.replace('{plainCrossFaultyActs}', appState.fmt(c.plain_cross_faulty_acts ?? 0))
+			.replace('{metaTheorems}', appState.fmt(c.meta_theorems ?? 0))
+			.replace('{nonMembershipProofs}', appState.fmt(c.non_membership_proofs ?? 0));
+	}
 </script>
 
 <svelte:head>
@@ -19,12 +39,12 @@
 
 		<div class="main-col method-grid">
 			<div class="prose-col">
-				<h3>{t.methodology.archTitle}</h3>
+				<h3>{fill(t.methodology.archTitle)}</h3>
 				<p>{t.methodology.archBody}</p>
 				<h3 class="mt">{t.methodology.plainCrossTitle}</h3>
-				<p>{t.methodology.plainCrossBody}</p>
+				<p>{fill(t.methodology.plainCrossBody)}</p>
 				<h3 class="mt">{t.methodology.metaTitle}</h3>
-				<p>{t.methodology.metaBody}</p>
+				<p>{fill(t.methodology.metaBody)}</p>
 				<h3 class="mt">{t.methodology.syncTitle}</h3>
 				<p>{t.methodology.syncBody}</p>
 			</div>

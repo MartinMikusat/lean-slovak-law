@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
 Layer 5: formal Lean 4 verification of untagged plain-text cross-statute
-citations of the form ``§ X [ods. Y] [písm. z)] zákona [č.] N/YYYY Z. z.``
-that Slov-Lex's HTML auto-linker failed to tag as ``<a>`` links.
+citations of the forms ``§ X [ods. Y] [písm. z)] zákona [č.] N/YYYY Z. z.``
+and ``čl. X [ods. Y] [písm. z)] Ústavy Slovenskej republiky / ústavy /
+ústavného zákona [č.] N/YYYY (Z. z.|Zb.)`` that Slov-Lex's HTML
+auto-linker failed to tag as ``<a>`` links.
 
 For every active formalized act (one with an ``act_<y>_<n>_anchorTree`` in
 ``SkLaw/Acts/Shard*.lean``) the raw HTML is sliced to the ``#predpis`` body
@@ -39,6 +41,10 @@ PAT = re.compile(
     r"§\s*(\d+[a-z]?)(?:\s+ods\.\s*(\d+))?(?:\s+písm\.\s*([a-z])\))?\s+"
     r"(?:zákona(?:\s+(?:SNR|FZ|ČNR))?|vyhlášky(?:\s+[^,.;]{1,60}?)?|nariadenia\s+vlády(?:\s+SR|\s+Slovenskej\s+republiky)?|opatrenia(?:\s+[^,.;]{1,60}?)?)\s+"
     r"(?:č\.\s*)?(\d+)/(\d{4})\s*(?:Z\.\s*z\.|Zb\.)"
+)
+USTAVA_PAT = re.compile(
+    r"čl\.\s*(\d+[a-z]?)(?:\s+ods\.\s*(\d+))?(?:\s+písm\.\s*([a-z])\))?\s+"
+    r"(?:Ústavy\s+Slovenskej\s+republiky|ústavy|ústavného\s+zákona\s+(?:č\.\s*)?(\d+)/(\d{4})\s*(?:Z\.\s*z\.|Zb\.))"
 )
 HIST_RE = re.compile(r"(?:v\s+znení|zrušuj|mení\s+a\s+dopĺňa|súladu|nález|zaveden)", re.I)
 A_RE = re.compile(r'<a\b[^>]*>.*?</a>', re.S)
@@ -150,11 +156,21 @@ def _tag_parts(tag_text: str) -> tuple[str, bool, bool, str]:
     return name, is_close, is_self, elem_id
 
 
+def _strip_site_suffix(site: str) -> str:
+    """Strip trailing `.text` / `.oznacenie` suffixes from a recorded site id."""
+    while site.endswith(".text") or site.endswith(".oznacenie"):
+        if site.endswith(".text"):
+            site = site[: -len(".text")]
+        else:
+            site = site[: -len(".oznacenie")]
+    return site
+
+
 def _current_site(stack: list[tuple[str, str, bool]]) -> str:
     """Nearest enclosing site anchor, else `poznamky` inside footnotes, else `body`."""
     for _name, anchor, _is_poz in reversed(stack):
         if anchor:
-            return anchor
+            return _strip_site_suffix(anchor)
     for _name, _anchor, is_poz in stack:
         if is_poz:
             return "poznamky"
@@ -210,12 +226,16 @@ def _strip_with_sites(segment: str) -> tuple[str, list[str]]:
 
 
 def extract_plain_cross_refs(
-    html_text: str, iri: str, shard_map: dict[str, tuple[str, str]]
+    html_text: str,
+    iri: str,
+    shard_map: dict[str, tuple[str, str]],
+    ustava_prefix_map: dict[str, str] | None = None,
 ) -> list[tuple[str, str, str]]:
     """Deduplicated sorted `(site, target_iri, target_anchor)` plain-text cross refs of one act."""
     segment = slice_segment(html_text)
     segment = A_RE.sub(" ", segment)
     text, sites = _strip_with_sites(segment)
+    prefix_map: dict[str, str] = ustava_prefix_map if ustava_prefix_map is not None else {}
     found: set[tuple[str, str, str]] = set()
     for match in PAT.finditer(text):
         sec = match.group(1)
@@ -233,7 +253,31 @@ def extract_plain_cross_refs(
             target_anchor = "paragraf-" + sec + ".odsek-" + ods
         else:
             target_anchor = "paragraf-" + sec
-        site = sites[match.start()] if sites else "body"
+        site = _strip_site_suffix(sites[match.start()] if sites else "body")
+        found.add((site, target_iri, target_anchor))
+    for match in USTAVA_PAT.finditer(text):
+        art = match.group(1)
+        ods = match.group(2)
+        pism = match.group(3)
+        num = match.group(4)
+        yr = match.group(5)
+        if yr is not None and num is not None:
+            target_iri = yr + "/" + num
+        else:
+            target_iri = "1992/460"
+        if target_iri == iri or target_iri not in shard_map:
+            continue
+        ctx = text[max(0, match.start() - 55):match.end() + 55]
+        if HIST_RE.search(ctx):
+            continue
+        prefix = _ustava_article_prefix(target_iri, prefix_map)
+        if pism and ods:
+            target_anchor = prefix + "-" + art + ".odsek-" + ods + ".pismeno-" + pism
+        elif ods:
+            target_anchor = prefix + "-" + art + ".odsek-" + ods
+        else:
+            target_anchor = prefix + "-" + art
+        site = _strip_site_suffix(sites[match.start()] if sites else "body")
         found.add((site, target_iri, target_anchor))
     return sorted(found)
 
@@ -250,6 +294,26 @@ def witness_path_map(root: Path, target_iri: str) -> dict[str, list[bool]]:
     )
     _tree, paths = build_tree_and_paths(parsed.anchors)
     return paths
+
+
+def _ustava_article_prefix(target_iri: str, prefix_map: dict[str, str]) -> str:
+    """Article anchor prefix of the target act, cached in `prefix_map`.
+
+    The target act's anchor set decides: `ustavnyclanok` when it contains
+    any `ustavnyclanok-` anchor (the case for `1992/460`), else `clanok`.
+    """
+    if target_iri in prefix_map:
+        return prefix_map[target_iri]
+    root = Path(__file__).resolve().parent.parent
+    anchors = witness_path_map(root, target_iri)
+    if any(anchor.startswith("ustavnyclanok-") for anchor in anchors):
+        prefix = "ustavnyclanok"
+    elif target_iri == "1992/460":
+        prefix = "ustavnyclanok"
+    else:
+        prefix = "clanok"
+    prefix_map[target_iri] = prefix
+    return prefix
 
 
 def render_csv_text(rows: list[tuple[str, str, str, str]]) -> str:
@@ -326,12 +390,15 @@ def main() -> int:
     shard_map = scan_shard_map(root / "SkLaw" / "Acts")
     refs_by_act: dict[str, list[tuple[str, str, str]]] = {}
     target_iris: set[str] = set()
+    ustava_prefix_map: dict[str, str] = {}
     for iri in sorted(shard_map, key=iri_sort_key):
         year, number = iri.split("/", 1)
         html_path = root / "data" / "raw" / year / (number + ".html")
         if not html_path.exists():
             continue
-        refs = extract_plain_cross_refs(html_path.read_text(encoding="utf-8"), iri, shard_map)
+        refs = extract_plain_cross_refs(
+            html_path.read_text(encoding="utf-8"), iri, shard_map, ustava_prefix_map
+        )
         if refs:
             refs_by_act[iri] = refs
             for _site, t_iri, _tanc in refs:

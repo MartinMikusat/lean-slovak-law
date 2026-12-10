@@ -151,6 +151,10 @@ interface CrossAnchorFault {
 		window.history.replaceState({}, '', `${window.location.pathname}?tab=${tab}`);
 	}
 
+	function formatAnchor(anchor: string): string {
+		return appState.formatAnchor(anchor.replace(/(\.text|\.oznacenie)+$/, ''));
+	}
+
 	const q = $derived(search.trim().toLowerCase());
 
 	const filteredPlainInternal = $derived.by(() => {
@@ -475,11 +479,11 @@ interface CrossAnchorFault {
 								<a href={r.url} target="_blank" rel="noreferrer">{r.citation}</a>
 							</td>
 							<td class="title-cell">{r.title}</td>
-							<td class="mono">{appState.formatAnchor(r.site)}</td>
+							<td class="mono">{formatAnchor(r.site)}</td>
 							<td class="mono nowrap">
 								<a href={r.target_url} target="_blank" rel="noreferrer">{r.target_citation}</a>
 							</td>
-							<td class="mono bad">{appState.formatAnchor(r.target_anchor)}</td>
+							<td class="mono bad">{formatAnchor(r.target_anchor)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -502,11 +506,11 @@ interface CrossAnchorFault {
 								<a href={r.url} target="_blank" rel="noreferrer">{r.citation}</a>
 							</td>
 							<td class="title-cell">{r.title}</td>
-							<td class="mono">{appState.formatAnchor(r.site)}</td>
+							<td class="mono">{formatAnchor(r.site)}</td>
 							<td class="mono nowrap">
 								<a href={r.targetUrl} target="_blank" rel="noreferrer">{r.targetCitation}</a>
 							</td>
-							<td class="mono bad">{appState.formatAnchor(r.targetAnchor)}</td>
+							<td class="mono bad">{formatAnchor(r.targetAnchor)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -528,8 +532,8 @@ interface CrossAnchorFault {
 								<a href={r.url} target="_blank" rel="noreferrer">{r.citation}</a>
 							</td>
 							<td class="title-cell">{r.title}</td>
-							<td class="mono">{appState.formatAnchor(r.site)}</td>
-							<td class="mono bad">{appState.formatAnchor(r.target)}</td>
+							<td class="mono">{formatAnchor(r.site)}</td>
+							<td class="mono bad">{formatAnchor(r.target)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -551,8 +555,8 @@ interface CrossAnchorFault {
 								<a href={slovlexUrl(r.iri)} target="_blank" rel="noreferrer">{r.citation}</a>
 							</td>
 							<td class="title-cell">{r.title}</td>
-							<td class="mono">{appState.formatAnchor(r.site)}</td>
-							<td class="mono bad">{appState.formatAnchor(r.target)}</td>
+							<td class="mono">{formatAnchor(r.site)}</td>
+							<td class="mono bad">{formatAnchor(r.target)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -629,7 +633,7 @@ interface CrossAnchorFault {
 								<a href={r.url} target="_blank" rel="noreferrer">{r.citation}</a>
 							</td>
 							<td class="title-cell">{r.title}</td>
-							<td class="mono">{appState.formatAnchor(r.site)}</td>
+							<td class="mono">{formatAnchor(r.site)}</td>
 							<td class="mono bad">{r.target}</td>
 						</tr>
 					{/each}
@@ -678,7 +682,8 @@ interface CrossAnchorFault {
 	.tabs-bar {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px 20px;
+		gap: 4px 1.15rem;
+		white-space: nowrap;
 		border-bottom: 1px solid var(--rule-strong);
 		margin-bottom: 16px;
 	}
@@ -688,8 +693,9 @@ interface CrossAnchorFault {
 		border-bottom: 2px solid transparent;
 		margin-bottom: -1px;
 		background: transparent;
-		padding: 10px 2px;
-		font-size: 14px;
+		padding: 10px 1px;
+		font-size: 0.875rem;
+		white-space: nowrap;
 		font-weight: 500;
 		color: var(--ink-muted);
 		cursor: pointer;

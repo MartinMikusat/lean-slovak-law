@@ -22,6 +22,7 @@ import SkLaw.Acts.Shard061
 import SkLaw.Acts.Shard062
 import SkLaw.Acts.Shard064
 import SkLaw.Acts.Shard065
+import SkLaw.Acts.Shard067
 import SkLaw.Acts.Shard069
 import SkLaw.Acts.Shard072
 import SkLaw.Acts.Shard073
@@ -102,19 +103,25 @@ def checkPlainCross (lookup : String → String → Option (List Bool) → Bool)
 private noncomputable def act_1948_114_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1948/123" => act_1948_123_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1948_114_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-3.odsek-1.text", "1948/123", "paragraf-3", none⟩]
-theorem act_1948_114_plainCross_check : checkPlainCross act_1948_114_lookup act_1948_114_plainCrossRefs = [("paragraf-3.odsek-1.text", "1948/123", "paragraf-3")] := by decide
+noncomputable def act_1948_114_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-3.odsek-1", "1948/123", "paragraf-3", none⟩]
+theorem act_1948_114_plainCross_check : checkPlainCross act_1948_114_lookup act_1948_114_plainCrossRefs = [("paragraf-3.odsek-1", "1948/123", "paragraf-3")] := by decide
 
 private noncomputable def act_1958_22_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1956/40" => act_1956_40_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1958_22_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-27.odsek-1.bod-5.text", "1956/40", "paragraf-15", none⟩]
-theorem act_1958_22_plainCross_check : checkPlainCross act_1958_22_lookup act_1958_22_plainCrossRefs = [("paragraf-27.odsek-1.bod-5.text", "1956/40", "paragraf-15")] := by decide
+noncomputable def act_1958_22_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-27.odsek-1.bod-5", "1956/40", "paragraf-15", none⟩]
+theorem act_1958_22_plainCross_check : checkPlainCross act_1958_22_lookup act_1958_22_plainCrossRefs = [("paragraf-27.odsek-1.bod-5", "1956/40", "paragraf-15")] := by decide
+
+private noncomputable def act_1965_15_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1965_15_plainCrossRefs : List CrossRefWitness := [⟨"body", "1992/460", "ustavnyclanok-60.odsek-2", some [true, true, false, false, false, true, true, false, true, true, true, true]⟩]
+theorem act_1965_15_plainCross_check : checkPlainCross act_1965_15_lookup act_1965_15_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1965_87_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1960/58" => act_1960_58_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1965_87_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-2.text", "1960/58", "paragraf-1", some [false, false, false, true, false]⟩]
+noncomputable def act_1965_87_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-2", "1960/58", "paragraf-1", some [false, false, false, true, false]⟩]
 theorem act_1965_87_plainCross_check : checkPlainCross act_1965_87_lookup act_1965_87_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1965_98_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -128,37 +135,61 @@ theorem act_1965_98_plainCross_check : checkPlainCross act_1965_98_lookup act_19
 private noncomputable def act_1967_13_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1957/39" => act_1957_39_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1967_13_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-3.odsek-1.text", "1957/39", "paragraf-2.odsek-2.pismeno-a", some [false, false, true, true, true, true, true]⟩]
+noncomputable def act_1967_13_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-3.odsek-1", "1957/39", "paragraf-2.odsek-2.pismeno-a", some [false, false, true, true, true, true, true]⟩]
 theorem act_1967_13_plainCross_check : checkPlainCross act_1967_13_lookup act_1967_13_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1967_80_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1961/92" => act_1961_92_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1967_80_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-2.text", "1961/92", "paragraf-1", some [false, false, false, false, true, false]⟩]
+noncomputable def act_1967_80_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-2", "1961/92", "paragraf-1", some [false, false, false, false, true, false]⟩]
 theorem act_1967_80_plainCross_check : checkPlainCross act_1967_80_lookup act_1967_80_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1967_110_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1967_110_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-2.odsek-1", "1992/460", "ustavnyclanok-91", some [true, true, true, true, true, false, false, false, true, false, true]⟩]
+theorem act_1967_110_plainCross_check : checkPlainCross act_1967_110_lookup act_1967_110_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1968_41_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1961/92" => act_1961_92_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1968_41_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-2.text", "1961/92", "paragraf-1", some [false, false, false, false, true, false]⟩]
+noncomputable def act_1968_41_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-2", "1961/92", "paragraf-1", some [false, false, false, false, true, false]⟩]
 theorem act_1968_41_plainCross_check : checkPlainCross act_1968_41_lookup act_1968_41_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1968_143_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1968_143_plainCrossRefs : List CrossRefWitness := [⟨"body", "1992/460", "ustavnyclanok-63", some [true, true, false, false, true, false, true, true, false, true, true, false]⟩, ⟨"poznamky.poznamka-*", "1992/460", "ustavnyclanok-154.odsek-1", some [false, true, true, true, false, false, true, true, true, false, true]⟩]
+theorem act_1968_143_plainCross_check : checkPlainCross act_1968_143_lookup act_1968_143_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1969_7_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1968/170" => act_1968_170_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1969_7_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-19.odsek-1.text", "1968/170", "paragraf-10", some [false, false, false, false, false, true]⟩]
+noncomputable def act_1969_7_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-19.odsek-1", "1968/170", "paragraf-10", some [false, false, false, false, false, true]⟩]
 theorem act_1969_7_plainCross_check : checkPlainCross act_1969_7_lookup act_1969_7_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1969_39_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1968/165" => act_1968_165_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1969_39_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-22.odsek-1.odsek-2.text", "1968/165", "paragraf-9", some [true, true, false, false, true, true, false]⟩]
+noncomputable def act_1969_39_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-22.odsek-1.odsek-2", "1968/165", "paragraf-9", some [true, true, false, false, true, true, false]⟩]
 theorem act_1969_39_plainCross_check : checkPlainCross act_1969_39_lookup act_1969_39_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1969_43_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1968/143" => act_1968_143_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1969_43_plainCrossRefs : List CrossRefWitness := [⟨"body", "1968/143", "ustavnyclanok-144.odsek-2", some [false, true, true, false, false, false, false, false, true, true, true]⟩]
+theorem act_1969_43_plainCross_check : checkPlainCross act_1969_43_lookup act_1969_43_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1969_124_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1968/143" => act_1968_143_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1969_124_plainCrossRefs : List CrossRefWitness := [⟨"body", "1968/143", "ustavnyclanok-121.odsek-3", some [false, false, true, true, false, true, true, false, false, false]⟩]
+theorem act_1969_124_plainCross_check : checkPlainCross act_1969_124_lookup act_1969_124_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1970_149_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1970/62" => act_1970_62_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1970_149_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-2.odsek-2.text", "1970/62", "paragraf-2.odsek-3", some [false, true, true, false, false, true, true, true]⟩, ⟨"paragraf-3.odsek-2.text", "1970/62", "paragraf-11.odsek-3", some [false, false, true, true, false, false, true, true]⟩]
+noncomputable def act_1970_149_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-2.odsek-2", "1970/62", "paragraf-2.odsek-3", some [false, true, true, false, false, true, true, true]⟩, ⟨"paragraf-3.odsek-2", "1970/62", "paragraf-11.odsek-3", some [false, false, true, true, false, false, true, true]⟩]
 theorem act_1970_149_plainCross_check : checkPlainCross act_1970_149_lookup act_1970_149_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1971_66_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -173,6 +204,12 @@ private noncomputable def act_1971_67_lookup (tiri tanc : String) (p : Option (L
 noncomputable def act_1971_67_plainCrossRefs : List CrossRefWitness := [⟨"body", "1949/272", "paragraf-1", some [false, false, false, false, true, false]⟩]
 theorem act_1971_67_plainCross_check : checkPlainCross act_1971_67_lookup act_1971_67_plainCrossRefs = [] := by decide
 
+private noncomputable def act_1971_126_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1968/143" => act_1968_143_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1971_126_plainCrossRefs : List CrossRefWitness := [⟨"body", "1968/143", "ustavnyclanok-121.odsek-3", some [false, false, true, true, false, true, true, false, false, false]⟩]
+theorem act_1971_126_plainCross_check : checkPlainCross act_1971_126_lookup act_1971_126_plainCrossRefs = [] := by decide
+
 private noncomputable def act_1975_49_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1974/130" => act_1974_130_anchorTree.checkMember tanc p
   | _ => false
@@ -182,7 +219,7 @@ theorem act_1975_49_plainCross_check : checkPlainCross act_1975_49_lookup act_19
 private noncomputable def act_1976_67_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1974/130" => act_1974_130_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1976_67_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1.text", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
+noncomputable def act_1976_67_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
 theorem act_1976_67_plainCross_check : checkPlainCross act_1976_67_lookup act_1976_67_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1977_64_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -194,20 +231,26 @@ theorem act_1977_64_plainCross_check : checkPlainCross act_1977_64_lookup act_19
 private noncomputable def act_1977_71_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1974/130" => act_1974_130_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1977_71_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1.text", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
+noncomputable def act_1977_71_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
 theorem act_1977_71_plainCross_check : checkPlainCross act_1977_71_lookup act_1977_71_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1978_28_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1974/130" => act_1974_130_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1978_28_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1.text", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
+noncomputable def act_1978_28_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
 theorem act_1978_28_plainCross_check : checkPlainCross act_1978_28_lookup act_1978_28_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1978_116_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1974/130" => act_1974_130_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1978_116_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1.text", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
+noncomputable def act_1978_116_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-1.odsek-1", "1974/130", "paragraf-3.odsek-2", some [false, true, true, true, true, true, false, true, true, true]⟩]
 theorem act_1978_116_plainCross_check : checkPlainCross act_1978_116_lookup act_1978_116_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1979_78_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1968/143" => act_1968_143_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1979_78_plainCrossRefs : List CrossRefWitness := [⟨"body", "1968/143", "ustavnyclanok-121.odsek-3", some [false, false, true, true, false, true, true, false, false, false]⟩]
+theorem act_1979_78_plainCross_check : checkPlainCross act_1979_78_lookup act_1979_78_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1979_91_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1978/77" => act_1978_77_anchorTree.checkMember tanc p
@@ -224,14 +267,14 @@ theorem act_1979_144_plainCross_check : checkPlainCross act_1979_144_lookup act_
 private noncomputable def act_1988_44_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1988/51" => act_1988_51_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1988_44_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-23.text", "1988/51", "paragraf-12", some [false, false, false, false, false, true, false, true, true, true, true, false]⟩]
+noncomputable def act_1988_44_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-23", "1988/51", "paragraf-12", some [false, false, false, false, false, true, false, true, true, true, true, false]⟩]
 theorem act_1988_44_plainCross_check : checkPlainCross act_1988_44_lookup act_1988_44_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1990_83_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1988/194" => act_1988_194_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1990_83_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-21.bod-6.text", "1988/194", "paragraf-45.odsek-1.pismeno-c", none⟩]
-theorem act_1990_83_plainCross_check : checkPlainCross act_1990_83_lookup act_1990_83_plainCrossRefs = [("paragraf-21.bod-6.text", "1988/194", "paragraf-45.odsek-1.pismeno-c")] := by decide
+noncomputable def act_1990_83_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-21.bod-6", "1988/194", "paragraf-45.odsek-1.pismeno-c", none⟩]
+theorem act_1990_83_plainCross_check : checkPlainCross act_1990_83_lookup act_1990_83_plainCrossRefs = [("paragraf-21.bod-6", "1988/194", "paragraf-45.odsek-1.pismeno-c")] := by decide
 
 private noncomputable def act_1990_169_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1970/100" => act_1970_100_anchorTree.checkMember tanc p
@@ -242,14 +285,14 @@ theorem act_1990_169_plainCross_check : checkPlainCross act_1990_169_lookup act_
 private noncomputable def act_1990_403_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1948/118" => act_1948_118_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1990_403_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-25.odsek-2.text", "1948/118", "paragraf-6.odsek-1", none⟩]
-theorem act_1990_403_plainCross_check : checkPlainCross act_1990_403_lookup act_1990_403_plainCrossRefs = [("paragraf-25.odsek-2.text", "1948/118", "paragraf-6.odsek-1")] := by decide
+noncomputable def act_1990_403_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-25.odsek-2", "1948/118", "paragraf-6.odsek-1", none⟩]
+theorem act_1990_403_plainCross_check : checkPlainCross act_1990_403_lookup act_1990_403_plainCrossRefs = [("paragraf-25.odsek-2", "1948/118", "paragraf-6.odsek-1")] := by decide
 
 private noncomputable def act_1991_451_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1991/455" => act_1991_455_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1991_451_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-1.text", "1991/455", "paragraf-27.odsek-2", none⟩]
-theorem act_1991_451_plainCross_check : checkPlainCross act_1991_451_lookup act_1991_451_plainCrossRefs = [("poznamky.poznamka-1.text", "1991/455", "paragraf-27.odsek-2")] := by decide
+noncomputable def act_1991_451_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-1", "1991/455", "paragraf-27.odsek-2", none⟩]
+theorem act_1991_451_plainCross_check : checkPlainCross act_1991_451_lookup act_1991_451_plainCrossRefs = [("poznamky.poznamka-1", "1991/455", "paragraf-27.odsek-2")] := by decide
 
 private noncomputable def act_1991_455_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1948/114" => act_1948_114_anchorTree.checkMember tanc p
@@ -257,20 +300,44 @@ private noncomputable def act_1991_455_lookup (tiri tanc : String) (p : Option (
   | "1948/120" => act_1948_120_anchorTree.checkMember tanc p
   | "1948/124" => act_1948_124_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1991_455_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-80.bod-3.text", "1948/114", "paragraf-4", none⟩, ⟨"paragraf-80.bod-4.text", "1948/115", "paragraf-3", none⟩, ⟨"paragraf-80.bod-5.text", "1948/120", "paragraf-3", none⟩, ⟨"paragraf-80.bod-8.text", "1948/124", "paragraf-8", none⟩]
-theorem act_1991_455_plainCross_check : checkPlainCross act_1991_455_lookup act_1991_455_plainCrossRefs = [("paragraf-80.bod-3.text", "1948/114", "paragraf-4"), ("paragraf-80.bod-4.text", "1948/115", "paragraf-3"), ("paragraf-80.bod-5.text", "1948/120", "paragraf-3"), ("paragraf-80.bod-8.text", "1948/124", "paragraf-8")] := by decide
+noncomputable def act_1991_455_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-80.bod-3", "1948/114", "paragraf-4", none⟩, ⟨"paragraf-80.bod-4", "1948/115", "paragraf-3", none⟩, ⟨"paragraf-80.bod-5", "1948/120", "paragraf-3", none⟩, ⟨"paragraf-80.bod-8", "1948/124", "paragraf-8", none⟩]
+theorem act_1991_455_plainCross_check : checkPlainCross act_1991_455_lookup act_1991_455_plainCrossRefs = [("paragraf-80.bod-3", "1948/114", "paragraf-4"), ("paragraf-80.bod-4", "1948/115", "paragraf-3"), ("paragraf-80.bod-5", "1948/120", "paragraf-3"), ("paragraf-80.bod-8", "1948/124", "paragraf-8")] := by decide
 
 private noncomputable def act_1991_513_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1990/83" => act_1990_83_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1991_513_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-772.bod-11.text", "1990/83", "paragraf-16.odsek-3", none⟩]
-theorem act_1991_513_plainCross_check : checkPlainCross act_1991_513_lookup act_1991_513_plainCrossRefs = [("paragraf-772.bod-11.text", "1990/83", "paragraf-16.odsek-3")] := by decide
+noncomputable def act_1991_513_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-772.bod-11", "1990/83", "paragraf-16.odsek-3", none⟩]
+theorem act_1991_513_plainCross_check : checkPlainCross act_1991_513_lookup act_1991_513_plainCrossRefs = [("paragraf-772.bod-11", "1990/83", "paragraf-16.odsek-3")] := by decide
+
+private noncomputable def act_1992_42_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1992_42_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-15", "1992/460", "ustavnyclanok-154.odsek-1", some [false, true, true, true, false, false, true, true, true, false, true]⟩]
+theorem act_1992_42_plainCross_check : checkPlainCross act_1992_42_lookup act_1992_42_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1992_313_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1991/229" => act_1991_229_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1992_313_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-2.odsek-1.text", "1991/229", "paragraf-33", some [true, false, false, false, true, false, true, false, false, true]⟩]
+noncomputable def act_1992_313_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-2.odsek-1", "1991/229", "paragraf-33", some [true, false, false, false, true, false, true, false, false, true]⟩]
 theorem act_1992_313_plainCross_check : checkPlainCross act_1992_313_lookup act_1992_313_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1992_542_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1992_542_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-2a", "1992/460", "ustavnyclanok-154.odsek-1", some [false, true, true, true, false, false, true, true, true, false, true]⟩]
+theorem act_1992_542_plainCross_check : checkPlainCross act_1992_542_lookup act_1992_542_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1992_543_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1992_543_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-2", "1992/460", "ustavnyclanok-154.odsek-1", some [false, true, true, true, false, false, true, true, true, false, true]⟩]
+theorem act_1992_543_plainCross_check : checkPlainCross act_1992_543_lookup act_1992_543_plainCrossRefs = [] := by decide
+
+private noncomputable def act_1992_625_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_1992_625_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-2", "1992/460", "ustavnyclanok-154.odsek-1", some [false, true, true, true, false, false, true, true, true, false, true]⟩]
+theorem act_1992_625_plainCross_check : checkPlainCross act_1992_625_lookup act_1992_625_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1995_58_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1991/92" => act_1991_92_anchorTree.checkMember tanc p
@@ -287,14 +354,14 @@ theorem act_1995_304_plainCross_check : checkPlainCross act_1995_304_lookup act_
 private noncomputable def act_1997_64_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1991/229" => act_1991_229_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1997_64_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-3.odsek-5.text", "1991/229", "paragraf-22.odsek-3", some [false, true, false, true, true, true, false, false, false, false]⟩]
+noncomputable def act_1997_64_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-3.odsek-5", "1991/229", "paragraf-22.odsek-3", some [false, true, false, true, true, true, false, false, false, false]⟩]
 theorem act_1997_64_plainCross_check : checkPlainCross act_1997_64_lookup act_1997_64_plainCrossRefs = [] := by decide
 
 private noncomputable def act_1998_194_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2002/488" => act_2002_488_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_1998_194_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-1e.text", "2002/488", "paragraf-4.odsek-3", none⟩, ⟨"poznamky.poznamka-2c.text", "2002/488", "paragraf-2", none⟩]
-theorem act_1998_194_plainCross_check : checkPlainCross act_1998_194_lookup act_1998_194_plainCrossRefs = [("poznamky.poznamka-1e.text", "2002/488", "paragraf-4.odsek-3"), ("poznamky.poznamka-2c.text", "2002/488", "paragraf-2")] := by decide
+noncomputable def act_1998_194_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-1e", "2002/488", "paragraf-4.odsek-3", none⟩, ⟨"poznamky.poznamka-2c", "2002/488", "paragraf-2", none⟩]
+theorem act_1998_194_plainCross_check : checkPlainCross act_1998_194_lookup act_1998_194_plainCrossRefs = [("poznamky.poznamka-1e", "2002/488", "paragraf-4.odsek-3"), ("poznamky.poznamka-2c", "2002/488", "paragraf-2")] := by decide
 
 private noncomputable def act_1999_131_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1998/73" => act_1998_73_anchorTree.checkMember tanc p
@@ -305,8 +372,14 @@ theorem act_1999_131_plainCross_check : checkPlainCross act_1999_131_lookup act_
 private noncomputable def act_2001_311_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1987/98" => act_1987_98_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2001_311_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-255.bod-1.text", "1987/98", "paragraf-18", none⟩]
-theorem act_2001_311_plainCross_check : checkPlainCross act_2001_311_lookup act_2001_311_plainCrossRefs = [("paragraf-255.bod-1.text", "1987/98", "paragraf-18")] := by decide
+noncomputable def act_2001_311_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-255.bod-1", "1987/98", "paragraf-18", none⟩]
+theorem act_2001_311_plainCross_check : checkPlainCross act_2001_311_lookup act_2001_311_plainCrossRefs = [("paragraf-255.bod-1", "1987/98", "paragraf-18")] := by decide
+
+private noncomputable def act_2001_315_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "2002/227" => act_2002_227_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_2001_315_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-2a", "2002/227", "ustavnyclanok-1.odsek-5", some [false, false, false, false, true, false, false, true, true, true]⟩]
+theorem act_2001_315_plainCross_check : checkPlainCross act_2001_315_lookup act_2001_315_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2001_413_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2001/381" => act_2001_381_anchorTree.checkMember tanc p
@@ -326,6 +399,12 @@ private noncomputable def act_2002_93_lookup (tiri tanc : String) (p : Option (L
 noncomputable def act_2002_93_plainCrossRefs : List CrossRefWitness := [⟨"body", "2001/566", "paragraf-102.odsek-1", none⟩]
 theorem act_2002_93_plainCross_check : checkPlainCross act_2002_93_lookup act_2002_93_plainCrossRefs = [("body", "2001/566", "paragraf-102.odsek-1")] := by decide
 
+private noncomputable def act_2002_185_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_2002_185_plainCrossRefs : List CrossRefWitness := [⟨"body", "1992/460", "ustavnyclanok-125.odsek-1", some [false, false, true, true, false, true, false, true, true, false, false]⟩, ⟨"paragraf-3a", "1992/460", "ustavnyclanok-141a.odsek-5.pismeno-a", none⟩]
+theorem act_2002_185_plainCross_check : checkPlainCross act_2002_185_lookup act_2002_185_plainCrossRefs = [("paragraf-3a", "1992/460", "ustavnyclanok-141a.odsek-5.pismeno-a")] := by decide
+
 private noncomputable def act_2002_274_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1998/143" => act_1998_143_anchorTree.checkMember tanc p
   | _ => false
@@ -341,20 +420,20 @@ theorem act_2002_328_plainCross_check : checkPlainCross act_2002_328_lookup act_
 private noncomputable def act_2002_431_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2023/53" => act_2023_53_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2002_431_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-29q.text", "2023/53", "paragraf-19", some [false, false, true, false, false, true, false, true, true, true, false]⟩]
+noncomputable def act_2002_431_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-29q", "2023/53", "paragraf-19", some [false, false, true, false, false, true, false, true, true, true, false]⟩]
 theorem act_2002_431_plainCross_check : checkPlainCross act_2002_431_lookup act_2002_431_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2003_290_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2007/39" => act_2007_39_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2003_290_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-14.text", "2007/39", "paragraf-21.odsek-2", some [false, false, false, true, true, true, true, false, false, true, true, false]⟩]
+noncomputable def act_2003_290_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-14", "2007/39", "paragraf-21.odsek-2", some [false, false, false, true, true, true, true, false, false, true, true, false]⟩]
 theorem act_2003_290_plainCross_check : checkPlainCross act_2003_290_lookup act_2003_290_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2003_291_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2007/39" => act_2007_39_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2003_291_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-10.text", "2007/39", "paragraf-21.odsek-2.pismeno-a", none⟩]
-theorem act_2003_291_plainCross_check : checkPlainCross act_2003_291_lookup act_2003_291_plainCrossRefs = [("poznamky.poznamka-10.text", "2007/39", "paragraf-21.odsek-2.pismeno-a")] := by decide
+noncomputable def act_2003_291_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-10", "2007/39", "paragraf-21.odsek-2.pismeno-a", none⟩]
+theorem act_2003_291_plainCross_check : checkPlainCross act_2003_291_lookup act_2003_291_plainCrossRefs = [("poznamky.poznamka-10", "2007/39", "paragraf-21.odsek-2.pismeno-a")] := by decide
 
 private noncomputable def act_2003_458_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2001/154" => act_2001_154_anchorTree.checkMember tanc p
@@ -367,19 +446,19 @@ theorem act_2003_458_plainCross_check : checkPlainCross act_2003_458_lookup act_
 private noncomputable def act_2003_461_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2001/311" => act_2001_311_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2003_461_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-294.bod-27.text", "2001/311", "paragraf-219.odsek-2", none⟩]
-theorem act_2003_461_plainCross_check : checkPlainCross act_2003_461_lookup act_2003_461_plainCrossRefs = [("paragraf-294.bod-27.text", "2001/311", "paragraf-219.odsek-2")] := by decide
+noncomputable def act_2003_461_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-294.bod-27", "2001/311", "paragraf-219.odsek-2", none⟩]
+theorem act_2003_461_plainCross_check : checkPlainCross act_2003_461_lookup act_2003_461_plainCrossRefs = [("paragraf-294.bod-27", "2001/311", "paragraf-219.odsek-2")] := by decide
 
 private noncomputable def act_2003_471_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1998/73" => act_1998_73_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2003_471_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-2.odsek-1.text", "1998/73", "paragraf-211.odsek-2", none⟩]
-theorem act_2003_471_plainCross_check : checkPlainCross act_2003_471_lookup act_2003_471_plainCrossRefs = [("paragraf-2.odsek-1.text", "1998/73", "paragraf-211.odsek-2")] := by decide
+noncomputable def act_2003_471_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-2.odsek-1", "1998/73", "paragraf-211.odsek-2", none⟩]
+theorem act_2003_471_plainCross_check : checkPlainCross act_2003_471_lookup act_2003_471_plainCrossRefs = [("paragraf-2.odsek-1", "1998/73", "paragraf-211.odsek-2")] := by decide
 
 private noncomputable def act_2003_553_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2001/575" => act_2001_575_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2003_553_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-29aa.text", "2001/575", "paragraf-24.odsek-5", some [false, true, false, false, true, true, true, true, false, true, true]⟩]
+noncomputable def act_2003_553_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-29aa", "2001/575", "paragraf-24.odsek-5", some [false, true, false, false, true, true, true, true, false, true, true]⟩]
 theorem act_2003_553_plainCross_check : checkPlainCross act_2003_553_lookup act_2003_553_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2003_594_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -399,7 +478,7 @@ theorem act_2004_215_plainCross_check : checkPlainCross act_2004_215_lookup act_
 private noncomputable def act_2004_455_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2002/321" => act_2002_321_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2004_455_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-43.text2.citat.poznamka-28a.text", "2002/321", "paragraf-7.odsek-5", some [true, true, false, false, true, true, false, false, true, true]⟩]
+noncomputable def act_2004_455_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-43.text2.citat.poznamka-28a", "2002/321", "paragraf-7.odsek-5", some [true, true, false, false, true, true, false, false, true, true]⟩]
 theorem act_2004_455_plainCross_check : checkPlainCross act_2004_455_lookup act_2004_455_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2004_508_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -514,8 +593,8 @@ private noncomputable def act_2009_492_lookup (tiri tanc : String) (p : Option (
   | "2009/186" => act_2009_186_anchorTree.checkMember tanc p
   | "2015/423" => act_2015_423_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2009_492_plainCrossRefs : List CrossRefWitness := [⟨"body", "2000/211", "paragraf-8", some [true, false, true, true, true, false, true, true, false, false]⟩, ⟨"body", "2002/510", "paragraf-35", none⟩, ⟨"body", "2002/510", "paragraf-65.odsek-1", none⟩, ⟨"body", "2002/510", "paragraf-73", none⟩, ⟨"body", "2008/297", "paragraf-29.odsek-3", some [false, true, true, true, false, false, false, false, false, true, false]⟩, ⟨"paragraf-101.odsek-3.text", "2002/510", "paragraf-21d", none⟩, ⟨"paragraf-102.bod-7.text", "2002/510", "paragraf-21d", none⟩, ⟨"poznamky.poznamka-23.text", "2009/186", "paragraf-4", some [true, false, true, false, true, true, false, false, false, true, false, true]⟩, ⟨"poznamky.poznamka-55a.text", "2015/423", "paragraf-21", some [false, false, true, true, false, false, false, true, false, true, true, true, false]⟩]
-theorem act_2009_492_plainCross_check : checkPlainCross act_2009_492_lookup act_2009_492_plainCrossRefs = [("body", "2002/510", "paragraf-35"), ("body", "2002/510", "paragraf-65.odsek-1"), ("body", "2002/510", "paragraf-73"), ("paragraf-101.odsek-3.text", "2002/510", "paragraf-21d"), ("paragraf-102.bod-7.text", "2002/510", "paragraf-21d")] := by decide
+noncomputable def act_2009_492_plainCrossRefs : List CrossRefWitness := [⟨"body", "2000/211", "paragraf-8", some [true, false, true, true, true, false, true, true, false, false]⟩, ⟨"body", "2002/510", "paragraf-35", none⟩, ⟨"body", "2002/510", "paragraf-65.odsek-1", none⟩, ⟨"body", "2002/510", "paragraf-73", none⟩, ⟨"body", "2008/297", "paragraf-29.odsek-3", some [false, true, true, true, false, false, false, false, false, true, false]⟩, ⟨"paragraf-101.odsek-3", "2002/510", "paragraf-21d", none⟩, ⟨"paragraf-102.bod-7", "2002/510", "paragraf-21d", none⟩, ⟨"poznamky.poznamka-23", "2009/186", "paragraf-4", some [true, false, true, false, true, true, false, false, false, true, false, true]⟩, ⟨"poznamky.poznamka-55a", "2015/423", "paragraf-21", some [false, false, true, true, false, false, false, true, false, true, true, true, false]⟩]
+theorem act_2009_492_plainCross_check : checkPlainCross act_2009_492_lookup act_2009_492_plainCrossRefs = [("body", "2002/510", "paragraf-35"), ("body", "2002/510", "paragraf-65.odsek-1"), ("body", "2002/510", "paragraf-73"), ("paragraf-101.odsek-3", "2002/510", "paragraf-21d"), ("paragraf-102.bod-7", "2002/510", "paragraf-21d")] := by decide
 
 private noncomputable def act_2009_493_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2005/7" => act_2005_7_anchorTree.checkMember tanc p
@@ -621,8 +700,8 @@ theorem act_2011_409_plainCross_check : checkPlainCross act_2011_409_lookup act_
 private noncomputable def act_2011_530_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2004/105" => act_2004_105_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2011_530_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-73.odsek-8.text", "2004/105", "paragraf-10.odsek-11", none⟩]
-theorem act_2011_530_plainCross_check : checkPlainCross act_2011_530_lookup act_2011_530_plainCrossRefs = [("paragraf-73.odsek-8.text", "2004/105", "paragraf-10.odsek-11")] := by decide
+noncomputable def act_2011_530_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-73.odsek-8", "2004/105", "paragraf-10.odsek-11", none⟩]
+theorem act_2011_530_plainCross_check : checkPlainCross act_2011_530_lookup act_2011_530_plainCrossRefs = [("paragraf-73.odsek-8", "2004/105", "paragraf-10.odsek-11")] := by decide
 
 private noncomputable def act_2012_154_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2004/43" => act_2004_43_anchorTree.checkMember tanc p
@@ -651,8 +730,8 @@ theorem act_2013_36_plainCross_check : checkPlainCross act_2013_36_lookup act_20
 private noncomputable def act_2013_106_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2004/5" => act_2004_5_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2013_106_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-12.bod-1.text", "2004/5", "paragraf-69.odsek-1", none⟩, ⟨"paragraf-12.bod-2.text", "2004/5", "paragraf-69.odsek-2", none⟩]
-theorem act_2013_106_plainCross_check : checkPlainCross act_2013_106_lookup act_2013_106_plainCrossRefs = [("paragraf-12.bod-1.text", "2004/5", "paragraf-69.odsek-1"), ("paragraf-12.bod-2.text", "2004/5", "paragraf-69.odsek-2")] := by decide
+noncomputable def act_2013_106_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-12.bod-1", "2004/5", "paragraf-69.odsek-1", none⟩, ⟨"paragraf-12.bod-2", "2004/5", "paragraf-69.odsek-2", none⟩]
+theorem act_2013_106_plainCross_check : checkPlainCross act_2013_106_lookup act_2013_106_plainCrossRefs = [("paragraf-12.bod-1", "2004/5", "paragraf-69.odsek-1"), ("paragraf-12.bod-2", "2004/5", "paragraf-69.odsek-2")] := by decide
 
 private noncomputable def act_2013_153_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2004/580" => act_2004_580_anchorTree.checkMember tanc p
@@ -700,7 +779,7 @@ theorem act_2014_181_plainCross_check : checkPlainCross act_2014_181_lookup act_
 private noncomputable def act_2014_292_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2007/543" => act_2007_543_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2014_292_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-37.text", "2007/543", "paragraf-3.odsek-1", some [false, true, true, false, false, false, true, true, true, false]⟩]
+noncomputable def act_2014_292_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-37", "2007/543", "paragraf-3.odsek-1", some [false, true, true, false, false, false, true, true, true, false]⟩]
 theorem act_2014_292_plainCross_check : checkPlainCross act_2014_292_lookup act_2014_292_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2014_321_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -733,8 +812,8 @@ theorem act_2014_397_plainCross_check : checkPlainCross act_2014_397_lookup act_
 private noncomputable def act_2015_40_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2007/343" => act_2007_343_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2015_40_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-43.odsek-1.pismeno-a.text", "2007/343", "paragraf-3", none⟩, ⟨"paragraf-43.odsek-1.pismeno-c.text", "2007/343", "paragraf-11.odsek-6", none⟩, ⟨"paragraf-43.odsek-2.pismeno-a.text", "2007/343", "paragraf-38", none⟩, ⟨"paragraf-43.odsek-2.pismeno-b.text", "2007/343", "paragraf-39", none⟩, ⟨"paragraf-43.odsek-4.text", "2007/343", "paragraf-39", none⟩]
-theorem act_2015_40_plainCross_check : checkPlainCross act_2015_40_lookup act_2015_40_plainCrossRefs = [("paragraf-43.odsek-1.pismeno-a.text", "2007/343", "paragraf-3"), ("paragraf-43.odsek-1.pismeno-c.text", "2007/343", "paragraf-11.odsek-6"), ("paragraf-43.odsek-2.pismeno-a.text", "2007/343", "paragraf-38"), ("paragraf-43.odsek-2.pismeno-b.text", "2007/343", "paragraf-39"), ("paragraf-43.odsek-4.text", "2007/343", "paragraf-39")] := by decide
+noncomputable def act_2015_40_plainCrossRefs : List CrossRefWitness := [⟨"paragraf-43.odsek-1.pismeno-a", "2007/343", "paragraf-3", none⟩, ⟨"paragraf-43.odsek-1.pismeno-c", "2007/343", "paragraf-11.odsek-6", none⟩, ⟨"paragraf-43.odsek-2.pismeno-a", "2007/343", "paragraf-38", none⟩, ⟨"paragraf-43.odsek-2.pismeno-b", "2007/343", "paragraf-39", none⟩, ⟨"paragraf-43.odsek-4", "2007/343", "paragraf-39", none⟩]
+theorem act_2015_40_plainCross_check : checkPlainCross act_2015_40_lookup act_2015_40_plainCrossRefs = [("paragraf-43.odsek-1.pismeno-a", "2007/343", "paragraf-3"), ("paragraf-43.odsek-1.pismeno-c", "2007/343", "paragraf-11.odsek-6"), ("paragraf-43.odsek-2.pismeno-a", "2007/343", "paragraf-38"), ("paragraf-43.odsek-2.pismeno-b", "2007/343", "paragraf-39"), ("paragraf-43.odsek-4", "2007/343", "paragraf-39")] := by decide
 
 private noncomputable def act_2015_61_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2009/317" => act_2009_317_anchorTree.checkMember tanc p
@@ -765,7 +844,7 @@ private noncomputable def act_2015_198_lookup (tiri tanc : String) (p : Option (
   | "2001/314" => act_2001_314_anchorTree.checkMember tanc p
   | "2004/364" => act_2004_364_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2015_198_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-4.text", "2001/314", "paragraf-4", some [false, true, true, true, true, true, true, false, false, false, false]⟩, ⟨"poznamky.poznamka-4.text", "2004/364", "paragraf-39.odsek-4.pismeno-a", some [false, true, false, true, false, false, false, true, false, true, true, true, true]⟩]
+noncomputable def act_2015_198_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-4", "2001/314", "paragraf-4", some [false, true, true, true, true, true, true, false, false, false, false]⟩, ⟨"poznamky.poznamka-4", "2004/364", "paragraf-39.odsek-4.pismeno-a", some [false, true, false, true, false, false, false, true, false, true, true, true, true]⟩]
 theorem act_2015_198_plainCross_check : checkPlainCross act_2015_198_lookup act_2015_198_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2015_272_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -811,7 +890,7 @@ theorem act_2015_387_plainCross_check : checkPlainCross act_2015_387_lookup act_
 private noncomputable def act_2015_391_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2002/128" => act_2002_128_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2015_391_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-15.text", "2002/128", "paragraf-4.odsek-5", some [false, true, false, true, true, true, false, false, true]⟩]
+noncomputable def act_2015_391_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-15", "2002/128", "paragraf-4.odsek-5", some [false, true, false, true, true, true, false, false, true]⟩]
 theorem act_2015_391_plainCross_check : checkPlainCross act_2015_391_lookup act_2015_391_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2015_422_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -843,7 +922,7 @@ theorem act_2016_125_plainCross_check : checkPlainCross act_2016_125_lookup act_
 private noncomputable def act_2016_131_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2012/298" => act_2012_298_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2016_131_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-15.text", "2012/298", "paragraf-2", some [false, false, true, false, false, false, false, true]⟩]
+noncomputable def act_2016_131_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-15", "2012/298", "paragraf-2", some [false, false, true, false, false, false, false, true]⟩]
 theorem act_2016_131_plainCross_check : checkPlainCross act_2016_131_lookup act_2016_131_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2016_290_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -883,7 +962,7 @@ private noncomputable def act_2017_243_lookup (tiri tanc : String) (p : Option (
   | "2004/523" => act_2004_523_anchorTree.checkMember tanc p
   | "2009/506" => act_2009_506_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2017_243_plainCrossRefs : List CrossRefWitness := [⟨"body", "2004/523", "paragraf-21", some [false, false, true, true, false, true, true, true, true, true, false]⟩, ⟨"paragraf-21a.odsek-15.bod.text2.citat.poznamka~3.text", "2002/151", "paragraf-13", some [false, false, false, true, false, true, false, true, true, false, false]⟩, ⟨"paragraf-21a.odsek-15.bod.text2.citat.poznamka~7.text", "2001/435", "paragraf-22", some [false, false, false, true, true, true, true, true, true, true, false]⟩, ⟨"paragraf-21a.odsek-15.bod.text2.citat.poznamka~7.text", "2009/506", "paragraf-18", some [false, false, false, true, true, false, true, true, false, true, true]⟩]
+noncomputable def act_2017_243_plainCrossRefs : List CrossRefWitness := [⟨"body", "2004/523", "paragraf-21", some [false, false, true, true, false, true, true, true, true, true, false]⟩, ⟨"paragraf-21a.odsek-15.bod.text2.citat.poznamka~3", "2002/151", "paragraf-13", some [false, false, false, true, false, true, false, true, true, false, false]⟩, ⟨"paragraf-21a.odsek-15.bod.text2.citat.poznamka~7", "2001/435", "paragraf-22", some [false, false, false, true, true, true, true, true, true, true, false]⟩, ⟨"paragraf-21a.odsek-15.bod.text2.citat.poznamka~7", "2009/506", "paragraf-18", some [false, false, false, true, true, false, true, true, false, true, true]⟩]
 theorem act_2017_243_plainCross_check : checkPlainCross act_2017_243_lookup act_2017_243_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2018_87_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -919,6 +998,12 @@ private noncomputable def act_2018_177_lookup (tiri tanc : String) (p : Option (
 noncomputable def act_2018_177_plainCrossRefs : List CrossRefWitness := [⟨"body", "2015/272", "paragraf-7.odsek-3", some [true, false, false, false, false, true, false, false, true, true, false]⟩]
 theorem act_2018_177_plainCross_check : checkPlainCross act_2018_177_lookup act_2018_177_plainCrossRefs = [] := by decide
 
+private noncomputable def act_2018_314_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_2018_314_plainCrossRefs : List CrossRefWitness := [⟨"body", "1992/460", "ustavnyclanok-125.odsek-3", some [false, false, true, true, false, true, true, true, false, true, true, true]⟩, ⟨"paragraf-102.odsek-1", "1992/460", "ustavnyclanok-125b", some [false, false, true, true, true, false, true, false, false, false, false]⟩, ⟨"paragraf-14.odsek-1", "1992/460", "ustavnyclanok-134.odsek-2", some [false, true, false, false, true, false, true, true, false, true, false]⟩, ⟨"paragraf-151.odsek-1", "1992/460", "ustavnyclanok-129.odsek-1", some [false, false, true, true, true, true, true, true, false, true, true, true]⟩, ⟨"paragraf-186.odsek-1", "1992/460", "ustavnyclanok-129.odsek-5", some [false, true, false, false, false, false, false, false, true, true, false]⟩, ⟨"paragraf-35.odsek-1", "1992/460", "ustavnyclanok-130.odsek-1.pismeno-a", some [false, true, false, false, false, true, false, true, false, true, false]⟩, ⟨"paragraf-42.odsek-2.pismeno-i", "1992/460", "ustavnyclanok-129.odsek-1", some [false, false, true, true, true, true, true, true, false, true, true, true]⟩, ⟨"paragraf-58.odsek-1.pismeno-k", "1992/460", "ustavnyclanok-129.odsek-7", some [false, true, false, false, false, false, false, true, false, true, true]⟩, ⟨"paragraf-61.odsek-3", "1992/460", "ustavnyclanok-127.odsek-5", some [false, false, true, true, true, true, false, true, true, false, false]⟩]
+theorem act_2018_314_plainCross_check : checkPlainCross act_2018_314_lookup act_2018_314_plainCrossRefs = [] := by decide
+
 private noncomputable def act_2018_346_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "1985/116" => act_1985_116_anchorTree.checkMember tanc p
   | _ => false
@@ -928,13 +1013,13 @@ theorem act_2018_346_plainCross_check : checkPlainCross act_2018_346_lookup act_
 private noncomputable def act_2019_48_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2004/340" => act_2004_340_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2019_48_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-4.text", "2004/340", "paragraf-1", some [false, false, false, false, false, false, false, false, true]⟩]
+noncomputable def act_2019_48_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-4", "2004/340", "paragraf-1", some [false, false, false, false, false, false, false, false, true]⟩]
 theorem act_2019_48_plainCross_check : checkPlainCross act_2019_48_lookup act_2019_48_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2019_150_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2011/405" => act_2011_405_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2019_150_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-51.text", "2011/405", "paragraf-37", some [true, false, false, false, false, false, false, true, true, true, false]⟩]
+noncomputable def act_2019_150_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-51", "2011/405", "paragraf-37", some [true, false, false, false, false, false, false, true, true, true, false]⟩]
 theorem act_2019_150_plainCross_check : checkPlainCross act_2019_150_lookup act_2019_150_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2019_213_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -959,7 +1044,7 @@ theorem act_2019_395_plainCross_check : checkPlainCross act_2019_395_lookup act_
 private noncomputable def act_2020_282_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2017/280" => act_2017_280_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2020_282_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-18.text", "2017/280", "paragraf-5.odsek-3.pismeno-b", some [true, false, true, true, false, true, true, true, false, true, true, true]⟩]
+noncomputable def act_2020_282_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-18", "2017/280", "paragraf-5.odsek-3.pismeno-b", some [true, false, true, true, false, true, true, true, false, true, true, true]⟩]
 theorem act_2020_282_plainCross_check : checkPlainCross act_2020_282_lookup act_2020_282_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2020_312_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -978,10 +1063,11 @@ noncomputable def act_2020_421_plainCrossRefs : List CrossRefWitness := [⟨"bod
 theorem act_2020_421_plainCross_check : checkPlainCross act_2020_421_lookup act_2020_421_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2020_423_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
   | "2001/483" => act_2001_483_anchorTree.checkMember tanc p
   | "2003/525" => act_2003_525_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2020_423_plainCrossRefs : List CrossRefWitness := [⟨"body", "2001/483", "paragraf-91.odsek-10", some [true, true, false, false, true, true, false, true, true, true, false, false, false]⟩, ⟨"body", "2003/525", "paragraf-9.odsek-4", some [true, false, false, true, true, true, true, false]⟩]
+noncomputable def act_2020_423_plainCrossRefs : List CrossRefWitness := [⟨"body", "1992/460", "ustavnyclanok-125.odsek-1", some [false, false, true, true, false, true, false, true, true, false, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-127", some [false, false, true, true, true, true, false, false, false, false, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-127.odsek-5", some [false, false, true, true, true, true, false, true, true, false, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-134.odsek-2", some [false, true, false, false, true, false, true, true, false, true, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-138.odsek-3", some [false, true, false, true, false, false, true, false, true, false, true]⟩, ⟨"body", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-a", some [false, true, false, true, false, true, true, false, true, true, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-b", some [false, true, false, true, false, true, true, true, false, false, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-146", some [false, true, true, false, false, true, true, false, true, false, true]⟩, ⟨"body", "1992/460", "ustavnyclanok-146.odsek-2", some [false, true, true, false, false, true, true, true, false, false, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-147.odsek-2", some [false, true, true, false, true, false, false, true, true, false, false]⟩, ⟨"body", "1992/460", "ustavnyclanok-7.odsek-5", some [true, true, false, true, false, true, false, true, false, true, true]⟩, ⟨"body", "2001/483", "paragraf-91.odsek-10", some [true, true, false, false, true, true, false, true, true, true, false, false, false]⟩, ⟨"body", "2003/525", "paragraf-9.odsek-4", some [true, false, false, true, true, true, true, false]⟩, ⟨"paragraf-11a.odsek-1", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-b", some [false, true, false, true, false, true, true, true, false, false, false]⟩, ⟨"paragraf-11~1.odsek-1", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-a", some [false, true, false, true, false, true, true, false, true, true, false]⟩, ⟨"paragraf-11~1.odsek-1", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-b", some [false, true, false, true, false, true, true, true, false, false, false]⟩, ⟨"paragraf-11~1.odsek-2.pismeno-a", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-a", some [false, true, false, true, false, true, true, false, true, true, false]⟩, ⟨"paragraf-11~1.odsek-2.pismeno-b", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-b", some [false, true, false, true, false, true, true, true, false, false, false]⟩, ⟨"paragraf-11~1.odsek-2.pismeno-d", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-b", some [false, true, false, true, false, true, true, true, false, false, false]⟩, ⟨"paragraf-11~1.odsek-2.pismeno-e", "1992/460", "ustavnyclanok-141a.odsek-2.pismeno-a", some [false, true, false, true, false, true, true, false, true, true, false]⟩, ⟨"paragraf-131a.odsek-1", "1992/460", "ustavnyclanok-125.odsek-1", some [false, false, true, true, false, true, false, true, true, false, false]⟩, ⟨"paragraf-131a.odsek-2", "1992/460", "ustavnyclanok-125.odsek-1", some [false, false, true, true, false, true, false, true, true, false, false]⟩, ⟨"paragraf-131a.odsek-3", "1992/460", "ustavnyclanok-125.odsek-1", some [false, false, true, true, false, true, false, true, true, false, false]⟩, ⟨"paragraf-131a.odsek-4", "1992/460", "ustavnyclanok-125.odsek-1", some [false, false, true, true, false, true, false, true, true, false, false]⟩, ⟨"paragraf-221.odsek-1", "1992/460", "ustavnyclanok-136.odsek-3", some [false, true, false, false, true, true, true, false, true, true, true, true]⟩, ⟨"paragraf-27f.odsek-1", "1992/460", "ustavnyclanok-147", some [false, true, true, false, false, true, true, true, false, true, true, true]⟩, ⟨"paragraf-29a.odsek-1", "1992/460", "ustavnyclanok-148.odsek-4", some [false, true, true, false, true, false, true, true, false, false, false]⟩, ⟨"paragraf-3b.odsek-1", "1992/460", "ustavnyclanok-141b", some [false, true, false, true, true, true, true, false, false, true, true]⟩]
 theorem act_2020_423_plainCross_check : checkPlainCross act_2020_423_lookup act_2020_423_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2021_133_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -993,7 +1079,7 @@ theorem act_2021_133_plainCross_check : checkPlainCross act_2021_133_lookup act_
 private noncomputable def act_2021_170_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2012/251" => act_2012_251_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2021_170_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-11.text", "2012/251", "paragraf-11.odsek-1.pismeno-b", some [false, false, false, false, false, false, true, false, true, true, false, true, true, true]⟩]
+noncomputable def act_2021_170_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-11", "2012/251", "paragraf-11.odsek-1.pismeno-b", some [false, false, false, false, false, false, true, false, true, true, false, true, true, true]⟩]
 theorem act_2021_170_plainCross_check : checkPlainCross act_2021_170_lookup act_2021_170_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2021_215_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -1036,9 +1122,10 @@ noncomputable def act_2022_121_plainCrossRefs : List CrossRefWitness := [⟨"bod
 theorem act_2022_121_plainCross_check : checkPlainCross act_2022_121_lookup act_2022_121_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2022_151_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
   | "2001/483" => act_2001_483_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2022_151_plainCrossRefs : List CrossRefWitness := [⟨"body", "2001/483", "paragraf-91.odsek-10", some [true, true, false, false, true, true, false, true, true, true, false, false, false]⟩]
+noncomputable def act_2022_151_plainCrossRefs : List CrossRefWitness := [⟨"body", "2001/483", "paragraf-91.odsek-10", some [true, true, false, false, true, true, false, true, true, true, false, false, false]⟩, ⟨"paragraf-58a.odsek-3", "1992/460", "ustavnyclanok-146", some [false, true, true, false, false, true, true, false, true, false, true]⟩]
 theorem act_2022_151_plainCross_check : checkPlainCross act_2022_151_lookup act_2022_151_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2022_199_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -1047,6 +1134,12 @@ private noncomputable def act_2022_199_lookup (tiri tanc : String) (p : Option (
   | _ => false
 noncomputable def act_2022_199_plainCrossRefs : List CrossRefWitness := [⟨"body", "2011/404", "paragraf-2.odsek-4", some [false, true, false, false, true, true, false, false, false, true, true, true, true]⟩, ⟨"body", "2013/417", "paragraf-10", some [false, false, false, false, false, false, true, false, true, true, false]⟩]
 theorem act_2022_199_plainCross_check : checkPlainCross act_2022_199_lookup act_2022_199_plainCrossRefs = [] := by decide
+
+private noncomputable def act_2022_345_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
+  | "1992/460" => act_1992_460_anchorTree.checkMember tanc p
+  | _ => false
+noncomputable def act_2022_345_plainCrossRefs : List CrossRefWitness := [⟨"body", "1992/460", "ustavnyclanok-16.odsek-2", some [true, false, false, false, false, false, true, false, true, true, false]⟩]
+theorem act_2022_345_plainCross_check : checkPlainCross act_2022_345_lookup act_2022_345_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2023_146_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2012/321" => act_2012_321_anchorTree.checkMember tanc p
@@ -1072,8 +1165,8 @@ theorem act_2023_205_plainCross_check : checkPlainCross act_2023_205_lookup act_
 private noncomputable def act_2023_207_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2017/18" => act_2017_18_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2023_207_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-7.text", "2017/18", "paragraf-12", none⟩]
-theorem act_2023_207_plainCross_check : checkPlainCross act_2023_207_lookup act_2023_207_plainCrossRefs = [("poznamky.poznamka-7.text", "2017/18", "paragraf-12")] := by decide
+noncomputable def act_2023_207_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-7", "2017/18", "paragraf-12", none⟩]
+theorem act_2023_207_plainCross_check : checkPlainCross act_2023_207_lookup act_2023_207_plainCrossRefs = [("poznamky.poznamka-7", "2017/18", "paragraf-12")] := by decide
 
 private noncomputable def act_2023_272_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2019/95" => act_2019_95_anchorTree.checkMember tanc p
@@ -1088,7 +1181,7 @@ private noncomputable def act_2023_277_lookup (tiri tanc : String) (p : Option (
   | "2015/358" => act_2015_358_anchorTree.checkMember tanc p
   | "2017/280" => act_2017_280_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2023_277_plainCrossRefs : List CrossRefWitness := [⟨"body", "2005/300", "paragraf-225", some [false, true, false, true, false, false, false, false, false, true, true, true, false]⟩, ⟨"body", "2015/358", "paragraf-2", some [false, true, false, true, false, false, true, true, false]⟩, ⟨"body", "2015/358", "paragraf-7", some [true, false, false, true, true, true, false, false, true]⟩, ⟨"body", "2015/358", "paragraf-8", some [true, false, true, true, false, true, true, true, false]⟩, ⟨"body", "2017/280", "paragraf-12.odsek-15", some [false, false, false, true, true, true, true, false, false, true, true, true]⟩, ⟨"paragraf-12.odsek-19.bod.text2.citat.poznamka~3.text", "2013/305", "paragraf-19", some [false, false, true, true, false, false, false, true, true, false, true, true]⟩]
+noncomputable def act_2023_277_plainCrossRefs : List CrossRefWitness := [⟨"body", "2005/300", "paragraf-225", some [false, true, false, true, false, false, false, false, false, true, true, true, false]⟩, ⟨"body", "2015/358", "paragraf-2", some [false, true, false, true, false, false, true, true, false]⟩, ⟨"body", "2015/358", "paragraf-7", some [true, false, false, true, true, true, false, false, true]⟩, ⟨"body", "2015/358", "paragraf-8", some [true, false, true, true, false, true, true, true, false]⟩, ⟨"body", "2017/280", "paragraf-12.odsek-15", some [false, false, false, true, true, true, true, false, false, true, true, true]⟩, ⟨"paragraf-12.odsek-19.bod.text2.citat.poznamka~3", "2013/305", "paragraf-19", some [false, false, true, true, false, false, false, true, true, false, true, true]⟩]
 theorem act_2023_277_plainCross_check : checkPlainCross act_2023_277_lookup act_2023_277_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2023_309_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -1180,7 +1273,7 @@ theorem act_2025_312_plainCross_check : checkPlainCross act_2025_312_lookup act_
 private noncomputable def act_2025_383_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2013/305" => act_2013_305_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2025_383_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-8.text", "2013/305", "paragraf-2.odsek-2.pismeno-e", some [false, false, true, true, false, true, false, true, false, false, true, false]⟩]
+noncomputable def act_2025_383_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-8", "2013/305", "paragraf-2.odsek-2.pismeno-e", some [false, false, true, true, false, true, false, true, false, false, true, false]⟩]
 theorem act_2025_383_plainCross_check : checkPlainCross act_2025_383_lookup act_2025_383_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2025_406_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
@@ -1212,7 +1305,7 @@ theorem act_2026_118_plainCross_check : checkPlainCross act_2026_118_lookup act_
 private noncomputable def act_2026_203_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with
   | "2025/312" => act_2025_312_anchorTree.checkMember tanc p
   | _ => false
-noncomputable def act_2026_203_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-36.text", "2025/312", "paragraf-29.odsek-5", some [false, true, true, false, true, true, false, false, false, false, true, true]⟩]
+noncomputable def act_2026_203_plainCrossRefs : List CrossRefWitness := [⟨"poznamky.poznamka-36", "2025/312", "paragraf-29.odsek-5", some [false, true, true, false, true, true, false, false, false, false, true, true]⟩]
 theorem act_2026_203_plainCross_check : checkPlainCross act_2026_203_lookup act_2026_203_plainCrossRefs = [] := by decide
 
 private noncomputable def act_2026_262_lookup (tiri tanc : String) (p : Option (List Bool)) : Bool := match tiri with

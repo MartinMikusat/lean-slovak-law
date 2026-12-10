@@ -214,15 +214,15 @@ export const translations = {
 		methodology: {
 			title: 'Architektúra dôkazov a priebežná aktualizácia',
 			desc: 'Projekt je navrhnutý tak, aby automaticky sledoval nové zákony, novely a zrušenia v Zbierke zákonov SR.',
-			archTitle: 'Ako Lean 4 overí 324 492 odkazov',
+			archTitle: 'Ako Lean 4 overí {totalRefs} odkazov',
 			archBody:
-				'Overenie prebieha v piatich vrstvách: SkLaw.Basic definuje dátové typy a strom IdxTree, SkLaw.Index obsahuje registre všetkých predpisov, SkLaw.Acts.* preveruje vnútorné odkazy každého predpisu, SkLaw.Cross.* páruje fragmentové kotvy medzi dvoma účinnými predpismi a piata vrstva SkLaw.PlainCross páruje neoznačené textové medzizákonné citácie § medzi predpismi Z. z. a Zb. Dáta sú označené noncomputable, aby ich jadro prijalo bez vyhodnotenia, a každý register je vyvážený binárny strom IdxTree String delený do @[noinline] podstromov. Každý odkaz nesie vopred vypočítanú bitovú cestu, takže by decide overí rozlíšenie v čase O(log N) (~15 krokov jadra) bez jediného sorry alebo native_decide.',
+				'Overenie prebieha v piatich vrstvách: SkLaw.Basic definuje dátové typy a strom IdxTree, SkLaw.Index obsahuje registre všetkých predpisov, SkLaw.Acts.* preveruje vnútorné odkazy každého predpisu, SkLaw.Cross.* páruje fragmentové kotvy medzi dvoma účinnými predpismi a piata vrstva SkLaw.PlainCross páruje neoznačené textové medzizákonné citácie § a ústavných článkov medzi predpismi Z. z. a Zb. Dáta sú označené noncomputable, aby ich jadro prijalo bez vyhodnotenia, a každý register je vyvážený binárny strom IdxTree String delený do @[noinline] podstromov. Každý odkaz nesie vopred vypočítanú bitovú cestu, takže by decide overí rozlíšenie v čase O(log N) (~15 krokov jadra) bez jediného sorry alebo native_decide.',
 			plainCrossTitle: 'Piata vrstva: neoznačené medzizákonné citácie',
 			plainCrossBody:
-				'Piata vrstva SkLaw.PlainCross pokrýva 359 neoznačených textových medzizákonných citácií § naprieč predpismi Zbierky Z. z. a Zb., z ktorých je 55 nefunkčných v 34 citujúcich predpisoch. Každý záznam bol overený priamo voči surovému HTML zo Slov-Lexu s nulovým podielom falošných hlásení.',
+				'Piata vrstva SkLaw.PlainCross pokrýva {plainCrossRefs} neoznačených textových medzizákonných citácií § a ústavných článkov naprieč predpismi Zbierky Z. z. a Zb., z ktorých je {plainCrossFaults} nefunkčných v {plainCrossFaultyActs} citujúcich predpisoch (vrátane odkazu zákona č. 185/2002 Z. z. na neexistujúci čl. 141a ods. 5 písm. a) Ústavy SR). Každý záznam bol overený priamo voči surovému HTML zo Slov-Lexu s nulovým podielom falošných hlásení.',
 			metaTitle: 'Meta-vety, dôkazy nečlenstva a brána axióm',
 			metaBody:
-				'Formálne meta-vety v SkLaw.Proofs (7) dokazujú správnosť a úplnosť jadrového overenia priamo v Lean 4. Modul SkLaw.VerifyFaults dokazuje všetkých 9 označených vnútorných chýb ako skutočné nečlenstvo cieľa (target ∉ anchorTree.toList) vyčerpávajúcim memLinear. Napokon SkLaw.AuditAxioms pri kompilácii prejde Lean.collectAxioms cez všetkých 19 682 viet a vynucuje bránu: nula sorryAx, nula native_decide a nula vlastných axióm.',
+				'Formálne meta-vety v SkLaw.Proofs ({metaTheorems}) dokazujú správnosť a úplnosť všetkých overovacích predikátov priamo v jadre Lean 4. Modul SkLaw.VerifyFaults dokazuje všetkých {nonMembershipProofs} označených vnútorných chýb ako skutočné nečlenstvo cieľa (target ∉ anchorTree.toList) vyčerpávajúcim memLinear. Napokon SkLaw.AuditAxioms pri kompilácii prejde Lean.collectAxioms cez všetky importované vety a vynucuje bránu: nula sorryAx, nula native_decide a nula vlastných axióm.',
 			syncTitle: 'Automatické sledovanie zmien v zákone',
 			syncBody:
 				'Prírastkový synchronizátor (tools/sync_slovlex.py) kontroluje nové ročníky, nedávne predpisy, novelizácie a zrušenia na static.slov-lex.sk, nanovo vygeneruje moduly Lean 4, overí všetky vety cez lake build, zapíše nový bod do histórie a cez plánovaný GitHub Actions workflow každý týždeň aktualizuje túto stránku.',
@@ -447,15 +447,15 @@ export const translations = {
 		methodology: {
 			title: 'Kernel architecture & continuous sync',
 			desc: 'Built to stay synchronized with Zbierka zákonov SR automatically as Parliament enacts new laws and amendments.',
-			archTitle: 'How Lean 4 checks 324,492 references',
+			archTitle: 'How Lean 4 checks {totalRefs} references',
 			archBody:
-				'Verification runs in five layers: SkLaw.Basic defines the data types and the IdxTree, SkLaw.Index holds the catalog registers, SkLaw.Acts.* checks every internal reference of each act, SkLaw.Cross.* resolves fragment anchors between two active statutes, and a fifth layer, SkLaw.PlainCross, resolves untagged plain-text cross-statute § citations between Z. z. and Zb. acts. The data is marked noncomputable so the kernel accepts it without evaluation, and every register is a balanced IdxTree String split into @[noinline] subtrees. Each reference carries its bit-path witness, so by decide verifies every resolution in O(log N) (~15 kernel steps) with zero sorry and zero native_decide.',
+				'Verification runs in five layers: SkLaw.Basic defines the data types and the IdxTree, SkLaw.Index holds the catalog registers, SkLaw.Acts.* checks every internal reference of each act, SkLaw.Cross.* resolves fragment anchors between two active statutes, and a fifth layer, SkLaw.PlainCross, resolves untagged plain-text cross-statute § and constitutional-article citations across Z. z. and Zb. acts. The data is marked noncomputable so the kernel accepts it without evaluation, and every register is a balanced IdxTree String split into @[noinline] subtrees. Each reference carries its bit-path witness, so by decide verifies every resolution in O(log N) (~15 kernel steps) with zero sorry and zero native_decide.',
 			plainCrossTitle: 'Layer 5: untagged cross-statute citations',
 			plainCrossBody:
-				'Layer 5 (SkLaw.PlainCross) covers 359 untagged plain-text cross-statute § citations across Z. z. and Zb. acts; 55 are broken, spread over 34 citing acts. Every finding was verified directly against the raw Slov-Lex HTML with a 0% false-positive rate.',
+				'Layer 5 (SkLaw.PlainCross) covers {plainCrossRefs} untagged plain-text cross-statute § and constitutional-article citations across Z. z. and Zb. acts; {plainCrossFaults} are broken across {plainCrossFaultyActs} citing acts (including Judicial Council Act 185/2002 Z. z. citing nonexistent Art. 141a(5)(a) of the Slovak Constitution). Every finding was verified directly against the raw Slov-Lex HTML with a 0% false-positive rate.',
 			metaTitle: 'Meta-theorems, non-membership proofs, and the axiom gate',
 			metaBody:
-				'Formal meta-theorems in SkLaw.Proofs (7) prove the soundness and completeness of the kernel checker itself in Lean 4. SkLaw.VerifyFaults proves all 9 tagged internal faults as true non-membership (target ∉ anchorTree.toList) via exhaustive memLinear. Finally, SkLaw.AuditAxioms runs Lean.collectAxioms over all 19,682 theorems at compile time and enforces a hard gate: zero sorryAx, zero native_decide, and zero custom axioms.',
+				'Formal meta-theorems in SkLaw.Proofs ({metaTheorems}) prove the soundness and completeness of every kernel checker predicate directly in Lean 4. SkLaw.VerifyFaults proves all {nonMembershipProofs} tagged internal faults as true non-membership (target ∉ anchorTree.toList) via exhaustive memLinear. Finally, SkLaw.AuditAxioms runs Lean.collectAxioms over imported theorems at compile time and enforces a hard gate: zero sorryAx, zero native_decide, and zero custom axioms.',
 			syncTitle: 'Keeping up with future laws',
 			syncBody:
 				'An incremental updater (tools/sync_slovlex.py) checks new years, recent acts, amendments, and repeals on static.slov-lex.sk, regenerates the Lean 4 shards, verifies all proofs with lake build, appends a snapshot to history, and rebuilds this static site automatically via weekly GitHub Actions.',
