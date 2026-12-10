@@ -2,6 +2,7 @@ import Lean
 import SkLaw.Basic
 import SkLaw.Proofs
 import SkLaw.VerifyFaults
+import SkLaw.VerifyPlainCross
 import SkLaw.PlainCross
 import SkLaw.Acts.Shard000
 import SkLaw.Cross.Cross000

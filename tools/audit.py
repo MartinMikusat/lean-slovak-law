@@ -36,6 +36,7 @@ LEAN_TOKEN_RE = re.compile(r"/-|-/|--|\"|\n")
 REQUIRED_LEAN_FILES = [
     Path("SkLaw/Proofs.lean"),
     Path("SkLaw/VerifyFaults.lean"),
+    Path("SkLaw/VerifyPlainCross.lean"),
     Path("SkLaw/PlainCross.lean"),
     Path("SkLaw/AuditAxioms.lean"),
 ]
@@ -128,6 +129,7 @@ def theorem_counts() -> dict:
     counts = {
         "SkLaw/Proofs.lean": count_theorems(Path("SkLaw/Proofs.lean")),
         "SkLaw/VerifyFaults.lean": count_theorems(Path("SkLaw/VerifyFaults.lean")),
+        "SkLaw/VerifyPlainCross.lean": count_theorems(Path("SkLaw/VerifyPlainCross.lean")),
         "SkLaw/PlainCross.lean": count_theorems(Path("SkLaw/PlainCross.lean")),
     }
     acts_dir = Path("SkLaw/Acts")

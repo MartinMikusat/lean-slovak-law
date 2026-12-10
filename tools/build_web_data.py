@@ -124,7 +124,10 @@ def main():
     if not sklaw_dir.exists():
         sklaw_dir = Path("SkLaw")
     meta_theorems = count_theorems(sklaw_dir / "Proofs.lean")
-    non_membership_proofs = count_theorems(sklaw_dir / "VerifyFaults.lean")
+    non_membership_proofs = (
+        count_theorems(sklaw_dir / "VerifyFaults.lean")
+        + count_theorems(sklaw_dir / "VerifyPlainCross.lean")
+    )
     plain_cross_theorems = count_theorems(sklaw_dir / "PlainCross.lean")
     act_theorems = int(counts.get("instruments", 0) or 0) * 7
     cross_theorems = int(counts.get("cross_theorems", 0) or 0)

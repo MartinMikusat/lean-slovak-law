@@ -22,6 +22,7 @@ update:
 	python3 tools/generate_lean.py --shard-size 40
 	python3 tools/generate_plain_cross.py
 	python3 tools/generate_verify_faults.py
+	python3 tools/generate_verify_plain_cross.py
 	python3 tools/build_lean.py --jobs $(LAKE_JOBS) --cross-jobs 1
 	python3 tools/audit.py
 	python3 tools/build_web_data.py --snapshot-date $(SNAPSHOT_DATE)
@@ -32,6 +33,7 @@ update-full:
 	python3 tools/generate_lean.py --shard-size 40
 	python3 tools/generate_plain_cross.py
 	python3 tools/generate_verify_faults.py
+	python3 tools/generate_verify_plain_cross.py
 	python3 tools/build_lean.py --jobs $(LAKE_JOBS) --cross-jobs 1
 	python3 tools/audit.py
 	python3 tools/build_web_data.py --snapshot-date $(SNAPSHOT_DATE)
