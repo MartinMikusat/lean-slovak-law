@@ -5,16 +5,16 @@ SNAPSHOT_DATE ?= $(shell date -u +%Y-%m-%d)
 verify:
 	lake build
 	python3 tools/audit.py --ci
-	cd web && npm run check && npm run build
+	cd web && bun run check && bun run build
 
 web-data:
 	python3 tools/build_web_data.py --snapshot-date $(SNAPSHOT_DATE)
 
 web-build: web-data
-	cd web && npm run check && npm run build
+	cd web && bun run check && bun run build
 
 web-dev:
-	cd web && npm run dev
+	cd web && bun run dev
 
 update:
 	python3 tools/sync_slovlex.py --mode fast --snapshot-date $(SNAPSHOT_DATE)
@@ -22,7 +22,7 @@ update:
 	lake build
 	python3 tools/audit.py
 	python3 tools/build_web_data.py --snapshot-date $(SNAPSHOT_DATE)
-	cd web && npm run check && npm run build
+	cd web && bun run check && bun run build
 
 update-full:
 	python3 tools/sync_slovlex.py --mode full --snapshot-date $(SNAPSHOT_DATE)
@@ -30,4 +30,4 @@ update-full:
 	lake build
 	python3 tools/audit.py
 	python3 tools/build_web_data.py --snapshot-date $(SNAPSHOT_DATE)
-	cd web && npm run check && npm run build
+	cd web && bun run check && bun run build

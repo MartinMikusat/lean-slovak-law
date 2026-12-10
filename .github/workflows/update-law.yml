@@ -38,11 +38,7 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+      - uses: oven-sh/setup-bun@v2
 
       - name: Sync latest Slov-Lex changes
         id: sync
@@ -67,7 +63,7 @@ jobs:
       - name: Rebuild SvelteKit static data & verify site
         run: |
           python3 tools/build_web_data.py --snapshot-date "${{ steps.sync.outputs.snapshot_date }}"
-          cd web && npm ci && npm run check && npm run build
+          cd web && bun install --frozen-lockfile && bun run check && bun run build
 
       - name: Commit and push updated laws & findings
         run: |

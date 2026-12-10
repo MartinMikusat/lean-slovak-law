@@ -27,15 +27,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+      - uses: oven-sh/setup-bun@v2
 
       - name: Install & build SvelteKit site
         working-directory: web
         run: |
-          npm ci
-          npm run check
-          npm run build
+          bun install --frozen-lockfile
+          bun run check
+          bun run build

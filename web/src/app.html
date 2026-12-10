@@ -1,13 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="sk">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Lean Slovak Law — Formal Verification of Zbierka zákonov SR</title>
+		<title>Slovenské právo v Lean 4 — Formálna verifikácia Zbierky zákonov SR</title>
 		<meta
 			name="description"
-			content="4,885 active consolidated laws and regulations of Slovakia formalized in Lean 4, with 24,425 kernel-checked cross-reference theorems."
+			content="4 885 účinných konsolidovaných predpisov Slovenskej republiky formalizovaných v Lean 4 s 24 425 strojovo overenými vetami."
 		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+			rel="stylesheet"
+		/>
+		<script>
+			(function () {
+				try {
+					var t = localStorage.getItem('sklaw-theme');
+					if (!t) {
+						t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+					}
+					document.documentElement.setAttribute('data-theme', t);
+					var l = localStorage.getItem('sklaw-lang');
+					if (l === 'en' || l === 'sk') {
+						document.documentElement.setAttribute('lang', l);
+					}
+				} catch (e) {}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body>
