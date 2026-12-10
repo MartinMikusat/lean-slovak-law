@@ -53,7 +53,10 @@ jobs:
           fi
 
       - name: Regenerate Lean 4 shards & results
-        run: python3 tools/generate_lean.py --shard-size 40
+        run: |
+          python3 tools/generate_lean.py --shard-size 40
+          python3 tools/generate_plain_cross.py
+          python3 tools/generate_verify_faults.py
 
       - name: Verify all Lean 4 proofs & audit
         run: |

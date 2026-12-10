@@ -7,6 +7,7 @@
 
 	type TabKey =
 		| 'cross_anchor'
+		| 'plainCross'
 		| 'plain_internal'
 		| 'internal'
 		| 'repealed'
@@ -69,7 +70,22 @@
 		url: string;
 	}
 
-	interface CrossAnchorFault {
+	interface PlainCrossFault {
+	iri: string;
+	year: number;
+	citation: string;
+	title: string;
+	kind: string;
+	site: string;
+	targetIri: string;
+	targetCitation: string;
+	targetTitle: string;
+	targetAnchor: string;
+	url: string;
+	targetUrl: string;
+}
+
+interface CrossAnchorFault {
 		iri: string;
 		year: number;
 		citation: string;
@@ -89,6 +105,7 @@
 		plain_external_faults: PlainExternalFault[];
 		plain_internal_faults: PlainInternalFault[];
 		cross_anchor_faults: CrossAnchorFault[];
+		plainCrossFaults: PlainCrossFault[];
 		repealed_by_target: RepealedTarget[];
 	}
 
@@ -105,6 +122,20 @@
 	let loadError = $state<string | null>(null);
 
 	onMount(async () => {
+		const tabParam = new URLSearchParams(window.location.search).get('tab');
+		const tabAliases: Record<string, TabKey> = {
+			cross: 'cross_anchor',
+			cross_anchor: 'cross_anchor',
+			internal: 'internal',
+			plain_internal: 'plain_internal',
+			plainCross: 'plainCross',
+			plain_cross: 'plainCross',
+			repealed: 'repealed',
+			duplicates: 'duplicates',
+			plain_external: 'plain_external'
+		};
+		const initialTab = tabParam ? tabAliases[tabParam] : undefined;
+		if (initialTab) activeTab = initialTab;
 		try {
 			const res = await fetch(`${base}/data/faults.json`);
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -117,6 +148,7 @@
 	function setTab(tab: TabKey) {
 		activeTab = tab;
 		pageNum = 1;
+		window.history.replaceState({}, '', `${window.location.pathname}?tab=${tab}`);
 	}
 
 	const q = $derived(search.trim().toLowerCase());
@@ -211,8 +243,34 @@
 		});
 	});
 
+	const plainCrossPost1993Count = $derived.by(() => {
+		if (!faults) return 0;
+		return (faults.plainCrossFaults ?? []).filter((r) => r.year >= 1993).length;
+	});
+
+	const filteredPlainCross = $derived.by(() => {
+		if (!faults) return [];
+		const rows = faults.plainCrossFaults ?? [];
+		return rows.filter((r) => {
+			if (eraFilter === 'post1993' && r.year < 1993) return false;
+			if (eraFilter === 'pre1993' && r.year >= 1993) return false;
+			if (!q) return true;
+			return (
+				r.iri.includes(q) ||
+				r.citation.toLowerCase().includes(q) ||
+				r.title.toLowerCase().includes(q) ||
+				r.targetIri.includes(q) ||
+				r.targetCitation.toLowerCase().includes(q) ||
+				r.targetTitle.toLowerCase().includes(q) ||
+				r.site.toLowerCase().includes(q) ||
+				r.targetAnchor.toLowerCase().includes(q)
+			);
+		});
+	});
+
 	const activeRowCount = $derived.by(() => {
 		if (activeTab === 'cross_anchor') return filteredCrossAnchor.length;
+		if (activeTab === 'plainCross') return filteredPlainCross.length;
 		if (activeTab === 'internal') return filteredInternal.length;
 		if (activeTab === 'plain_internal') return filteredPlainInternal.length;
 		if (activeTab === 'repealed') return filteredRepealed.length;
@@ -247,6 +305,17 @@
 		>
 			{t.explorer.tabs.cross_anchor}
 			<span class="tab-n mono">{appState.fmt(c.cross_anchor_faults)}</span>
+		</button>
+		<button
+			type="button"
+			role="tab"
+			aria-selected={activeTab === 'plainCross'}
+			class="tab"
+			class:active={activeTab === 'plainCross'}
+			onclick={() => setTab('plainCross')}
+		>
+			{t.explorer.tabs.plainCross}
+			<span class="tab-n mono">{appState.fmt(c.plain_cross_faults)}</span>
 		</button>
 		<button
 			type="button"
@@ -330,9 +399,19 @@
 			/>
 		</div>
 
-		{#if activeTab === 'plain_internal' || activeTab === 'cross_anchor'}
-			{@const postCount = activeTab === 'cross_anchor' ? crossPost1993Count : summary.post_1993_plain_int_faults}
-			{@const allCount = activeTab === 'cross_anchor' ? c.cross_anchor_faults : c.plain_int_faults}
+		{#if activeTab === 'plain_internal' || activeTab === 'cross_anchor' || activeTab === 'plainCross'}
+			{@const postCount =
+				activeTab === 'cross_anchor'
+					? crossPost1993Count
+					: activeTab === 'plainCross'
+						? plainCrossPost1993Count
+						: summary.post_1993_plain_int_faults}
+			{@const allCount =
+				activeTab === 'cross_anchor'
+					? c.cross_anchor_faults
+					: activeTab === 'plainCross'
+						? c.plain_cross_faults
+						: c.plain_int_faults}
 			<div class="era-group" role="group">
 				<button
 					type="button"
@@ -401,6 +480,33 @@
 								<a href={r.target_url} target="_blank" rel="noreferrer">{r.target_citation}</a>
 							</td>
 							<td class="mono bad">{appState.formatAnchor(r.target_anchor)}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		{:else if activeTab === 'plainCross'}
+			<table class="data-table">
+				<thead>
+					<tr>
+						<th>{t.explorer.cols.citingStatute}</th>
+						<th>{t.explorer.cols.title}</th>
+						<th>{t.explorer.cols.site}</th>
+						<th>{t.explorer.cols.targetStatute}</th>
+						<th>{t.explorer.cols.missingAnchor}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each filteredPlainCross.slice(sliceStart, sliceEnd) as r}
+						<tr>
+							<td class="mono nowrap">
+								<a href={r.url} target="_blank" rel="noreferrer">{r.citation}</a>
+							</td>
+							<td class="title-cell">{r.title}</td>
+							<td class="mono">{appState.formatAnchor(r.site)}</td>
+							<td class="mono nowrap">
+								<a href={r.targetUrl} target="_blank" rel="noreferrer">{r.targetCitation}</a>
+							</td>
+							<td class="mono bad">{appState.formatAnchor(r.targetAnchor)}</td>
 						</tr>
 					{/each}
 				</tbody>

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Builds enriched static JSON data bundles for the SvelteKit site (`web/src/lib/data/`)
-from `results/*.csv`, `results/counts.json`, and `data/year_catalog.json` (if present),
+from `results/*.csv`, `results/counts.json`, `results/plain-cross-counts.json` (if present),
+`SkLaw/*.lean` theorem counts, and `data/year_catalog.json` (if present),
 and records a longitudinal snapshot entry in `results/history.jsonl`.
 
 Zero external dependencies (Python 3 stdlib only).
@@ -44,6 +45,16 @@ def load_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def count_theorems(path: Path) -> int:
+    if not path.exists():
+        return 0
+    return sum(
+        1
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.startswith("theorem ")
+    )
+
+
 def update_history(results_dir: Path, snapshot_date: str, counts: dict) -> list[dict]:
     hist_path = results_dir / "history.jsonl"
     entries: dict[str, dict] = {}
@@ -65,6 +76,7 @@ def update_history(results_dir: Path, snapshot_date: str, counts: dict) -> list[
         "plain_int_faults": counts.get("plain_int_faults", 0),
         "duplicate_sections": counts.get("duplicate_sections", 0),
         "cross_anchor_faults": counts.get("cross_anchor_faults", 0),
+        "plain_cross_faults": counts.get("plain_cross_faults", 0),
     }
 
     ordered = [entries[d] for d in sorted(entries.keys())]
@@ -84,6 +96,49 @@ def main():
     args = ap.parse_args()
 
     counts = json.loads((args.results_dir / "counts.json").read_text(encoding="utf-8"))
+
+    # Layer 5: untagged plain-text cross-statute counts (default zeros if absent)
+    plain_cross_counts: dict = {
+        "plain_cross_refs": 0,
+        "plain_cross_faults": 0,
+        "plain_cross_citing_acts": 0,
+        "plain_cross_faulty_acts": 0,
+        "plain_cross_target_acts": 0,
+    }
+    plain_cross_counts_path = args.results_dir / "plain-cross-counts.json"
+    if plain_cross_counts_path.exists():
+        loaded_plain_cross = json.loads(
+            plain_cross_counts_path.read_text(encoding="utf-8")
+        )
+        for key, value in loaded_plain_cross.items():
+            try:
+                plain_cross_counts[key] = int(value)
+            except (TypeError, ValueError):
+                plain_cross_counts[key] = value
+    counts.update(plain_cross_counts)
+
+    # Formal verification certificate counts: `theorem ` declarations.
+    # SkLaw/AuditAxioms.lean is the axiom gate over these theorems and
+    # declares no theorems of its own, so it contributes no count here.
+    sklaw_dir = args.results_dir.parent / "SkLaw"
+    if not sklaw_dir.exists():
+        sklaw_dir = Path("SkLaw")
+    meta_theorems = count_theorems(sklaw_dir / "Proofs.lean")
+    non_membership_proofs = count_theorems(sklaw_dir / "VerifyFaults.lean")
+    plain_cross_theorems = count_theorems(sklaw_dir / "PlainCross.lean")
+    act_theorems = int(counts.get("instruments", 0) or 0) * 7
+    cross_theorems = int(counts.get("cross_theorems", 0) or 0)
+    counts["meta_theorems"] = meta_theorems
+    counts["non_membership_proofs"] = non_membership_proofs
+    counts["plain_cross_theorems"] = plain_cross_theorems
+    counts["total_theorems"] = (
+        act_theorems
+        + cross_theorems
+        + plain_cross_theorems
+        + non_membership_proofs
+        + meta_theorems
+    )
+
     catalog = load_catalog(args.data_dir)
     history = update_history(args.results_dir, args.snapshot_date, counts)
 
@@ -93,6 +148,7 @@ def main():
     plain_ext_rows = load_csv(args.results_dir / "plain-external-faults.csv")
     rep_ext_rows = load_csv(args.results_dir / "repealed-external-refs.csv")
     cross_anchor_rows = load_csv(args.results_dir / "cross-anchor-faults.csv")
+    plain_cross_rows = load_csv(args.results_dir / "plain-cross-anchor-faults.csv")
 
     # Enrich tagged internal faults
     internal_faults = []
@@ -187,6 +243,47 @@ def main():
             "target_url": slovlex_url(target_iri),
         })
 
+    # Enrich Layer 5 untagged plain-text cross-statute anchor faults,
+    # identically to cross_anchor_faults (plus kind, camelCase target keys)
+    plain_cross_faults = []
+    plain_cross_by_target: Counter[str] = Counter()
+    plain_cross_target_citers: dict[str, set[str]] = defaultdict(set)
+    for r in plain_cross_rows:
+        iri = r.get("iri") or ""
+        target_iri = r.get("target_iri") or ""
+        if not iri or not target_iri:
+            continue
+        cit, title, kind = act_meta(catalog, iri)
+        t_cit, t_title, _t_kind = act_meta(catalog, target_iri)
+        plain_cross_by_target[target_iri] += 1
+        plain_cross_target_citers[target_iri].add(iri)
+        plain_cross_faults.append({
+            "iri": iri,
+            "year": int(iri.split("/")[0]),
+            "citation": cit,
+            "title": title,
+            "kind": kind,
+            "site": r.get("site", ""),
+            "targetIri": target_iri,
+            "targetCitation": t_cit,
+            "targetTitle": t_title,
+            "targetAnchor": r.get("target_anchor", ""),
+            "url": slovlex_url(iri),
+            "targetUrl": slovlex_url(target_iri),
+        })
+
+    plain_cross_faults_by_target = []
+    for target_iri, cnt in plain_cross_by_target.most_common(20):
+        t_cit, t_title, _t_kind = act_meta(catalog, target_iri)
+        plain_cross_faults_by_target.append({
+            "iri": target_iri,
+            "citation": t_cit,
+            "title": t_title,
+            "fault_count": cnt,
+            "citing_acts": len(plain_cross_target_citers[target_iri]),
+            "url": slovlex_url(target_iri),
+        })
+
     cross_anchor_faults_by_target = []
     for target_iri, cnt in cross_by_target.most_common(20):
         t_cit, t_title, _t_kind = act_meta(catalog, target_iri)
@@ -246,6 +343,8 @@ def main():
         "top_repealed_targets": repealed_by_target[:25],
         "top_faulty_acts": top_faulty_acts,
         "cross_anchor_faults_by_target": cross_anchor_faults_by_target,
+        "plain_cross_faults_by_target": plain_cross_faults_by_target,
+        "plainCrossFaults": plain_cross_faults[:10],
         "notable_cases": [
             {
                 "iri": "2005/300",
@@ -297,6 +396,7 @@ def main():
         "plain_internal_faults": plain_internal_faults,
         "repealed_by_target": repealed_by_target,
         "cross_anchor_faults": cross_anchor_faults,
+        "plainCrossFaults": plain_cross_faults,
     }
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -311,6 +411,8 @@ def main():
     print(
         f"[web-data] Wrote {args.out_dir}/summary.json and {static_data_dir}/faults.json "
         f"({len(plain_internal_faults)} plain faults, {len(cross_anchor_faults)} cross-anchor faults, "
+        f"{len(plain_cross_faults)} plain-cross faults, "
+        f"{counts.get('total_theorems', 0)} total theorems, "
         f"{len(repealed_by_target)} repealed targets, "
         f"{len(history)} history snapshots)"
     )

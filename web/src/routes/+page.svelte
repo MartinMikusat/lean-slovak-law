@@ -13,11 +13,11 @@
 		c.tagged_external_footnote_refs +
 		c.plain_int_refs +
 		c.cross_anchor_refs +
-		c.plain_ext_refs;
-	// 7 per-act theorems plus 1 cross-statute theorem per citing act with active fragment links
-	const totalTheorems = c.instruments * 7 + (c.cross_theorems ?? 0);
+		c.plain_ext_refs +
+		c.plain_cross_refs;
+	const totalTheorems = c.total_theorems;
 	const totalInternalFaults = c.tagged_internal_faults + c.plain_int_faults;
-	const totalBrokenRefs = totalInternalFaults + c.cross_anchor_faults;
+	const totalBrokenRefs = totalInternalFaults + c.cross_anchor_faults + c.plain_cross_faults;
 </script>
 
 <svelte:head>
@@ -70,6 +70,7 @@
 				{t.kpi.danglingSub(
 					appState.fmt(c.tagged_internal_faults),
 					appState.fmt(c.cross_anchor_faults),
+					appState.fmt(c.plain_cross_faults),
 					appState.fmt(summary.post_1993_plain_int_faults)
 				)}
 			</div>
@@ -91,6 +92,18 @@
 			<p class="section-desc">{t.notable.desc}</p>
 			<p class="sample-note mono">
 				{t.notableSubtitleCount(appState.fmt(totalInternalFaults))}
+			</p>
+			<p class="sample-note mono">
+				<a href="{base}/register/?tab=plainCross"
+					>{t.plainCrossEntry(
+						appState.fmt(c.plain_cross_faults),
+						appState.fmt(c.plain_cross_refs),
+						appState.fmt(c.plain_cross_faulty_acts)
+					)}</a
+				>
+			</p>
+			<p class="sample-note mono">
+				{t.proofNote(appState.fmt(c.meta_theorems), appState.fmt(c.non_membership_proofs))}
 			</p>
 			<a href="{base}/register" class="cta-link">
 				{t.openFullRegister(appState.fmt(totalBrokenRefs + c.tagged_repealed_external_refs))}

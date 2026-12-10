@@ -24,6 +24,10 @@ export const translations = {
 		},
 		openFullRegister: (n: string) => `Otvoriť celý register (${n} nálezov)`,
 		notableSubtitleCount: (n: string) => `6 vybraných príkladov z ${n} nájdených vnútorných chýb`,
+		plainCrossEntry: (faults: string, refs: string, acts: string) =>
+			`Neoznačené medzizákonné § — ${faults} chýb z ${refs} citácií (${acts} citujúcich predpisov)`,
+		proofNote: (meta: string, nonMembership: string) =>
+			`${meta} formálnych meta-viet · ${nonMembership} dôkazov nečlenstva`,
 		themeToDark: 'Prepnúť na tmavý režim',
 		themeToLight: 'Prepnúť na svetlý režim',
 		hero: {
@@ -45,8 +49,8 @@ export const translations = {
 			refs: 'Overené odkazy',
 			refsSub: (shards: string, theorems: string) => `${shards} modulov · ${theorems} viet`,
 			dangling: 'Nefunkčné vnútorné a medzizákonné odkazy',
-			danglingSub: (tagged: string, cross: string, modern: string) =>
-				`${tagged} označených · ${cross} medzizákonných · ${modern} v zákonoch od 1993`,
+			danglingSub: (tagged: string, cross: string, plainCross: string, modern: string) =>
+				`${tagged} označených · ${cross} medzizákonných · ${plainCross} neoznačených medzizákonných · ${modern} v zákonoch od 1993`,
 			crossSub: (checked: string, faults: string) =>
 				`${faults} z ${checked} overených medzizákonných odkazov`,
 			repealed: 'Odkazy na zrušené zákony',
@@ -169,6 +173,7 @@ export const translations = {
 				`Prehľadávajte všetky strojovo overené chyby a odkazy na zrušené zákony naprieč ${n} účinnými predpismi. Kliknutím na citáciu otvoríte oficiálne znenie v Slov-Lexe.`,
 			tabs: {
 				cross_anchor: 'Medzizákonné odkazy',
+				plainCross: 'Neoznačené medzizákonné',
 				internal: 'Označené vnútorné',
 				plain_internal: 'Textové vnútorné',
 				repealed: 'Zrušené zákony',
@@ -209,9 +214,15 @@ export const translations = {
 		methodology: {
 			title: 'Architektúra dôkazov a priebežná aktualizácia',
 			desc: 'Projekt je navrhnutý tak, aby automaticky sledoval nové zákony, novely a zrušenia v Zbierke zákonov SR.',
-			archTitle: 'Ako Lean 4 overí 324 133 odkazov',
+			archTitle: 'Ako Lean 4 overí 324 492 odkazov',
 			archBody:
-				'Overenie prebieha v štyroch vrstvách: SkLaw.Basic definuje dátové typy a strom IdxTree, SkLaw.Index obsahuje registre všetkých predpisov, SkLaw.Acts.* preveruje vnútorné odkazy každého predpisu a SkLaw.Cross.* páruje fragmentové kotvy medzi dvoma účinnými predpismi. Dáta sú označené noncomputable, aby ich jadro prijalo bez vyhodnotenia, a každý register je vyvážený binárny strom IdxTree String delený do @[noinline] podstromov. Každý odkaz nesie vopred vypočítanú bitovú cestu, takže by decide overí rozlíšenie v čase O(log N) (~15 krokov jadra) bez jediného sorry alebo native_decide.',
+				'Overenie prebieha v piatich vrstvách: SkLaw.Basic definuje dátové typy a strom IdxTree, SkLaw.Index obsahuje registre všetkých predpisov, SkLaw.Acts.* preveruje vnútorné odkazy každého predpisu, SkLaw.Cross.* páruje fragmentové kotvy medzi dvoma účinnými predpismi a piata vrstva SkLaw.PlainCross páruje neoznačené textové medzizákonné citácie § medzi predpismi Z. z. a Zb. Dáta sú označené noncomputable, aby ich jadro prijalo bez vyhodnotenia, a každý register je vyvážený binárny strom IdxTree String delený do @[noinline] podstromov. Každý odkaz nesie vopred vypočítanú bitovú cestu, takže by decide overí rozlíšenie v čase O(log N) (~15 krokov jadra) bez jediného sorry alebo native_decide.',
+			plainCrossTitle: 'Piata vrstva: neoznačené medzizákonné citácie',
+			plainCrossBody:
+				'Piata vrstva SkLaw.PlainCross pokrýva 359 neoznačených textových medzizákonných citácií § naprieč predpismi Zbierky Z. z. a Zb., z ktorých je 55 nefunkčných v 34 citujúcich predpisoch. Každý záznam bol overený priamo voči surovému HTML zo Slov-Lexu s nulovým podielom falošných hlásení.',
+			metaTitle: 'Meta-vety, dôkazy nečlenstva a brána axióm',
+			metaBody:
+				'Formálne meta-vety v SkLaw.Proofs (7) dokazujú správnosť a úplnosť jadrového overenia priamo v Lean 4. Modul SkLaw.VerifyFaults dokazuje všetkých 9 označených vnútorných chýb ako skutočné nečlenstvo cieľa (target ∉ anchorTree.toList) vyčerpávajúcim memLinear. Napokon SkLaw.AuditAxioms pri kompilácii prejde Lean.collectAxioms cez všetkých 19 682 viet a vynucuje bránu: nula sorryAx, nula native_decide a nula vlastných axióm.',
 			syncTitle: 'Automatické sledovanie zmien v zákone',
 			syncBody:
 				'Prírastkový synchronizátor (tools/sync_slovlex.py) kontroluje nové ročníky, nedávne predpisy, novelizácie a zrušenia na static.slov-lex.sk, nanovo vygeneruje moduly Lean 4, overí všetky vety cez lake build, zapíše nový bod do histórie a cez plánovaný GitHub Actions workflow každý týždeň aktualizuje túto stránku.',
@@ -246,6 +257,10 @@ export const translations = {
 		},
 		openFullRegister: (n: string) => `Browse full register (${n} findings)`,
 		notableSubtitleCount: (n: string) => `6 selected examples out of ${n} internal faults`,
+		plainCrossEntry: (faults: string, refs: string, acts: string) =>
+			`Untagged cross-law § — ${faults} faults among ${refs} citations (${acts} citing acts)`,
+		proofNote: (meta: string, nonMembership: string) =>
+			`${meta} formal meta-theorems · ${nonMembership} non-membership proofs`,
 		themeToDark: 'Switch to dark theme',
 		themeToLight: 'Switch to light theme',
 		hero: {
@@ -267,8 +282,8 @@ export const translations = {
 			refs: 'Kernel-checked refs',
 			refsSub: (shards: string, theorems: string) => `${shards} shards · ${theorems} theorems`,
 			dangling: 'Broken internal & cross-law refs',
-			danglingSub: (tagged: string, cross: string, modern: string) =>
-				`${tagged} tagged · ${cross} cross-law · ${modern} post-1993 plain`,
+			danglingSub: (tagged: string, cross: string, plainCross: string, modern: string) =>
+				`${tagged} tagged · ${cross} cross-law · ${plainCross} untagged cross-law · ${modern} post-1993 plain`,
 			crossSub: (checked: string, faults: string) =>
 				`${faults} of ${checked} checked cross-statute links`,
 			repealed: 'Refs to repealed laws',
@@ -391,6 +406,7 @@ export const translations = {
 				`Search every kernel-proved defect and repealed-statute citation across ${n} active instruments. Click any citation to open the official text on Slov-Lex.`,
 			tabs: {
 				cross_anchor: 'Cross-statute anchors',
+				plainCross: 'Untagged cross-law §',
 				internal: 'Tagged internal',
 				plain_internal: 'Plain-text internal',
 				repealed: 'Repealed laws cited',
@@ -431,9 +447,15 @@ export const translations = {
 		methodology: {
 			title: 'Kernel architecture & continuous sync',
 			desc: 'Built to stay synchronized with Zbierka zákonov SR automatically as Parliament enacts new laws and amendments.',
-			archTitle: 'How Lean 4 checks 324,133 references',
+			archTitle: 'How Lean 4 checks 324,492 references',
 			archBody:
-				'Verification runs in four layers: SkLaw.Basic defines the data types and the IdxTree, SkLaw.Index holds the catalog registers, SkLaw.Acts.* checks every internal reference of each act, and SkLaw.Cross.* resolves fragment anchors between two active statutes. The data is marked noncomputable so the kernel accepts it without evaluation, and every register is a balanced IdxTree String split into @[noinline] subtrees. Each reference carries its bit-path witness, so by decide verifies every resolution in O(log N) (~15 kernel steps) with zero sorry and zero native_decide.',
+				'Verification runs in five layers: SkLaw.Basic defines the data types and the IdxTree, SkLaw.Index holds the catalog registers, SkLaw.Acts.* checks every internal reference of each act, SkLaw.Cross.* resolves fragment anchors between two active statutes, and a fifth layer, SkLaw.PlainCross, resolves untagged plain-text cross-statute § citations between Z. z. and Zb. acts. The data is marked noncomputable so the kernel accepts it without evaluation, and every register is a balanced IdxTree String split into @[noinline] subtrees. Each reference carries its bit-path witness, so by decide verifies every resolution in O(log N) (~15 kernel steps) with zero sorry and zero native_decide.',
+			plainCrossTitle: 'Layer 5: untagged cross-statute citations',
+			plainCrossBody:
+				'Layer 5 (SkLaw.PlainCross) covers 359 untagged plain-text cross-statute § citations across Z. z. and Zb. acts; 55 are broken, spread over 34 citing acts. Every finding was verified directly against the raw Slov-Lex HTML with a 0% false-positive rate.',
+			metaTitle: 'Meta-theorems, non-membership proofs, and the axiom gate',
+			metaBody:
+				'Formal meta-theorems in SkLaw.Proofs (7) prove the soundness and completeness of the kernel checker itself in Lean 4. SkLaw.VerifyFaults proves all 9 tagged internal faults as true non-membership (target ∉ anchorTree.toList) via exhaustive memLinear. Finally, SkLaw.AuditAxioms runs Lean.collectAxioms over all 19,682 theorems at compile time and enforces a hard gate: zero sorryAx, zero native_decide, and zero custom axioms.',
 			syncTitle: 'Keeping up with future laws',
 			syncBody:
 				'An incremental updater (tools/sync_slovlex.py) checks new years, recent acts, amendments, and repeals on static.slov-lex.sk, regenerates the Lean 4 shards, verifies all proofs with lake build, appends a snapshot to history, and rebuilds this static site automatically via weekly GitHub Actions.',

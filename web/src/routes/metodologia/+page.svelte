@@ -21,6 +21,10 @@
 			<div class="prose-col">
 				<h3>{t.methodology.archTitle}</h3>
 				<p>{t.methodology.archBody}</p>
+				<h3 class="mt">{t.methodology.plainCrossTitle}</h3>
+				<p>{t.methodology.plainCrossBody}</p>
+				<h3 class="mt">{t.methodology.metaTitle}</h3>
+				<p>{t.methodology.metaBody}</p>
 				<h3 class="mt">{t.methodology.syncTitle}</h3>
 				<p>{t.methodology.syncBody}</p>
 			</div>
