@@ -3,6 +3,8 @@ import SkLaw.Basic
 import SkLaw.Proofs
 import SkLaw.VerifyFaults
 import SkLaw.VerifyPlainCross
+import SkLaw.VerifyPlainCrossLarge1
+import SkLaw.VerifyPlainCrossLarge2
 import SkLaw.VerifyCrossTop
 import SkLaw.VerifyPlainInternalTop
 import SkLaw.VerifyExternalFaults

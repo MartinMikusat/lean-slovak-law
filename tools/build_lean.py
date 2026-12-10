@@ -63,7 +63,7 @@ def main():
             print(f"[build]   cross {i + 1}..{min(i + cbatch, len(cross_mods))}/{len(cross_mods)} ({time.time()-t0:.0f}s)", flush=True)
             run_lake(chunk, env)
 
-    for extra in ("SkLaw.PlainCross", "SkLaw.VerifyFaults", "SkLaw.VerifyPlainCross", "SkLaw.VerifyCrossTop", "SkLaw.VerifyPlainInternalTop", "SkLaw.VerifyExternalFaults", "SkLaw.AuditAxioms"):
+    for extra in ("SkLaw.PlainCross", "SkLaw.VerifyFaults", "SkLaw.VerifyPlainCross", "SkLaw.VerifyPlainCrossLarge1", "SkLaw.VerifyPlainCrossLarge2", "SkLaw.VerifyCrossTop", "SkLaw.VerifyPlainInternalTop", "SkLaw.VerifyExternalFaults", "SkLaw.AuditAxioms"):
         extra_path = Path(extra.replace(".", "/") + ".lean")
         if extra_path.exists():
             print(f"[build] Layer 5 / Verification: {extra} ({time.time()-t0:.0f}s)", flush=True)

@@ -127,6 +127,8 @@ def main():
     non_membership_proofs = (
         count_theorems(sklaw_dir / "VerifyFaults.lean")
         + count_theorems(sklaw_dir / "VerifyPlainCross.lean")
+        + count_theorems(sklaw_dir / "VerifyPlainCrossLarge1.lean")
+        + count_theorems(sklaw_dir / "VerifyPlainCrossLarge2.lean")
         + count_theorems(sklaw_dir / "VerifyCrossTop.lean")
         + count_theorems(sklaw_dir / "VerifyPlainInternalTop.lean")
         + count_theorems(sklaw_dir / "VerifyExternalFaults.lean")

@@ -307,6 +307,8 @@ import SkLaw.Cross.Cross141
 import SkLaw.PlainCross
 import SkLaw.VerifyFaults
 import SkLaw.VerifyPlainCross
+import SkLaw.VerifyPlainCrossLarge1
+import SkLaw.VerifyPlainCrossLarge2
 import SkLaw.VerifyCrossTop
 import SkLaw.VerifyPlainInternalTop
 import SkLaw.VerifyExternalFaults

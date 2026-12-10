@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """
-Generate `SkLaw/VerifyPlainCross.lean`: kernel-checked non-membership theorems
-(`target_anchor` is not in `act_<y>_<n>_anchorTree.toList`) for Layer 5
-broken plain-text cross-statute targets.
+Generate `SkLaw/VerifyPlainCross.lean`, `SkLaw/VerifyPlainCrossLarge1.lean`,
+and `SkLaw/VerifyPlainCrossLarge2.lean`: kernel-checked non-membership
+theorems (`target_anchor` is not in `act_<y>_<n>_anchorTree.toList`) for
+Layer 5 broken plain-text cross-statute targets.
 
 Obligations come from `results/plain-cross-anchor-faults.csv`
 (`iri,site,target_iri,target_anchor`), deduplicated by
 `(target_iri, target_anchor)` with the first citing `(iri, site)` kept
-for the doc comment. Huge target acts are skipped (see `--max-raw-ids`)
-so the kernel check stays fast and light. Each emitted theorem is
-proved with `SkLaw.memLinear_false_not_mem (by decide)`, i.e. by an
-exhaustive `IdxTree.memLinear` scan evaluated by the kernel.
+for the doc comment. Targets in acts at or below `--max-raw-ids` go to
+`SkLaw/VerifyPlainCross.lean`; the remaining large-target obligations
+(above `--max-raw-ids`) are split evenly, in deterministic first-seen
+order, across `SkLaw/VerifyPlainCrossLarge1.lean` and
+`SkLaw/VerifyPlainCrossLarge2.lean`, so each file compiles sequentially
+within comfortable RAM and every obligation is covered. Each emitted
+theorem is proved with `SkLaw.memLinear_false_not_mem (by decide)`,
+i.e. by an exhaustive `IdxTree.memLinear` scan evaluated by the kernel.
 """
 
 from __future__ import annotations
@@ -196,7 +201,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse `--max-raw-ids` (default 2500), the huge-target cutoff."""
     parser = argparse.ArgumentParser(
         description=(
-            "Generate SkLaw/VerifyPlainCross.lean from "
+            "Generate SkLaw/VerifyPlainCross.lean plus "
+            "SkLaw/VerifyPlainCrossLarge1.lean and "
+            "SkLaw/VerifyPlainCrossLarge2.lean from "
             "results/plain-cross-anchor-faults.csv."
         )
     )
@@ -205,14 +212,62 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=int,
         default=DEFAULT_MAX_RAW_IDS,
         help=(
-            "skip target acts whose raw HTML id=\"...\" count exceeds this "
-            "value (default: %(default)s)"
+            "put target acts whose raw HTML id=\"...\" count exceeds this "
+            "value in the large files (VerifyPlainCrossLarge1/2) instead "
+            "of SkLaw/VerifyPlainCross.lean (default: %(default)s)"
         ),
     )
     args = parser.parse_args(argv)
     if args.max_raw_ids < 0:
         parser.error("--max-raw-ids must be >= 0")
     return args
+
+
+def collect_obligations_split(
+    root: Path,
+    shard_map: dict[str, tuple[str, str]],
+    rows: list[dict[str, str]],
+    max_raw_ids: int,
+) -> tuple[list[dict[str, str]], list[dict[str, str]], int]:
+    """Collect deduplicated plain-cross obligations split by target size.
+
+    Deduplication is by `(target_iri, target_anchor)`, preserving the
+    first citing `(iri, site)`, in deterministic first-seen order.
+    Targets whose act is not in `shard_map` are counted as unknown.
+    Targets whose act size is at or below `max_raw_ids` go to the first
+    list (for `SkLaw/VerifyPlainCross.lean`); targets whose act size
+    exceeds `max_raw_ids` go to the second list (`large_obligations`,
+    for the two large files). Returns
+    `(obligations, large_obligations, skipped_unknown)`.
+    """
+    obligations: list[dict[str, str]] = []
+    large_obligations: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    size_cache: dict[str, int] = {}
+    skipped_unknown = 0
+    for row in rows:
+        target_iri = row.get("target_iri", "")
+        target_anchor = row.get("target_anchor", "")
+        if not target_iri or not target_anchor:
+            continue
+        key = (target_iri, target_anchor)
+        if key in seen:
+            continue
+        seen.add(key)
+        if target_iri not in shard_map:
+            skipped_unknown += 1
+            continue
+        obligation = {
+            "iri": target_iri,
+            "target": target_anchor,
+            "site": row.get("site", ""),
+            "citing_iri": row.get("iri", ""),
+        }
+        if target_act_size(root, shard_map, target_iri, size_cache) > max_raw_ids:
+            large_obligations.append(obligation)
+            continue
+        obligations.append(obligation)
+    return obligations, large_obligations, skipped_unknown
 
 
 def collect_obligations(
@@ -227,37 +282,14 @@ def collect_obligations(
     first citing `(iri, site)`. Targets whose act is not in `shard_map`
     are counted as unknown; targets whose act size exceeds
     `max_raw_ids` are counted as skipped-large. Returns
-    `(obligations, skipped_large, skipped_unknown)`.
+    `(obligations, skipped_large, skipped_unknown)`, where
+    `skipped_large` is the number of large obligations (now emitted in
+    the large files; see `collect_obligations_split`).
     """
-    obligations: list[dict[str, str]] = []
-    seen: set[tuple[str, str]] = set()
-    size_cache: dict[str, int] = {}
-    skipped_large = 0
-    skipped_unknown = 0
-    for row in rows:
-        target_iri = row.get("target_iri", "")
-        target_anchor = row.get("target_anchor", "")
-        if not target_iri or not target_anchor:
-            continue
-        key = (target_iri, target_anchor)
-        if key in seen:
-            continue
-        seen.add(key)
-        if target_iri not in shard_map:
-            skipped_unknown += 1
-            continue
-        if target_act_size(root, shard_map, target_iri, size_cache) > max_raw_ids:
-            skipped_large += 1
-            continue
-        obligations.append(
-            {
-                "iri": target_iri,
-                "target": target_anchor,
-                "site": row.get("site", ""),
-                "citing_iri": row.get("iri", ""),
-            }
-        )
-    return obligations, skipped_large, skipped_unknown
+    obligations, large_obligations, skipped_unknown = collect_obligations_split(
+        root, shard_map, rows, max_raw_ids
+    )
+    return obligations, len(large_obligations), skipped_unknown
 
 
 def build_lean(
@@ -365,28 +397,189 @@ def build_lean(
     return "\n".join(lines), used_modules
 
 
+def build_large_lean(
+    shard_map: dict[str, tuple[str, str]],
+    obligations: list[dict[str, str]],
+    namespace: str,
+    total_large: int,
+    max_raw_ids: int,
+) -> tuple[str, list[str]]:
+    """Render one large-target file; return `(content, modules)`.
+
+    Used for `SkLaw/VerifyPlainCrossLarge1.lean` and
+    `SkLaw/VerifyPlainCrossLarge2.lean`, which hold the large-target
+    obligations (raw id count above `max_raw_ids`) split evenly between
+    the two files. Imports come first and cover only this half's
+    target shards.
+    """
+    used_modules = sorted(
+        {
+            shard_map[obligation["iri"]][0]
+            for obligation in obligations
+            if obligation["iri"] in shard_map
+        }
+    )
+
+    # Imports must come first (line 1), before any module doc comment.
+    lines: list[str] = [
+        "import SkLaw.Basic",
+        "import SkLaw.Proofs",
+    ]
+    for module in used_modules:
+        lines.append("import " + module)
+    lines.append("")
+
+    counts_line = (
+        "Counts: "
+        + str(len(obligations))
+        + " included theorems in this file; "
+        + str(total_large)
+        + " large targets in total (raw id count above "
+        + str(max_raw_ids)
+        + "), split evenly across VerifyPlainCrossLarge1 and "
+        + "VerifyPlainCrossLarge2."
+    )
+    lines.extend(
+        [
+            "/-!",
+            "# "
+            + namespace
+            + ": kernel-checked non-membership for large plain-text cross faults",
+            "",
+            "Generated by `tools/generate_verify_plain_cross.py`. Do not edit by hand.",
+            "",
+            "Each theorem below mathematically certifies that its target does not",
+            "occur in the named act's tree: `target ∉ act_<y>_<n>_anchorTree.toList`.",
+            "The proof applies `SkLaw.memLinear_false_not_mem` to an exhaustive",
+            "`IdxTree.memLinear` scan that the kernel decides (`by decide` proves",
+            "`memLinear ... = false`), so non-membership follows via",
+            "`IdxTree.memLinear_iff`.",
+            "",
+            "Obligations are deduplicated `(target_iri, target_anchor)` pairs",
+            "from `results/plain-cross-anchor-faults.csv`, preserving the first",
+            "citing `(iri, site)` in each doc comment. This file holds one half",
+            "of the large targets: targets in acts whose raw HTML",
+            "(`data/raw/<y>/<n>.html`) holds more than `--max-raw-ids`",
+            "(default 2500) `id=\"...\"` attributes, split evenly (in",
+            "deterministic first-seen order) across this file and its sibling",
+            "large file so each compiles sequentially within comfortable RAM;",
+            "a missing raw file falls back to the act's anchorTree leaf count.",
+            "Anchor trees are scanned from `SkLaw/Acts/Shard*.lean`.",
+            "",
+            counts_line,
+            "Source: `results/plain-cross-anchor-faults.csv`.",
+            "-/",
+            "",
+            "namespace " + namespace,
+            "",
+            "set_option maxHeartbeats 4000000",
+            "",
+        ]
+    )
+
+    used_names: set[str] = set()
+    for obligation in obligations:
+        owner_iri = obligation["iri"]
+        target = obligation["target"]
+        _module, ident = shard_map[owner_iri]
+        base_name = (
+            NAME_PREFIX
+            + "_"
+            + sanitize_part(owner_iri)
+            + "_"
+            + sanitize_part(target)
+        )
+        name = make_unique_name(base_name, used_names)
+
+        owner_text = clean_comment_text(owner_iri)
+        citing_text = clean_comment_text(obligation["citing_iri"])
+        site_text = clean_comment_text(obligation["site"])
+        doc_line = (
+            "/-- Proved absent from `"
+            + owner_text
+            + "` (cited in plain text from `"
+            + citing_text
+            + "` at `"
+            + site_text
+            + "`). -/"
+        )
+
+        lines.append(doc_line)
+        lines.append("theorem " + name + " :")
+        lines.append("    " + lean_str(target) + " ∉ " + ident + ".toList :=")
+        lines.append("  memLinear_false_not_mem (by decide)")
+        lines.append("")
+
+    lines.append("end " + namespace)
+    lines.append("")
+    return "\n".join(lines), used_modules
+
+
 def main() -> int:
     args = parse_args()
     root = Path(__file__).resolve().parent.parent
     shard_map = scan_shard_map(root / "SkLaw" / "Acts")
     rows = read_csv_rows(root / "results" / "plain-cross-anchor-faults.csv")
 
-    obligations, skipped_large, skipped_unknown = collect_obligations(
+    obligations, large_obligations, skipped_unknown = collect_obligations_split(
         root, shard_map, rows, args.max_raw_ids
     )
+    # Pass the large count exactly as before so the `<= --max-raw-ids`
+    # file (`VerifyPlainCross.lean`) stays byte-for-byte identical.
+    skipped_large = len(large_obligations)
     content, used_modules = build_lean(
         shard_map, obligations, skipped_large, args.max_raw_ids
     )
 
-    out_path = root / "SkLaw" / "VerifyPlainCross.lean"
-    write_if_changed(out_path, content)
+    mid = (len(large_obligations) + 1) // 2
+    large1_obligations = large_obligations[:mid]
+    large2_obligations = large_obligations[mid:]
+    large1_content, large1_modules = build_large_lean(
+        shard_map,
+        large1_obligations,
+        "SkLaw.VerifyPlainCrossLarge1",
+        len(large_obligations),
+        args.max_raw_ids,
+    )
+    large2_content, large2_modules = build_large_lean(
+        shard_map,
+        large2_obligations,
+        "SkLaw.VerifyPlainCrossLarge2",
+        len(large_obligations),
+        args.max_raw_ids,
+    )
 
+    out_path = root / "SkLaw" / "VerifyPlainCross.lean"
+    large1_path = root / "SkLaw" / "VerifyPlainCrossLarge1.lean"
+    large2_path = root / "SkLaw" / "VerifyPlainCrossLarge2.lean"
+    write_if_changed(out_path, content)
+    write_if_changed(large1_path, large1_content)
+    write_if_changed(large2_path, large2_content)
+
+    covered = len(obligations) + len(large_obligations)
+    total_targets = covered + skipped_unknown
+    print("VerifyPlainCross theorems: " + str(len(obligations)))
+    print("VerifyPlainCrossLarge1 theorems: " + str(len(large1_obligations)))
+    print("VerifyPlainCrossLarge2 theorems: " + str(len(large2_obligations)))
+    print("total coverage: " + str(covered) + "/" + str(total_targets))
     print("included theorems: " + str(len(obligations)))
-    print("skipped large targets: " + str(skipped_large))
+    print("large targets: " + str(len(large_obligations)))
     print("skipped unknown targets: " + str(skipped_unknown))
     print("shards imported: " + str(len(used_modules)))
     print("shards: " + (", ".join(used_modules) if used_modules else "(none)"))
+    print("large1 shards imported: " + str(len(large1_modules)))
+    print(
+        "large1 shards: "
+        + (", ".join(large1_modules) if large1_modules else "(none)")
+    )
+    print("large2 shards imported: " + str(len(large2_modules)))
+    print(
+        "large2 shards: "
+        + (", ".join(large2_modules) if large2_modules else "(none)")
+    )
     print("output: " + str(out_path))
+    print("output: " + str(large1_path))
+    print("output: " + str(large2_path))
     return 0
 
 

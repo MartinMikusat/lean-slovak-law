@@ -27,21 +27,21 @@ All counts are generated deterministically from Slov-Lex consolidated HTML (`res
 
 **Formal certification modules:**
 
-Total kernel-checked Lean 4 theorems: **37,148** across **313** Lean modules (zero `sorry`, zero `axiom`, zero `native_decide`):
+Total kernel-checked Lean 4 theorems: **37,159** across **315** Lean modules (zero `sorry`, zero `axiom`, zero `native_decide`):
 
 - **`SkLaw.Acts.Shard000..160`** — `34,055` act theorems (`4,865` active instruments × 7 theorems).
 - **`SkLaw.Cross.Cross000..141`** — `2,735` Layer 4 tagged cross-statute theorems (`41,493` links → `1,968` broken).
 - **`SkLaw.PlainCross`** — `183` Layer 5 theorems (`181` per-act checks over `411` untagged plain-text `§` and Constitutional `čl.` cross-statute references → `56` broken, plus 2 self-certifying soundness/completeness theorems `checkPlainCross_passing_resolve` & `checkPlainCross_fault_origin`).
 - **`SkLaw.Proofs`** — 14 core-Lean meta-theorems certifying soundness and completeness of every checker predicate in `SkLaw.Basic`.
-- Exhaustive `memLinear` non-membership certificates (`target ∉ tree.toList`, `161` theorems covering all 5 broken-reference classes):
+- Exhaustive `memLinear` non-membership certificates (`target ∉ tree.toList`, `172` theorems covering all 5 broken-reference classes):
   - `SkLaw.VerifyFaults` (`9/9` = 100% of tagged internal faults)
-  - `SkLaw.VerifyPlainCross` (`42` Layer 5 plain-cross targets, including Constitution `460/1992 Zb.` Art. `141a(5)(a)`)
+  - `SkLaw.VerifyPlainCross` + `VerifyPlainCrossLarge1` + `VerifyPlainCrossLarge2` (`53/53` = 100% of Layer 5 plain-cross targets, including Constitution `460/1992 Zb.` Art. `141a(5)(a)` and Labour Code `311/2001 Z. z.`)
   - `SkLaw.VerifyCrossTop` (`50` top Layer 4 cross-statute targets covering `389/1,968` broken links)
   - `SkLaw.VerifyPlainInternalTop` (`50` top Layer 3 plain-internal targets covering `264/2,912` broken links)
   - `SkLaw.VerifyExternalFaults` (`10` top nonexistent external act IRIs absent from the `25,922`-act `allActsTree` catalog)
 - **`SkLaw.AuditAxioms`** — compile-time Lean kernel axiom gate (`Lean.collectAxioms`) auditing `23,550+` theorems with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
 
-**Theorem accounting:** `37,148` total `by decide` / proof theorems = `34,055` (Layer 3) + `2,735` (Layer 4) + `183` (Layer 5) + `14` (`SkLaw.Proofs`) + `161` (`memLinear` certificates). The `313` modules comprise the `161` act shards, `142` cross shards, and `10` singletons (`SkLaw.Basic`, `SkLaw.Index`, `SkLaw.PlainCross`, `SkLaw.Proofs`, the five `Verify*` modules, and `SkLaw.AuditAxioms`).
+**Theorem accounting:** `37,159` total `by decide` / proof theorems = `34,055` (Layer 3) + `2,735` (Layer 4) + `183` (Layer 5) + `14` (`SkLaw.Proofs`) + `172` (`memLinear` certificates). The `315` modules comprise the `161` act shards, `142` cross shards, and `12` singletons (`SkLaw.Basic`, `SkLaw.Index`, `SkLaw.PlainCross`, `SkLaw.Proofs`, the seven `Verify*` modules, and `SkLaw.AuditAxioms`).
 
 **Raw-HTML falsification oracle (`tools/audit.py`):** `165/165` checked faults verified absent from raw Slov-Lex HTML (0% parser false positives: `9/9` tagged internal, `56/56` plain-cross, `50/50` sampled cross-anchor, `50/50` sampled plain-internal).
 

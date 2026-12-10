@@ -60,7 +60,7 @@
 			<div class="ledger-val num">{appState.fmt(totalKernelRefs)}</div>
 			<div class="ledger-label">{t.kpi.refs}</div>
 			<div class="ledger-sub">
-				{t.kpi.refsSub(appState.fmt(c.shards + c.cross_shards + 10), appState.fmt(totalTheorems))}
+				{t.kpi.refsSub(appState.fmt(c.shards + c.cross_shards + 12), appState.fmt(totalTheorems))}
 			</div>
 		</a>
 		<a href="{base}/register" class="ledger-cell">
