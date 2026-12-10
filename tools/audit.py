@@ -40,6 +40,7 @@ REQUIRED_LEAN_FILES = [
     Path("SkLaw/VerifyPlainCross.lean"),
     Path("SkLaw/VerifyCrossTop.lean"),
     Path("SkLaw/VerifyPlainInternalTop.lean"),
+    Path("SkLaw/VerifyExternalFaults.lean"),
     Path("SkLaw/PlainCross.lean"),
     Path("SkLaw/AuditAxioms.lean"),
 ]
@@ -135,6 +136,7 @@ def theorem_counts() -> dict:
         "SkLaw/VerifyPlainCross.lean": count_theorems(Path("SkLaw/VerifyPlainCross.lean")),
         "SkLaw/VerifyCrossTop.lean": count_theorems(Path("SkLaw/VerifyCrossTop.lean")),
         "SkLaw/VerifyPlainInternalTop.lean": count_theorems(Path("SkLaw/VerifyPlainInternalTop.lean")),
+        "SkLaw/VerifyExternalFaults.lean": count_theorems(Path("SkLaw/VerifyExternalFaults.lean")),
         "SkLaw/PlainCross.lean": count_theorems(Path("SkLaw/PlainCross.lean")),
     }
     acts_dir = Path("SkLaw/Acts")

@@ -5,6 +5,7 @@ import SkLaw.VerifyFaults
 import SkLaw.VerifyPlainCross
 import SkLaw.VerifyCrossTop
 import SkLaw.VerifyPlainInternalTop
+import SkLaw.VerifyExternalFaults
 import SkLaw.PlainCross
 import SkLaw.Acts.Shard000
 import SkLaw.Cross.Cross000

@@ -23,15 +23,27 @@ All counts are generated deterministically from Slov-Lex consolidated HTML (`res
 2. **Layer 2 — collection index (`SkLaw.Index`).** `allActsTree` (`25,922` acts, 1918–2026) and `repealedActsTree` (`8,545` repealed acts), emitted as `noncomputable def` subtrees.
 3. **Layer 3 — act shards (`SkLaw.Acts.Shard000..160`).** The `4,865` active instruments (`71,354` sections, `468,654` subdivisions, `46,547` footnotes) as `noncomputable def`, skipping C codegen while keeping `by decide` kernel-checked. 7 `by decide` theorems per act: `34,055` theorems.
 4. **Layer 4 — tagged cross-statute links (`SkLaw.Cross.Cross000..141`).** `41,493` tagged cross-statute `#anchor` links (`Law A → Law B#§`), each resolved against the target law's own `anchorTree` (no duplicated trees). `1,968` broken links across `736` citing acts, proved by `2,735` theorems in `142` shards.
-5. **Layer 5 — plain-text cross-statute citations (`SkLaw.PlainCross`).** `411` untagged plain-text cross-statute `§` and Constitutional article (`čl.`) citations across `Z. z.` & `Zb.` (181 citing acts, 198 target acts). `56` broken across `35` citing acts, proved by `181` theorems. Example: Judicial Council Act `185/2002 Z. z.` § 3a cites nonexistent `čl. 141a ods. 5 písm. a)` of the Slovak Constitution (`460/1992 Zb.`).
+5. **Layer 5 — plain-text cross-statute citations (`SkLaw.PlainCross`).** `411` untagged plain-text cross-statute `§` and Constitutional article (`čl.`) citations across `Z. z.` & `Zb.` (181 citing acts, 198 target acts). `56` broken across `35` citing acts, proved by `183` theorems (`181` per-act checks plus the soundness and completeness theorems `checkPlainCross_passing_resolve` and `checkPlainCross_fault_origin`). Example: Judicial Council Act `185/2002 Z. z.` § 3a cites nonexistent `čl. 141a ods. 5 písm. a)` of the Slovak Constitution (`460/1992 Zb.`).
 
 **Formal certification modules:**
 
-- **`SkLaw.Proofs`** — 14 core-Lean soundness and completeness meta-theorems for the Layer 1 checkers.
-- **`SkLaw.VerifyFaults`** — 9/9 tagged internal faults proved as `target ∉ anchorTree.toList` via exhaustive `memLinear` traversal.
-- **`SkLaw.AuditAxioms`** — compile-time kernel axiom gate via `Lean.collectAxioms`, enforcing zero `sorryAx`, zero `native_decide` (`Lean.ofReduceBool`), and zero custom axioms for every audited theorem.
+Total kernel-checked Lean 4 theorems: **37,148** across **313** Lean modules (zero `sorry`, zero `axiom`, zero `native_decide`):
 
-**Theorem accounting:** `36,994` total `by decide` / proof theorems = `34,055` (Layer 3) + `2,735` (Layer 4) + `181` (Layer 5) + `14` (`SkLaw.Proofs`) + `9` (`SkLaw.VerifyFaults`).
+- **`SkLaw.Acts.Shard000..160`** — `34,055` act theorems (`4,865` active instruments × 7 theorems).
+- **`SkLaw.Cross.Cross000..141`** — `2,735` Layer 4 tagged cross-statute theorems (`41,493` links → `1,968` broken).
+- **`SkLaw.PlainCross`** — `183` Layer 5 theorems (`181` per-act checks over `411` untagged plain-text `§` and Constitutional `čl.` cross-statute references → `56` broken, plus 2 self-certifying soundness/completeness theorems `checkPlainCross_passing_resolve` & `checkPlainCross_fault_origin`).
+- **`SkLaw.Proofs`** — 14 core-Lean meta-theorems certifying soundness and completeness of every checker predicate in `SkLaw.Basic`.
+- Exhaustive `memLinear` non-membership certificates (`target ∉ tree.toList`, `161` theorems covering all 5 broken-reference classes):
+  - `SkLaw.VerifyFaults` (`9/9` = 100% of tagged internal faults)
+  - `SkLaw.VerifyPlainCross` (`42` Layer 5 plain-cross targets, including Constitution `460/1992 Zb.` Art. `141a(5)(a)`)
+  - `SkLaw.VerifyCrossTop` (`50` top Layer 4 cross-statute targets covering `389/1,968` broken links)
+  - `SkLaw.VerifyPlainInternalTop` (`50` top Layer 3 plain-internal targets covering `264/2,912` broken links)
+  - `SkLaw.VerifyExternalFaults` (`10` top nonexistent external act IRIs absent from the `25,922`-act `allActsTree` catalog)
+- **`SkLaw.AuditAxioms`** — compile-time Lean kernel axiom gate (`Lean.collectAxioms`) auditing `23,550+` theorems with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
+
+**Theorem accounting:** `37,148` total `by decide` / proof theorems = `34,055` (Layer 3) + `2,735` (Layer 4) + `183` (Layer 5) + `14` (`SkLaw.Proofs`) + `161` (`memLinear` certificates). The `313` modules comprise the `161` act shards, `142` cross shards, and `10` singletons (`SkLaw.Basic`, `SkLaw.Index`, `SkLaw.PlainCross`, `SkLaw.Proofs`, the five `Verify*` modules, and `SkLaw.AuditAxioms`).
+
+**Raw-HTML falsification oracle (`tools/audit.py`):** `165/165` checked faults verified absent from raw Slov-Lex HTML (0% parser false positives: `9/9` tagged internal, `56/56` plain-cross, `50/50` sampled cross-anchor, `50/50` sampled plain-internal).
 
 ## Verification Gates and Findings
 
