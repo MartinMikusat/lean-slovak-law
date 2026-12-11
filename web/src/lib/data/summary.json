@@ -49,10 +49,10 @@
     "mem_linear_proofs": 172,
     "gap_theorems": 1876,
     "non_membership_proofs": 2048,
-    "rule_theorems": 44,
+    "rule_theorems": 94,
     "plain_cross_theorems": 183,
-    "total_modules": 431,
-    "total_theorems": 39092,
+    "total_modules": 432,
+    "total_theorems": 39142,
     "unique_targets_certified": 3618
   },
   "post_1993_plain_int_faults": 843,
@@ -1441,6 +1441,16 @@
     "general_theorems": 33,
     "boundary_theorems": 11,
     "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/"
+  },
+  "l3_tax_pilot": {
+    "iri": "2003/595",
+    "citation": "595/2003 Z. z.",
+    "sections": "§ 11, § 15, § 33",
+    "module": "SkLaw.Rules.TaxAct",
+    "theorems_total": 50,
+    "general_theorems": 37,
+    "boundary_theorems": 13,
+    "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/"
   },
   "build_telemetry": {
     "recorded_at_utc": "2026-12-10T22:53:14Z",
