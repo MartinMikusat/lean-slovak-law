@@ -220,12 +220,67 @@ export const translations = {
 			plainCrossTitle: 'Piata vrstva: neoznačené medzizákonné citácie',
 			plainCrossBody:
 				'Piata vrstva SkLaw.PlainCross pokrýva {plainCrossRefs} neoznačených textových medzizákonných citácií § a ústavných článkov naprieč predpismi Zbierky Z. z. a Zb., z ktorých je {plainCrossFaults} nefunkčných v {plainCrossFaultyActs} citujúcich predpisoch (vrátane odkazu zákona č. 185/2002 Z. z. na neexistujúci čl. 141a ods. 5 písm. a) Ústavy SR). Každý záznam bol overený priamo voči surovému HTML zo Slov-Lexu s nulovým podielom falošných hlásení.',
-			metaTitle: 'Meta-vety, dôkazy nečlenstva a brána axióm',
+			metaTitle: 'Meta-vety, 100 % dôkazy nečlenstva a brána axióm',
 			metaBody:
-				'Formálne meta-vety v SkLaw.Proofs ({metaTheorems}) dokazujú správnosť a úplnosť všetkých overovacích predikátov priamo v jadre Lean 4. Päť modulov SkLaw.Verify* dokazuje {nonMembershipProofs} vybraných chýb naprieč všetkými 5 triedami ako skutočné nečlenstvo cieľa (target ∉ tree.toList) vyčerpávajúcim memLinear — vrátane 9/9 označených vnútorných chýb a čl. 141a ods. 5 písm. a) Ústavy SR. Napokon SkLaw.AuditAxioms pri kompilácii prejde Lean.collectAxioms cez všetky importované vety a vynucuje bránu: nula sorryAx, nula native_decide a nula vlastných axióm.',
+				'Formálne meta-vety v SkLaw.Proofs a SkLaw.GapCert ({metaTheorems}) dokazujú správnosť a úplnosť overovacích predikátov aj O(log N) certifikátov medzier v utriedených stromoch. Moduly SkLaw.VerifyGaps.* a SkLaw.Verify* dokazujú {nonMembershipProofs} vetami skutočné nečlenstvo (target ∉ tree.toList) pre 100 % všetkých {uniqueTargetsCertified} chýbajúcich cieľov naprieč všetkými 5 triedami chýb — bez závislosti na správnosti Python ciest. Napokon SkLaw.AuditAxioms pri kompilácii cez Lean.collectAxioms vynucuje bránu: nula sorryAx, nula native_decide a nula vlastných axióm.',
 			syncTitle: 'Automatické sledovanie zmien v zákone',
 			syncBody:
 				'Prírastkový synchronizátor (tools/sync_slovlex.py) kontroluje nové ročníky, nedávne predpisy, novelizácie a zrušenia na static.slov-lex.sk, nanovo vygeneruje moduly Lean 4, overí všetky vety cez lake build, zapíše nový bod do histórie a cez plánovaný GitHub Actions workflow každý týždeň aktualizuje túto stránku.',
+			telemetryLine: (modules: string, theorems: string, rss: string) =>
+				`${modules} modulov Lean 4 · ${theorems} viet · špičková pamäť ${rss} MB RSS`,
+			precisionTitle: 'Stratifikovaný audit právnej presnosti',
+			precisionDesc:
+				'Deterministická stratifikovaná vzorka (seed 20261210) overená priamo voči surovému HTML zo Slov-Lexu oddeľuje chyby parsera od skutočných legislatívnych chýb v normatívnom texte, poznámok pod čiarou a prechodných ustanovení.',
+			precisionKpiParser: 'Presnosť parsera (HTML)',
+			precisionKpiParserSub: (k: string, n: string) => `${k} / ${n} skutočne chýba v HTML (0 % falošných hlásení)`,
+			precisionKpiSubst: 'Vážená vecná presnosť',
+			precisionKpiSubstSub: (lo: string, hi: string) => `95 % interval spoľahlivosti: ${lo}–${hi}`,
+			precisionCols: {
+				stratum: 'Strata',
+				pop: 'Populácia N',
+				sample: 'Vzorka n',
+				parser: 'Parser (HTML)',
+				substantive: 'Vecná chyba',
+				ci: 'Wilson 95 % IS'
+			},
+			precisionStrata: {
+				A: 'A · Medzizákonné kotvy (SR ≥ 1993)',
+				B: 'B · Medzizákonné kotvy (ČSR < 1993)',
+				C: 'C · Textové vnútorné (SR ≥ 1993)',
+				D: 'D · Textové vnútorné (ČSR < 1993)',
+				E: 'E · Označené vnútorné (úplný cenzus)',
+				F: 'F · Neoznačené medzizákonné § (úplný cenzus)'
+			} as Record<string, string>,
+			precisionFootnote:
+				'Vecná chyba = odkaz v normatívnom texte na odstránený paragraf alebo chýbajúce podčlenenie (bez poznámok pod čiarou, prechodných/záverečných ustanovení a posunu DOM kotiev).',
+			l3Title: 'Pilot L3: spustiteľné pravidlá Zákonníka práce',
+			l3Desc:
+				'Nad rámec štrukturálnej a odkazovej verifikácie (L1–L2) formalizuje modul SkLaw.Rules.LabourCode priamo normatívnu logiku §§ 62 a 76 Zákonníka práce (311/2001 Z. z.) voči doslovnému zneniu zo Slov-Lexu.',
+			l3Badge: (total: string, general: string, boundary: string) =>
+				`${total} viet v jadre Lean 4 (${general} všeobecných · ${boundary} hraničných)`,
+			l3OpenSlovlex: 'Otvoriť 311/2001 Z. z. v Slov-Lexe',
+			l3Items: [
+				{
+					ref: '§ 62 ods. 2–6',
+					title: 'Minimálna výpovedná doba a monotónnosť',
+					body: 'Dokazuje pre každú dĺžku trvania pracovného pomeru, že minimálna výpovedná doba leží vždy v rozmedzí 1 až 3 mesiace, neklesá s odpracovanými rokmi a pri výpovedi zamestnanca (§ 62 ods. 6) sa zhoduje so všeobecnou dobou zamestnávateľa (§ 62 ods. 4).'
+				},
+				{
+					ref: '§ 76 ods. 1 vs. ods. 2',
+					title: 'Dohoda vždy prevyšuje výpoveď presne o 1 mesačný zárobok',
+					body: 'Veta severance_agreement_strictly_dominates_notice dokazuje pre ľubovoľný počet odpracovaných rokov, že odstupné pri skončení dohodou z organizačných alebo zdravotných dôvodov je vždy presne o jeden priemerný mesačný zárobok vyššie než pri výpovedi.'
+				},
+				{
+					ref: '§ 62 + § 76',
+					title: 'Súčet výpovednej doby a odstupného',
+					body: 'Presne charakterizuje ekonomický kompromis oboch ciest: pri dĺžke pomeru pod 1 rok sa celkový počet mesiacov zhoduje, pri 1–4 rokoch vedie výpoveď o 1 mesiac a od 5 rokov o 2 mesiace.'
+				},
+				{
+					ref: '§ 76 ods. 3 & ods. 5',
+					title: '10-násobok pri pracovnom úraze a výluky',
+					body: 'Dokazuje, že 10-násobné odstupné pri pracovnom úraze alebo chorobe z povolania dominuje všetkým ostatným sadzbám, pri zavinení zamestnanca alebo alkohole klesá na nulu a pri prechode práv na iného zamestnávateľa (§ 76 ods. 5) odstupné nevzniká.'
+				}
+			],
 			historyTitle: 'História snímok',
 			historyNote: 'Každá plánovaná aktualizácia pridá overený záznam, čo umožňuje sledovať vývoj kvality legislatívy v čase.',
 			historyCols: {
@@ -453,12 +508,67 @@ export const translations = {
 			plainCrossTitle: 'Layer 5: untagged cross-statute citations',
 			plainCrossBody:
 				'Layer 5 (SkLaw.PlainCross) covers {plainCrossRefs} untagged plain-text cross-statute § and constitutional-article citations across Z. z. and Zb. acts; {plainCrossFaults} are broken across {plainCrossFaultyActs} citing acts (including Judicial Council Act 185/2002 Z. z. citing nonexistent Art. 141a(5)(a) of the Slovak Constitution). Every finding was verified directly against the raw Slov-Lex HTML with a 0% false-positive rate.',
-			metaTitle: 'Meta-theorems, non-membership proofs, and the axiom gate',
+			metaTitle: 'Meta-theorems, 100% non-membership proofs & axiom gate',
 			metaBody:
-				'Formal meta-theorems in SkLaw.Proofs ({metaTheorems}) prove the soundness and completeness of every kernel checker predicate directly in Lean 4. Five SkLaw.Verify* modules prove {nonMembershipProofs} defects across all 5 fault classes as true non-membership (target ∉ tree.toList) via exhaustive memLinear — including 9/9 tagged internal faults and Art. 141a(5)(a) of the Slovak Constitution. Finally, SkLaw.AuditAxioms runs Lean.collectAxioms over imported theorems at compile time and enforces a hard gate: zero sorryAx, zero native_decide, and zero custom axioms.',
+				'Formal meta-theorems in SkLaw.Proofs and SkLaw.GapCert ({metaTheorems}) prove the soundness and completeness of every kernel checker predicate and O(log N) sorted-tree gap certificate. SkLaw.VerifyGaps.* and SkLaw.Verify* prove {nonMembershipProofs} non-membership theorems certifying 100% of all {uniqueTargetsCertified} missing targets (target ∉ tree.toList) across all 5 fault classes — removing any remaining trust in Python witness-path omission. Finally, SkLaw.AuditAxioms runs Lean.collectAxioms at compile time enforcing zero sorryAx, zero native_decide, and zero custom axioms.',
 			syncTitle: 'Keeping up with future laws',
 			syncBody:
 				'An incremental updater (tools/sync_slovlex.py) checks new years, recent acts, amendments, and repeals on static.slov-lex.sk, regenerates the Lean 4 shards, verifies all proofs with lake build, appends a snapshot to history, and rebuilds this static site automatically via weekly GitHub Actions.',
+			telemetryLine: (modules: string, theorems: string, rss: string) =>
+				`${modules} Lean 4 modules · ${theorems} theorems · ${rss} MB peak child RSS`,
+			precisionTitle: 'Stratified legal-precision audit',
+			precisionDesc:
+				'A deterministic seeded sample (seed 20261210) audited directly against raw Slov-Lex HTML separates parser accuracy from substantive drafting defects in operative text, footnotes, and transitional clauses.',
+			precisionKpiParser: 'Parser precision (raw HTML)',
+			precisionKpiParserSub: (k: string, n: string) => `${k} / ${n} verified absent in HTML (0% parser false positives)`,
+			precisionKpiSubst: 'Weighted substantive precision',
+			precisionKpiSubstSub: (lo: string, hi: string) => `95% confidence interval: ${lo}–${hi}`,
+			precisionCols: {
+				stratum: 'Stratum',
+				pop: 'Population N',
+				sample: 'Sample n',
+				parser: 'Parser (HTML)',
+				substantive: 'Substantive',
+				ci: 'Wilson 95% CI'
+			},
+			precisionStrata: {
+				A: 'A · Cross-statute anchors (SK ≥ 1993)',
+				B: 'B · Cross-statute anchors (CS < 1993)',
+				C: 'C · Plain-text internal (SK ≥ 1993)',
+				D: 'D · Plain-text internal (CS < 1993)',
+				E: 'E · Tagged internal (full census)',
+				F: 'F · Untagged cross-law § (full census)'
+			} as Record<string, string>,
+			precisionFootnote:
+				'Substantive defect = operative-body citation to a deleted section or missing subdivision (excluding footnotes, transitional/final clauses, and DOM container drift).',
+			l3Title: 'L3 pilot: executable Slovak Labour Code rules',
+			l3Desc:
+				'Beyond structural and cross-reference verification (L1–L2), SkLaw.Rules.LabourCode models the operative rules of Slovak Labour Code (311/2001 Z. z.) §§ 62 and 76 directly against verbatim Slov-Lex text.',
+			l3Badge: (total: string, general: string, boundary: string) =>
+				`${total} kernel-checked theorems (${general} general · ${boundary} boundary)`,
+			l3OpenSlovlex: 'Open 311/2001 Z. z. on Slov-Lex',
+			l3Items: [
+				{
+					ref: '§ 62(2)–(6)',
+					title: 'Minimum notice period & monotonicity',
+					body: 'Proves for every tenure in years that the statutory notice period is bounded between 1 and 3 months, is monotonically non-decreasing in service length, and matches between employee notice (§ 62(6)) and general employer notice (§ 62(4)).'
+				},
+				{
+					ref: '§ 76(1) vs. (2)',
+					title: 'Agreement severance strictly dominates notice by +1 monthly wage',
+					body: 'Theorem severance_agreement_strictly_dominates_notice proves for every tenure that severance upon mutual agreement for organizational or health grounds is always exactly one average monthly wage higher than upon employer notice.'
+				},
+				{
+					ref: '§ 62 + § 76',
+					title: 'Combined notice + severance trade-off',
+					body: 'Characterizes the exact total-months trade-off across both routes: tied under 1 year of service, while notice yields +1 total month for 1–4 years and +2 total months from 5 years onward.'
+				},
+				{
+					ref: '§ 76(3) & (5)',
+					title: '10× occupational-injury floor & statutory exclusions',
+					body: 'Proves that the 10× occupational-injury or disease multiplier dominates all other statutory tiers, drops to zero upon employee safety fault or intoxication, and is excluded on transfer of undertaking (§ 76(5)).'
+				}
+			],
 			historyTitle: 'Snapshot history',
 			historyNote: 'Every scheduled sync appends a verified snapshot so legislative defects can be tracked over time.',
 			historyCols: {

@@ -51,7 +51,7 @@ def count_theorems(path: Path) -> int:
     return sum(
         1
         for line in path.read_text(encoding="utf-8").splitlines()
-        if line.startswith("theorem ")
+        if line.lstrip().startswith(("theorem ", "private theorem ", "protected theorem "))
     )
 
 
@@ -123,8 +123,10 @@ def main():
     sklaw_dir = args.results_dir.parent / "SkLaw"
     if not sklaw_dir.exists():
         sklaw_dir = Path("SkLaw")
-    meta_theorems = count_theorems(sklaw_dir / "Proofs.lean")
-    non_membership_proofs = (
+    meta_theorems = count_theorems(sklaw_dir / "Proofs.lean") + count_theorems(
+        sklaw_dir / "GapCert.lean"
+    )
+    mem_linear_proofs = (
         count_theorems(sklaw_dir / "VerifyFaults.lean")
         + count_theorems(sklaw_dir / "VerifyPlainCross.lean")
         + count_theorems(sklaw_dir / "VerifyPlainCrossLarge1.lean")
@@ -133,19 +135,97 @@ def main():
         + count_theorems(sklaw_dir / "VerifyPlainInternalTop.lean")
         + count_theorems(sklaw_dir / "VerifyExternalFaults.lean")
     )
+    gaps_dir = sklaw_dir / "VerifyGaps"
+    gap_theorems = (
+        sum(count_theorems(p) for p in sorted(gaps_dir.glob("*.lean")))
+        if gaps_dir.exists()
+        else 0
+    )
+    rules_dir = sklaw_dir / "Rules"
+    rule_theorems = (
+        sum(count_theorems(p) for p in sorted(rules_dir.glob("*.lean")))
+        if rules_dir.exists()
+        else 0
+    )
+    non_membership_proofs = mem_linear_proofs + gap_theorems
     plain_cross_theorems = count_theorems(sklaw_dir / "PlainCross.lean")
     act_theorems = int(counts.get("instruments", 0) or 0) * 7
     cross_theorems = int(counts.get("cross_theorems", 0) or 0)
+    total_modules = sum(1 for _ in sklaw_dir.rglob("*.lean"))
     counts["meta_theorems"] = meta_theorems
+    counts["mem_linear_proofs"] = mem_linear_proofs
+    counts["gap_theorems"] = gap_theorems
     counts["non_membership_proofs"] = non_membership_proofs
+    counts["rule_theorems"] = rule_theorems
     counts["plain_cross_theorems"] = plain_cross_theorems
+    counts["total_modules"] = total_modules
     counts["total_theorems"] = (
         act_theorems
         + cross_theorems
         + plain_cross_theorems
         + non_membership_proofs
         + meta_theorems
+        + rule_theorems
     )
+
+    gap_cert_counts: dict = {}
+    gap_cert_path = args.results_dir / "gap-cert-counts.json"
+    if gap_cert_path.exists():
+        gap_cert_counts = json.loads(gap_cert_path.read_text(encoding="utf-8"))
+        counts["unique_targets_certified"] = int(
+            gap_cert_counts.get("total_unique_targets_certified", 0) or 0
+        )
+
+    precision_audit: dict | None = None
+    precision_path = args.results_dir / "precision-audit.json"
+    if precision_path.exists():
+        raw_prec = json.loads(precision_path.read_text(encoding="utf-8"))
+        strata_summary = []
+        for code in ("A", "B", "C", "D", "E", "F"):
+            st = raw_prec.get("strata", {}).get(code)
+            if not st:
+                continue
+            pp = st.get("parser_precision", {})
+            sp = st.get("substantive_precision", {})
+            strata_summary.append({
+                "code": code,
+                "label": st.get("label", code),
+                "N": st.get("population_N", 0),
+                "n": st.get("sample_n", 0),
+                "is_census": st.get("kind") == "census",
+                "parser_k": pp.get("k", 0),
+                "parser_p": pp.get("p", 1.0),
+                "substantive_k": sp.get("k", 0),
+                "substantive_p": sp.get("p", 0.0),
+                "substantive_ci95": sp.get("wilson95", [0.0, 0.0]),
+            })
+        ov = raw_prec.get("overall", {})
+        precision_audit = {
+            "seed": raw_prec.get("seed", 20261210),
+            "population_N": ov.get("population_N", 0),
+            "sampled_n": ov.get("sampled_n", 0),
+            "parser_precision": ov.get("parser_precision", {}),
+            "substantive_precision": ov.get("substantive_precision", {}),
+            "context_counts": ov.get("context_counts", {}),
+            "why_counts": ov.get("why_counts", {}),
+            "strata": strata_summary,
+        }
+
+    build_telemetry: dict | None = None
+    build_path = args.results_dir / "build.json"
+    if build_path.exists():
+        build_telemetry = json.loads(build_path.read_text(encoding="utf-8"))
+
+    l3_pilot = {
+        "iri": "2001/311",
+        "citation": "311/2001 Z. z.",
+        "sections": "§ 62, § 76",
+        "module": "SkLaw.Rules.LabourCode",
+        "theorems_total": rule_theorems,
+        "general_theorems": 33,
+        "boundary_theorems": 11,
+        "url": slovlex_url("2001/311"),
+    }
 
     catalog = load_catalog(args.data_dir)
     history = update_history(args.results_dir, args.snapshot_date, counts)
@@ -353,6 +433,10 @@ def main():
         "cross_anchor_faults_by_target": cross_anchor_faults_by_target,
         "plain_cross_faults_by_target": plain_cross_faults_by_target,
         "plainCrossFaults": plain_cross_faults[:10],
+        "gap_cert_counts": gap_cert_counts,
+        "precision_audit": precision_audit,
+        "l3_pilot": l3_pilot,
+        "build_telemetry": build_telemetry,
         "notable_cases": [
             {
                 "iri": "2005/300",
