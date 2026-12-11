@@ -104,4 +104,4 @@ make update-full   # full refresh of all active acts, same pipeline
 - **SvelteKit static site (`web/`, Bun-based):** static pages (`/`, `/korpus/`, `/register/`, `/metodologia/`), **Slovak by default** with an **English toggle**, and a **Light/Dark theme** switch. Data is generated into `web/src/lib/data/summary.json` by `make web-data`.
   - Dev: `make web-dev` (or `cd web && bun run dev`)
   - Build: `make web-build` (outputs to `web/build/`)
-- **Automated weekly Slov-Lex sync:** `.github/workflows/update-law.yml` runs every Monday at 05:00 UTC — syncs Slov-Lex, regenerates and verifies all Lean proofs (`build_lean.py` + `audit.py`), appends `results/history.jsonl`, and commits. `.github/workflows/deploy-web.yml` publishes the static site to GitHub Pages.
+- **Automated weekly Slov-Lex sync:** `.github/workflows/update-law.yml` runs every Monday at 05:00 UTC — syncs Slov-Lex, regenerates and verifies all Lean proofs (`build_lean.py` + `audit.py`), appends `results/history.jsonl`, and commits. Production deploys are handled by Vercel (`web/vercel.json`).
