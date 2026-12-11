@@ -3,6 +3,7 @@ import SkLaw.Basic
 import SkLaw.Proofs
 import SkLaw.GapCert
 import SkLaw.Rules.LabourCode
+import SkLaw.Rules.TaxAct
 import SkLaw.VerifyFaults
 import SkLaw.VerifyPlainCross
 import SkLaw.VerifyPlainCrossLarge1

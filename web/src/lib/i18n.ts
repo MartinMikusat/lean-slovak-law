@@ -281,6 +281,32 @@ export const translations = {
 					body: 'Dokazuje, že 10-násobné odstupné pri pracovnom úraze alebo chorobe z povolania dominuje všetkým ostatným sadzbám, pri zavinení zamestnanca alebo alkohole klesá na nulu a pri prechode práv na iného zamestnávateľa (§ 76 ods. 5) odstupné nevzniká.'
 				}
 			],
+			l3TaxTitle: 'Pilot L3: Zákon o dani z príjmov (595/2003 Z. z.)',
+			l3TaxDesc:
+				'Modul SkLaw.Rules.TaxAct formalizuje štyri jadrá Zákona o dani z príjmov v presnej celočíselnej aritmetike (eurocenty a desatiny životného minima, bez plávajúcej desatinnej čiarky) priamo podľa znenia zo Slov-Lexu.',
+			l3TaxOpenSlovlex: 'Otvoriť 595/2003 Z. z. v Slov-Lexe',
+			l3TaxItems: [
+				{
+					ref: '§ 11 ods. 2 & 3',
+					title: 'Spojitosť nezdaniteľných častí a skryté hrby hraničnej sadzby (25,33 % a 33,33 %)',
+					body: 'Dokazuje presnú spojitosť krátenia NČZD na daňovníka (91,8× → 154,8× ŽM) aj na manžela/ku (154,8× → 212,4× ŽM) a dokazuje, že 1/3 krátenie vytvára efektívnu hraničnú sadzbu 25,33 % (vyššiu než 25 % pásmo nad 154,8× ŽM) a pri manželovi/ke až 33,33 % (vyššiu než 30 % pásmo nad 212,4× ŽM).'
+				},
+				{
+					ref: '§ 15 písm. a) 1–3',
+					title: '4-pásmová progresívna daň FO (19–35 %) a 100 000 € útes pre SZČO',
+					body: 'Dokazuje monotónnosť, spojitosť a ohraničenie 19 % / 25 % / 30 % / 35 % pásiem aj skokový útes pri prekročení 100 000 € príjmov SZČO o 0,01 €, kde sa sadzba na celý základ dane mení z 15 % na minimálne 19 % a čistý príjem klesá.'
+				},
+				{
+					ref: '§ 15 písm. b) 1',
+					title: 'Útesy dane právnických osôb pri 100 000 € a 5 000 000 €',
+					body: 'Dokazuje s konkrétnymi protipríkladmi, že prekročenie 100 000 € výnosov o 0,01 € skokovo zvyšuje sadzbu na celý základ dane z 10 % na 21 % (viac než zdvojnásobenie dane) a prekročenie 5 000 000 € z 21 % na 24 %.'
+				},
+				{
+					ref: '§ 33 ods. 1, 6, 7',
+					title: 'Daňový bonus na dieťa: vekové útesy, vzorec 22 + 7k % a vratnosť',
+					body: 'Dokazuje vekové schody v 15 a 18 rokoch (100 € → 50 € → 0 €), uzavretý tvar percentuálneho stropu 22 + 7k % pre 1–6 detí (saturácia na 64 %) aj zákon zachovania zúčtovania pri daňovom preplatku.'
+				}
+			],
 			historyTitle: 'História snímok',
 			historyNote: 'Každá plánovaná aktualizácia pridá overený záznam, čo umožňuje sledovať vývoj kvality legislatívy v čase.',
 			historyCols: {
@@ -567,6 +593,32 @@ export const translations = {
 					ref: '§ 76(3) & (5)',
 					title: '10× occupational-injury floor & statutory exclusions',
 					body: 'Proves that the 10× occupational-injury or disease multiplier dominates all other statutory tiers, drops to zero upon employee safety fault or intoxication, and is excluded on transfer of undertaking (§ 76(5)).'
+				}
+			],
+			l3TaxTitle: 'L3 pilot: Slovak Income Tax Act (595/2003 Z. z.)',
+			l3TaxDesc:
+				'SkLaw.Rules.TaxAct formalizes four core subsystems of the Income Tax Act in exact integer arithmetic (euro cents and tenths of the statutory subsistence minimum, zero floats) directly against official Slov-Lex text.',
+			l3TaxOpenSlovlex: 'Open 595/2003 Z. z. on Slov-Lex',
+			l3TaxItems: [
+				{
+					ref: '§ 11(2) & (3)',
+					title: 'Allowance continuity & hidden marginal-rate humps (25.33% & 33.33%)',
+					body: 'Proves exact continuity of the personal (91.8× → 154.8× SM) and spousal (154.8× → 212.4× SM) allowance phase-outs, and proves that the 1/3 clawback creates hidden effective marginal rates of 25.33% (> 25% next bracket) and 33.33% (> 30% next bracket).'
+				},
+				{
+					ref: '§ 15(a)(1)–(3)',
+					title: '4-tier progressive PIT (19–35%) & €100,000 SZČO revenue cliff',
+					body: 'Proves monotonicity, continuity, and bounds of the 19% / 25% / 30% / 35% schedule, plus the sharp €100,000 self-employed cliff where €0.01 extra revenue jumps the entire tax base from flat 15% to ≥19% and strictly lowers net income.'
+				},
+				{
+					ref: '§ 15(b)(1)',
+					title: 'Corporate income tax cliffs at €100,000 and €5,000,000',
+					body: 'Proves with explicit net-profit-drop witnesses that crossing €100,000 revenue by €0.01 jumps corporate tax on the entire base from 10% to 21% (more than doubling tax), and crossing €5,000,000 jumps from 21% to 24%.'
+				},
+				{
+					ref: '§ 33(1), (6), (7)',
+					title: 'Child tax bonus: age cliffs, 22 + 7k% closed-form cap & refundability',
+					body: 'Proves the exact age steps at 15 and 18 (€100 → €50 → €0), the closed-form 22 + 7k% tax-base cap for 1–6 children (saturating at 64%), and settlement conservation for refundable tax credits.'
 				}
 			],
 			historyTitle: 'Snapshot history',

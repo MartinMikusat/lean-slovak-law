@@ -27,7 +27,7 @@ All counts are generated deterministically from Slov-Lex consolidated HTML (`res
 
 **Formal certification & L3 substantive modules:**
 
-Total kernel-checked Lean 4 theorems: **39,092** across **431** Lean modules (zero `sorry`, zero `axiom`, zero `native_decide`):
+Total kernel-checked Lean 4 theorems: **39,142** across **432** Lean modules (zero `sorry`, zero `axiom`, zero `native_decide`):
 
 - **`SkLaw.Acts.Shard000..160`** — `34,055` act theorems (`4,865` active instruments × 7 theorems).
 - **`SkLaw.Cross.Cross000..141`** — `2,735` Layer 4 tagged cross-statute theorems (`41,493` links → `1,968` broken).
@@ -36,6 +36,7 @@ Total kernel-checked Lean 4 theorems: **39,092** across **431** Lean modules (ze
 - **100% corpus-wide non-membership certification (`SkLaw.VerifyGaps.Gap000..112` + `External`, `1,876` theorems, plus `172` exhaustive `memLinear` certificates):**
   - Certifies **all `3,618` unique missing targets (`100%`)** across all 5 broken-reference classes (`9/9` tagged internal, `2,276/2,276` plain-internal, `1,282/1,282` tagged cross-anchor, `53/53` plain-cross, and `49/49` plain-external vs. the `25,922`-act `allActsTree` catalog) — eliminating any remaining trust in Python witness-path omission.
 - **`SkLaw.Rules.LabourCode`** (`44` theorems: 33 general + 11 boundary) — L3 executable formalization of Slovak Labour Code (`311/2001 Z. z.`) §§ 62 (notice periods) and 76 (severance pay) against verbatim Slov-Lex text, proving monotonicity, agreement-vs-notice dominance (`agreement = notice + 1` monthly wage for all tenures), 10× occupational-injury floor & fault exclusions, and transfer-of-undertaking exclusion.
+- **`SkLaw.Rules.TaxAct`** (`50` theorems: 37 general + 13 boundary) — L3 executable formalization of the Slovak Income Tax Act (`595/2003 Z. z.`) §§ 11(2)–(3), 15(a)(1)–(3), 15(b)(1), and 33(1),(6),(7), proving exact allowance continuity & zero-crossing at bracket boundaries, the hidden `25.33%` and `33.33%` effective marginal-rate humps from `1/3` clawbacks, the €100k SZČO and €100k / €5M corporate revenue cliffs, and the `22 + 7k`% child-bonus cap and refund conservation.
 - **`SkLaw.AuditAxioms`** — compile-time Lean kernel axiom gate (`Lean.collectAxioms`) auditing the core, shard, cross, gap, and L3 rule theorems with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
 
 **Raw-HTML falsification & stratified legal-precision audit ([`PRECISION.md`](PRECISION.md), [`tools/precision_audit.py`](tools/precision_audit.py)):**

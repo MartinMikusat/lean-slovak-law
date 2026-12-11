@@ -2,6 +2,11 @@
 
 This ledger records every methodological refinement, scope boundary change, parser fix, and verification upgrade that affects reported counts or proof guarantees in *Lean Slovak Law* (`slovak_law`).
 
+## 2026-12-11 — L3 Income Tax Act Module (`SkLaw.Rules.TaxAct`)
+
+- Added executable core-Lean L3 formalization of the Slovak Income Tax Act (`595/2003 Z. z.`) covering 4 core subsystems (`§ 11(2)–(3)` personal & spousal non-taxable allowances, `§ 15(a)(1)–(3)` 4-tier progressive PIT & €100k SZČO regime, `§ 15(b)(1)` corporate 10%/21%/24% revenue tiers, and `§ 33(1),(6),(7)` child tax bonus) with `50` kernel-checked theorems (`37` general + `13` boundary), bringing the verified total to `39,142` theorems across `432` Lean modules.
+- Proved exact statutory cliffs (€100k SZČO, €100k & €5M corporate), exact continuity of `§ 11(2)` and `§ 11(3)` phase-outs, and the non-monotonic `25.33%` (personal) and `33.33%` (spousal) effective marginal-rate humps.
+
 ## 2026-12-10 — Peer-Benchmark Verification Upgrades
 
 1. **100% `O(log N)` sorted-tree gap non-membership certificates (`SkLaw.GapCert`, `SkLaw.VerifyGaps.*`):**

@@ -216,15 +216,27 @@ def main():
     if build_path.exists():
         build_telemetry = json.loads(build_path.read_text(encoding="utf-8"))
 
+    labour_theorems = count_theorems(rules_dir / "LabourCode.lean")
+    tax_theorems = count_theorems(rules_dir / "TaxAct.lean")
     l3_pilot = {
         "iri": "2001/311",
         "citation": "311/2001 Z. z.",
         "sections": "§ 62, § 76",
         "module": "SkLaw.Rules.LabourCode",
-        "theorems_total": rule_theorems,
+        "theorems_total": labour_theorems,
         "general_theorems": 33,
         "boundary_theorems": 11,
         "url": slovlex_url("2001/311"),
+    }
+    l3_tax_pilot = {
+        "iri": "2003/595",
+        "citation": "595/2003 Z. z.",
+        "sections": "§ 11, § 15, § 33",
+        "module": "SkLaw.Rules.TaxAct",
+        "theorems_total": tax_theorems,
+        "general_theorems": 37,
+        "boundary_theorems": 13,
+        "url": slovlex_url("2003/595"),
     }
 
     catalog = load_catalog(args.data_dir)
@@ -436,6 +448,7 @@ def main():
         "gap_cert_counts": gap_cert_counts,
         "precision_audit": precision_audit,
         "l3_pilot": l3_pilot,
+        "l3_tax_pilot": l3_tax_pilot,
         "build_telemetry": build_telemetry,
         "notable_cases": [
             {
