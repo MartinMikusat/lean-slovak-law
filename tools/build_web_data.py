@@ -218,6 +218,7 @@ def main():
 
     labour_theorems = count_theorems(rules_dir / "LabourCode.lean")
     tax_theorems = count_theorems(rules_dir / "TaxAct.lean")
+    criminal_theorems = count_theorems(rules_dir / "CriminalCode.lean")
     l3_pilot = {
         "iri": "2001/311",
         "citation": "311/2001 Z. z.",
@@ -231,12 +232,22 @@ def main():
     l3_tax_pilot = {
         "iri": "2003/595",
         "citation": "595/2003 Z. z.",
-        "sections": "§ 11, § 15, § 33",
+        "sections": "§ 11, § 15, § 33, § 43, § 46a, § 46b",
         "module": "SkLaw.Rules.TaxAct",
         "theorems_total": tax_theorems,
-        "general_theorems": 37,
-        "boundary_theorems": 13,
+        "general_theorems": 59,
+        "boundary_theorems": 18,
         "url": slovlex_url("2003/595"),
+    }
+    l3_criminal_pilot = {
+        "iri": "2005/300",
+        "citation": "300/2005 Z. z.",
+        "sections": "§ 10, § 11, § 38, § 39, § 41, § 125",
+        "module": "SkLaw.Rules.CriminalCode",
+        "theorems_total": criminal_theorems,
+        "general_theorems": 17,
+        "boundary_theorems": 16,
+        "url": slovlex_url("2005/300"),
     }
 
     catalog = load_catalog(args.data_dir)
@@ -449,6 +460,7 @@ def main():
         "precision_audit": precision_audit,
         "l3_pilot": l3_pilot,
         "l3_tax_pilot": l3_tax_pilot,
+        "l3_criminal_pilot": l3_criminal_pilot,
         "build_telemetry": build_telemetry,
         "notable_cases": [
             {

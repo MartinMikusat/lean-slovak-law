@@ -315,6 +315,7 @@ import SkLaw.VerifyExternalFaults
 import SkLaw.GapCert
 import SkLaw.Rules.LabourCode
 import SkLaw.Rules.TaxAct
+import SkLaw.Rules.CriminalCode
 import SkLaw.VerifyGaps.External
 import SkLaw.VerifyGaps.Gap000
 import SkLaw.VerifyGaps.Gap001

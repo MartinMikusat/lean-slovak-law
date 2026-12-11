@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-11T06:26:34Z",
+  "recorded_at_utc": "2026-12-11T07:54:35Z",
   "lean_toolchain": "leanprover/lean4:v4.23.0",
   "platform": "macOS-27.2.1-arm64-arm-64bit",
   "jobs": 2,
@@ -7,16 +7,16 @@
   "act_shards": 161,
   "cross_shards": 142,
   "gap_shards": 114,
-  "rule_modules": 2,
-  "total_wall_seconds": 179.93,
-  "peak_child_rss_mb": 1326.7,
+  "rule_modules": 3,
+  "total_wall_seconds": 163.81,
+  "peak_child_rss_mb": 1326.6,
   "phases_seconds": {
-    "layer1_2_core_s": 0.15,
-    "layer3_acts_s": 13.52,
-    "layer4_cross_s": 57.1,
-    "layer4b_gaps_s": 8.45,
+    "layer1_2_core_s": 0.17,
+    "layer3_acts_s": 12.5,
+    "layer4_cross_s": 53.41,
+    "layer4b_gaps_s": 8.28,
     "layer6_rules_s": 0.14,
-    "layer5_verify_s": 98.53,
-    "root_s": 2.03
+    "layer5_verify_s": 87.31,
+    "root_s": 2.01
   }
 }

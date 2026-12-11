@@ -283,7 +283,7 @@ export const translations = {
 			],
 			l3TaxTitle: 'Pilot L3: Zákon o dani z príjmov (595/2003 Z. z.)',
 			l3TaxDesc:
-				'Modul SkLaw.Rules.TaxAct formalizuje štyri jadrá Zákona o dani z príjmov v presnej celočíselnej aritmetike (eurocenty a desatiny životného minima, bez plávajúcej desatinnej čiarky) priamo podľa znenia zo Slov-Lexu.',
+				'Modul SkLaw.Rules.TaxAct formalizuje sedem jadier Zákona o dani z príjmov v presnej celočíselnej aritmetike (eurocenty a desatiny životného minima, bez plávajúcej desatinnej čiarky) priamo podľa znenia zo Slov-Lexu.',
 			l3TaxOpenSlovlex: 'Otvoriť 595/2003 Z. z. v Slov-Lexe',
 			l3TaxItems: [
 				{
@@ -292,19 +292,45 @@ export const translations = {
 					body: 'Dokazuje presnú spojitosť krátenia NČZD na daňovníka (91,8× → 154,8× ŽM) aj na manžela/ku (154,8× → 212,4× ŽM) a dokazuje, že 1/3 krátenie vytvára efektívnu hraničnú sadzbu 25,33 % (vyššiu než 25 % pásmo nad 154,8× ŽM) a pri manželovi/ke až 33,33 % (vyššiu než 30 % pásmo nad 212,4× ŽM).'
 				},
 				{
-					ref: '§ 15 písm. a) 1–3',
-					title: '4-pásmová progresívna daň FO (19–35 %) a 100 000 € útes pre SZČO',
-					body: 'Dokazuje monotónnosť, spojitosť a ohraničenie 19 % / 25 % / 30 % / 35 % pásiem aj skokový útes pri prekročení 100 000 € príjmov SZČO o 0,01 €, kde sa sadzba na celý základ dane mení z 15 % na minimálne 19 % a čistý príjem klesá.'
+					ref: '§ 15 písm. a) & b)',
+					title: 'Progresívna daň FO (19–35 %) a útesy pri 100 000 € a 5 000 000 €',
+					body: 'Dokazuje monotónnosť a spojitosť 19 % / 25 % / 30 % / 35 % pásiem, útes SZČO pri 100 000 € (15 % → ≥19 %) aj útesy PO pri 100 000 € (10 % → 21 %, viac než zdvojnásobenie dane) a 5 000 000 € (21 % → 24 %) s konkrétnymi protipríkladmi poklesu čistého zisku.'
 				},
 				{
-					ref: '§ 15 písm. b) 1',
-					title: 'Útesy dane právnických osôb pri 100 000 € a 5 000 000 €',
-					body: 'Dokazuje s konkrétnymi protipríkladmi, že prekročenie 100 000 € výnosov o 0,01 € skokovo zvyšuje sadzbu na celý základ dane z 10 % na 21 % (viac než zdvojnásobenie dane) a prekročenie 5 000 000 € z 21 % na 24 %.'
+					ref: '§ 46b & § 46a',
+					title: 'Minimálna daň PO (340–11 520 €) a 17 € bagateľná výnimka FO',
+					body: 'Dokazuje všetkých 5 pásiem minimálnej dane PO (340 / 960 / 1 920 / 3 840 / 11 520 € s presnými 2× a 3× skokmi), presné polovičné zníženie pri ≥20 % ZŤP zamestnancoch, alikvotné krátenie pod 12 mesiacov, zákon zachovania zápočtu aj bagateľnú hranicu 17 € / 50 % NČZD pre FO.'
 				},
 				{
-					ref: '§ 33 ods. 1, 6, 7',
-					title: 'Daňový bonus na dieťa: vekové útesy, vzorec 22 + 7k % a vratnosť',
-					body: 'Dokazuje vekové schody v 15 a 18 rokoch (100 € → 50 € → 0 €), uzavretý tvar percentuálneho stropu 22 + 7k % pre 1–6 detí (saturácia na 64 %) aj zákon zachovania zúčtovania pri daňovom preplatku.'
+					ref: '§ 33 & § 43',
+					title: 'Daňový bonus na dieťa (22 + 7k %) a zrážkové sadzby (7–54 %)',
+					body: 'Dokazuje vekové schody bonusu v 15 a 18 rokoch (100 € → 50 € → 0 €), uzavretý vzorec stropu 22 + 7k % (saturácia na 64 %), zákon zachovania preplatku aj dominanciu 35 % sadzby pre nespolupracujúce štáty a 54 % osobitnej sadzby.'
+				}
+			],
+			l3CrimTitle: 'Pilot L3: Trestný zákon (300/2005 Z. z.)',
+			l3CrimDesc:
+				'Modul SkLaw.Rules.CriminalCode formalizuje kľúčové pravidlá kategorizácie trestných činov, úprav trestných sadzieb a hraníc škody (po reforme 2024) v presných mesiacoch a eurách priamo zo Slov-Lexu.',
+			l3CrimOpenSlovlex: 'Otvoriť 300/2005 Z. z. v Slov-Lexe',
+			l3CrimItems: [
+				{
+					ref: '§ 10 & § 11',
+					title: 'Kategorizácia činov: prečin, zločin a obzvlášť závažný zločin',
+					body: 'Dokazuje úplné a disjunktné rozdelenie všetkých trestných činov (nedbanlivosť je vždy prečin; úmysel nad 5 rokov je zločin; dolná hranica ≥ 10 rokov je obzvlášť závažný zločin) a monotónnosť triedy voči hornej hranici.'
+				},
+				{
+					ref: '§ 38 ods. 3, 4 & 6',
+					title: 'Recidíva: zvýšenie dolnej hranice o 1/3 a 1/2 v rámci sadzby',
+					body: 'Dokazuje, že pri opätovnom spáchaní zločinu (+1/3 rozpätia) a obzvlášť závažného zločinu (+1/2 rozpätia, bez súbehu s ods. 3) zostáva upravená dolná hranica vždy v rámci zákonnej sadzby a zachováva usporiadanie prečin ≤ zločin ≤ obzvlášť závažný zločin.'
+				},
+				{
+					ref: '§ 39 ods. 3 & § 41',
+					title: 'Mimoriadne zníženie trestu (6 mes.–20 r.) a asperačná zásada (strop 25 r.)',
+					body: 'Dokazuje prísne zníženie dolnej hranice pri § 39 ods. 3 písm. b)–e) a zachovanie platného intervalu úhrnného trestu (§ 41 ods. 1–2) pri zvýšení hornej hranice o 1/3 so stropom 25 rokov (300 mesiacov).'
+				},
+				{
+					ref: '§ 125 ods. 1',
+					title: 'Hranice škody (700 € / 20 000 € / 250 000 € / 650 000 €)',
+					body: 'Dokazuje monotónnosť a presné ostré prechody medzi malou, väčšou, značnou škodou a škodou veľkého rozsahu na hraniciach 700/701 €, 20 000/20 001 €, 250 000/250 001 € a 650 000/650 001 €.'
 				}
 			],
 			historyTitle: 'História snímok',
@@ -597,7 +623,7 @@ export const translations = {
 			],
 			l3TaxTitle: 'L3 pilot: Slovak Income Tax Act (595/2003 Z. z.)',
 			l3TaxDesc:
-				'SkLaw.Rules.TaxAct formalizes four core subsystems of the Income Tax Act in exact integer arithmetic (euro cents and tenths of the statutory subsistence minimum, zero floats) directly against official Slov-Lex text.',
+				'SkLaw.Rules.TaxAct formalizes seven core subsystems of the Income Tax Act in exact integer arithmetic (euro cents and tenths of the statutory subsistence minimum, zero floats) directly against official Slov-Lex text.',
 			l3TaxOpenSlovlex: 'Open 595/2003 Z. z. on Slov-Lex',
 			l3TaxItems: [
 				{
@@ -606,19 +632,45 @@ export const translations = {
 					body: 'Proves exact continuity of the personal (91.8× → 154.8× SM) and spousal (154.8× → 212.4× SM) allowance phase-outs, and proves that the 1/3 clawback creates hidden effective marginal rates of 25.33% (> 25% next bracket) and 33.33% (> 30% next bracket).'
 				},
 				{
-					ref: '§ 15(a)(1)–(3)',
-					title: '4-tier progressive PIT (19–35%) & €100,000 SZČO revenue cliff',
-					body: 'Proves monotonicity, continuity, and bounds of the 19% / 25% / 30% / 35% schedule, plus the sharp €100,000 self-employed cliff where €0.01 extra revenue jumps the entire tax base from flat 15% to ≥19% and strictly lowers net income.'
+					ref: '§ 15(a) & (b)',
+					title: 'Progressive PIT (19–35%) & revenue cliffs at €100,000 and €5,000,000',
+					body: 'Proves monotonicity and continuity of the 19% / 25% / 30% / 35% schedule, the €100,000 SZČO cliff (15% → ≥19%), and corporate cliffs at €100,000 (10% → 21%, more than doubling tax) and €5,000,000 (21% → 24%) with explicit net-profit-drop witnesses.'
 				},
 				{
-					ref: '§ 15(b)(1)',
-					title: 'Corporate income tax cliffs at €100,000 and €5,000,000',
-					body: 'Proves with explicit net-profit-drop witnesses that crossing €100,000 revenue by €0.01 jumps corporate tax on the entire base from 10% to 21% (more than doubling tax), and crossing €5,000,000 jumps from 21% to 24%.'
+					ref: '§ 46b & § 46a',
+					title: 'Corporate minimum tax (€340–€11,520) & €17 individual de minimis rule',
+					body: 'Proves all 5 corporate minimum-tax tiers (€340 / €960 / €1,920 / €3,840 / €11,520 with exact 2× and 3× steps), exact halving for ≥20% disabled workforces, short-period pro-rata, carry-forward conservation, and the €17 / 50%-allowance individual exemption.'
 				},
 				{
-					ref: '§ 33(1), (6), (7)',
-					title: 'Child tax bonus: age cliffs, 22 + 7k% closed-form cap & refundability',
-					body: 'Proves the exact age steps at 15 and 18 (€100 → €50 → €0), the closed-form 22 + 7k% tax-base cap for 1–6 children (saturating at 64%), and settlement conservation for refundable tax credits.'
+					ref: '§ 33 & § 43',
+					title: 'Child tax bonus (22 + 7k%) & withholding / special rates (7–54%)',
+					body: 'Proves exact age cliffs at 15 and 18 (€100 → €50 → €0), the closed-form 22 + 7k% tax-base cap (saturating at 64%), refund conservation, and dominance of the 35% non-cooperative withholding rate and 54% special rate.'
+				}
+			],
+			l3CrimTitle: 'L3 pilot: Slovak Criminal Code (300/2005 Z. z.)',
+			l3CrimDesc:
+				'SkLaw.Rules.CriminalCode formalizes offense classification, recidivism and extraordinary sentencing bounds, aggregate asperation, and 2024 damage thresholds in exact integer months and euros from Slov-Lex.',
+			l3CrimOpenSlovlex: 'Open 300/2005 Z. z. on Slov-Lex',
+			l3CrimItems: [
+				{
+					ref: '§ 10 & § 11',
+					title: 'Offense classification: misdemeanour, felony & especially serious felony',
+					body: 'Proves an exhaustive, mutually exclusive partition of all offenses (negligence is always prečin; intentional >5y is zločin; statutory floor ≥10y is obzvlášť závažný zločin) and monotonicity in the statutory upper bound.'
+				},
+				{
+					ref: '§ 38(3), (4) & (6)',
+					title: 'Recidivism floor adjustments (+1/3 and +1/2 within statutory range)',
+					body: 'Proves that repeat-offender floor increases (+1/3 span for zločin; +1/2 span for obzvlášť závažný zločin, excluding § 38(3)) always remain bounded within the statutory range and preserve the ordering prečin ≤ zločin ≤ obzvlášť závažný zločin.'
+				},
+				{
+					ref: '§ 39(3) & § 41',
+					title: 'Extraordinary reduction floors (6m–20y) & 1/3 asperation (25y cap)',
+					body: 'Proves strict floor reduction under § 39(3)(b)–(e) and valid-range preservation for aggregate sentences (§ 41(1)–(2)) under the 1/3 asperation rule capped at 25 years (300 months).'
+				},
+				{
+					ref: '§ 125(1)',
+					title: 'Statutory damage thresholds (€700 / €20k / €250k / €650k)',
+					body: 'Proves monotonicity and exact strict-inequality cliffs across small, larger, substantial, and large-scale damage at €700/701, €20,000/20,001, €250,000/250,001, and €650,000/650,001.'
 				}
 			],
 			historyTitle: 'Snapshot history',

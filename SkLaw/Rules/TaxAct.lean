@@ -3,7 +3,7 @@
 
 Substantive formalisation of *Zákon o dani z príjmov* (`595/2003 Z. z.`),
 based on the official Slov-Lex consolidated text in
-`data/raw/2003/595.html`. Scope — the four core computational subsystems:
+`data/raw/2003/595.html`. Scope — the seven core computational subsystems:
 
 1. Personal and spousal non-taxable allowances (§ 11 ods. 2–3).
 2. The four-tier progressive personal income tax and the 15 % SZČO regime
@@ -11,6 +11,10 @@ based on the official Slov-Lex consolidated text in
 3. The three-tier corporate income tax (§ 15 písm. b) bod 1).
 4. The child tax bonus (*daňový bonus*): monthly amounts, the § 33 ods. 6
    percentage cap table, and the § 33 ods. 7 settlement mechanics.
+5. The corporate minimum tax (*minimálna daň právnickej osoby*,
+   § 46b ods. 1–3, 5–7).
+6. The individual de minimis exemption (§ 46a).
+7. Withholding rates (§ 43 ods. 1) and the special-base rates of § 15.
 
 ## Units: making every statutory multiplier exact
 
@@ -621,7 +625,346 @@ theorem netTaxSettlement_conservation (computedTax appliedBonus : Nat) :
   · rw [netTaxSettlement_of_bonus_gt (by omega)]
     exact ⟨by dsimp only; omega, by dsimp only; exact Or.inl rfl⟩
 
-/-! ## 5. Concrete boundary tests (`by decide`)
+/-! ## 5. Corporate minimum tax (§ 46b ods. 1–3, 5–7) -/
+
+/-- Annual corporate minimum tax (*minimálna daň právnickej osoby*,
+§ 46b ods. 2) in euro cents, by taxable revenue (*zdaniteľné príjmy
+(výnosy)*) for the period:
+
+- up to and including 50,000 € (`5_000_000` cents) — 340 € (`34_000`);
+- above 50,000 € up to and including 250,000 € — 960 € (`96_000`);
+- above 250,000 € up to and including 500,000 € — 1,920 € (`192_000`);
+- above 500,000 € up to and including 5,000,000 € — 3,840 € (`384_000`);
+- above 5,000,000 € — 11,520 € (`1_152_000`). -/
+def corpMinTaxAnnualCents (revenueCents : Nat) : Nat :=
+  if revenueCents ≤ 5_000_000 then 34_000
+  else if revenueCents ≤ 25_000_000 then 96_000
+  else if revenueCents ≤ 50_000_000 then 192_000
+  else if revenueCents ≤ 500_000_000 then 384_000
+  else 1_152_000
+
+/-- First tier: revenue up to 50,000 € pays 340 € (§ 46b ods. 2 písm. a). -/
+theorem corpMinTaxAnnual_of_le_50k {r : Nat} (h : r ≤ 5_000_000) :
+    corpMinTaxAnnualCents r = 34_000 := by
+  unfold corpMinTaxAnnualCents
+  rw [if_pos h]
+
+/-- Second tier: revenue above 50,000 € up to 250,000 € pays 960 €
+(§ 46b ods. 2 písm. b). -/
+theorem corpMinTaxAnnual_of_50k_250k {r : Nat}
+    (h1 : 5_000_000 < r) (h2 : r ≤ 25_000_000) :
+    corpMinTaxAnnualCents r = 96_000 := by
+  unfold corpMinTaxAnnualCents
+  rw [if_neg (by omega), if_pos h2]
+
+/-- Third tier: revenue above 250,000 € up to 500,000 € pays 1,920 €
+(§ 46b ods. 2 písm. c). -/
+theorem corpMinTaxAnnual_of_250k_500k {r : Nat}
+    (h1 : 25_000_000 < r) (h2 : r ≤ 50_000_000) :
+    corpMinTaxAnnualCents r = 192_000 := by
+  unfold corpMinTaxAnnualCents
+  rw [if_neg (by omega), if_neg (by omega), if_pos h2]
+
+/-- Fourth tier: revenue above 500,000 € up to 5,000,000 € pays 3,840 €
+(§ 46b ods. 2 písm. d). -/
+theorem corpMinTaxAnnual_of_500k_5m {r : Nat}
+    (h1 : 50_000_000 < r) (h2 : r ≤ 500_000_000) :
+    corpMinTaxAnnualCents r = 384_000 := by
+  unfold corpMinTaxAnnualCents
+  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos h2]
+
+/-- Top tier: revenue above 5,000,000 € pays 11,520 €
+(§ 46b ods. 2 písm. e). -/
+theorem corpMinTaxAnnual_of_gt_5m {r : Nat} (h : 500_000_000 < r) :
+    corpMinTaxAnnualCents r = 1_152_000 := by
+  unfold corpMinTaxAnnualCents
+  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+
+/-- The annual minimum tax is monotonically non-decreasing in revenue:
+340 € → 960 € → 1,920 € → 3,840 € → 11,520 €
+(§ 46b ods. 2 písm. a–e). -/
+theorem corpMinTaxAnnual_mono {a b : Nat} (h : a ≤ b) :
+    corpMinTaxAnnualCents a ≤ corpMinTaxAnnualCents b := by
+  unfold corpMinTaxAnnualCents
+  by_cases ha1 : a ≤ 5_000_000 <;> by_cases hb1 : b ≤ 5_000_000 <;>
+    by_cases ha2 : a ≤ 25_000_000 <;> by_cases hb2 : b ≤ 25_000_000 <;>
+    by_cases ha3 : a ≤ 50_000_000 <;> by_cases hb3 : b ≤ 50_000_000 <;>
+    by_cases ha4 : a ≤ 500_000_000 <;> by_cases hb4 : b ≤ 500_000_000 <;>
+    simp only [ha1, hb1, ha2, hb2, ha3, hb3, ha4, hb4, if_true, if_false] <;> omega
+
+/-- The annual minimum tax always lies between the lowest tier (340 €)
+and the top tier (11,520 €) (§ 46b ods. 2). -/
+theorem corpMinTaxAnnual_bounds (r : Nat) :
+    34_000 ≤ corpMinTaxAnnualCents r ∧ corpMinTaxAnnualCents r ≤ 1_152_000 := by
+  unfold corpMinTaxAnnualCents
+  by_cases h1 : r ≤ 5_000_000 <;> by_cases h2 : r ≤ 25_000_000 <;>
+    by_cases h3 : r ≤ 50_000_000 <;> by_cases h4 : r ≤ 500_000_000 <;>
+    simp only [h1, h2, h3, h4, if_true, if_false] <;> omega
+
+/-- Cliff at 50,000 € (§ 46b ods. 2 písm. a vs. b): one cent of revenue
+above 50,000.00 € raises the minimum from 340 € to 960 €. -/
+theorem corpMinTax_cliff_50k :
+    corpMinTaxAnnualCents 5_000_000 = 34_000 ∧
+    corpMinTaxAnnualCents 5_000_001 = 96_000 :=
+  ⟨corpMinTaxAnnual_of_le_50k (Nat.le_refl _),
+   corpMinTaxAnnual_of_50k_250k (by omega) (by omega)⟩
+
+/-- Cliff at 250,000 € (§ 46b ods. 2 písm. b vs. c): one cent above
+250,000.00 € exactly doubles the minimum, 960 € → 1,920 €. -/
+theorem corpMinTax_cliff_250k :
+    corpMinTaxAnnualCents 25_000_000 = 96_000 ∧
+    corpMinTaxAnnualCents 25_000_001 = 192_000 ∧
+    corpMinTaxAnnualCents 25_000_001 = 2 * corpMinTaxAnnualCents 25_000_000 := by
+  have e1 : corpMinTaxAnnualCents 25_000_000 = 96_000 :=
+    corpMinTaxAnnual_of_50k_250k (by omega) (Nat.le_refl _)
+  have e2 : corpMinTaxAnnualCents 25_000_001 = 192_000 :=
+    corpMinTaxAnnual_of_250k_500k (by omega) (by omega)
+  exact ⟨e1, e2, by rw [e1, e2]⟩
+
+/-- Cliff at 500,000 € (§ 46b ods. 2 písm. c vs. d): one cent above
+500,000.00 € exactly doubles the minimum, 1,920 € → 3,840 €. -/
+theorem corpMinTax_cliff_500k :
+    corpMinTaxAnnualCents 50_000_000 = 192_000 ∧
+    corpMinTaxAnnualCents 50_000_001 = 384_000 ∧
+    corpMinTaxAnnualCents 50_000_001 = 2 * corpMinTaxAnnualCents 50_000_000 := by
+  have e1 : corpMinTaxAnnualCents 50_000_000 = 192_000 :=
+    corpMinTaxAnnual_of_250k_500k (by omega) (Nat.le_refl _)
+  have e2 : corpMinTaxAnnualCents 50_000_001 = 384_000 :=
+    corpMinTaxAnnual_of_500k_5m (by omega) (by omega)
+  exact ⟨e1, e2, by rw [e1, e2]⟩
+
+/-- Cliff at 5,000,000 € (§ 46b ods. 2 písm. d vs. e): one cent above
+5,000,000.00 € exactly triples the minimum, 3,840 € → 11,520 €. -/
+theorem corpMinTax_cliff_5m :
+    corpMinTaxAnnualCents 500_000_000 = 384_000 ∧
+    corpMinTaxAnnualCents 500_000_001 = 1_152_000 ∧
+    corpMinTaxAnnualCents 500_000_001 = 3 * corpMinTaxAnnualCents 500_000_000 := by
+  have e1 : corpMinTaxAnnualCents 500_000_000 = 384_000 :=
+    corpMinTaxAnnual_of_500k_5m (by omega) (Nat.le_refl _)
+  have e2 : corpMinTaxAnnualCents 500_000_001 = 1_152_000 :=
+    corpMinTaxAnnual_of_gt_5m (by omega)
+  exact ⟨e1, e2, by rw [e1, e2]⟩
+
+/-- Corporate minimum tax due for one tax period, in euro cents
+(§ 46b ods. 1–3, 6–7):
+
+- first filing year (§ 46b ods. 7 písm. a): `0`;
+- otherwise the annual amount of ods. 2, halved (`/ 2`) when the share
+  of employees with disabilities is at least 20 % (§ 46b ods. 3);
+- for a period shorter than 12 consecutive months, that (possibly
+  halved) amount pro-rated as `base * months / 12`, floored
+  (§ 46b ods. 6).
+
+The remaining § 46b ods. 7 exemptions are outside this definition;
+`firstFilingYear` encodes only písm. a). -/
+def corpMinTaxDueCents (revenueCents : Nat) (disabilityShareAtLeast20Pct : Bool)
+    (months : Nat) (firstFilingYear : Bool) : Nat :=
+  if firstFilingYear then 0
+  else if months < 12 then
+    (if disabilityShareAtLeast20Pct then corpMinTaxAnnualCents revenueCents / 2
+     else corpMinTaxAnnualCents revenueCents) * months / 12
+  else if disabilityShareAtLeast20Pct then corpMinTaxAnnualCents revenueCents / 2
+  else corpMinTaxAnnualCents revenueCents
+
+/-- First filing year: no minimum tax is due (§ 46b ods. 7 písm. a). -/
+theorem corpMinTax_firstYear_zero (revenueCents : Nat)
+    (disabilityShareAtLeast20Pct : Bool) (months : Nat) :
+    corpMinTaxDueCents revenueCents disabilityShareAtLeast20Pct months true = 0 := by
+  unfold corpMinTaxDueCents
+  rw [if_pos rfl]
+
+/-- Disability share of at least 20 % halves the minimum tax exactly
+(§ 46b ods. 3): for a full period (`months ≥ 12`) the halved amount is
+exactly half the standard amount, since every tier of ods. 2 is
+divisible by 2. -/
+theorem corpMinTax_disability_halves (revenueCents : Nat) (months : Nat)
+    (hmonths : 12 ≤ months) :
+    2 * corpMinTaxDueCents revenueCents true months false =
+      corpMinTaxDueCents revenueCents false months false := by
+  have h12 : ¬ months < 12 := by omega
+  have e1 : corpMinTaxDueCents revenueCents true months false =
+      corpMinTaxAnnualCents revenueCents / 2 := by
+    unfold corpMinTaxDueCents
+    rw [if_neg (by decide), if_neg h12, if_pos rfl]
+  have e2 : corpMinTaxDueCents revenueCents false months false =
+      corpMinTaxAnnualCents revenueCents := by
+    unfold corpMinTaxDueCents
+    rw [if_neg (by decide), if_neg h12, if_neg (by decide)]
+  rw [e1, e2]
+  unfold corpMinTaxAnnualCents
+  by_cases h1 : revenueCents ≤ 5_000_000 <;> by_cases h2 : revenueCents ≤ 25_000_000 <;>
+    by_cases h3 : revenueCents ≤ 50_000_000 <;> by_cases h4 : revenueCents ≤ 500_000_000 <;>
+    simp only [h1, h2, h3, h4, if_true, if_false] <;> omega
+
+/-- Tax payable when the minimum tax applies (§ 46b ods. 1): the
+taxpayer whose computed tax is below the minimum (or who reports a
+loss) pays the minimum, so the payable amount is the maximum of the
+two. -/
+def corpPayableWithMinTax (computedTax minTax : Nat) : Nat :=
+  max computedTax minTax
+
+/-- Carry-forward credit (§ 46b ods. 5): the positive difference between
+the minimum tax and the computed tax, with saturating subtraction.
+It may be credited against the tax liability of at most the three
+immediately following periods (the three-period limit itself is not
+modelled here). -/
+def corpMinTaxCreditCarryForward (computedTax minTax : Nat) : Nat :=
+  minTax - computedTax
+
+/-- The payable amount is at least both the computed tax and the
+minimum tax (§ 46b ods. 1). -/
+theorem corpPayableWithMinTax_ge_both (computedTax minTax : Nat) :
+    computedTax ≤ corpPayableWithMinTax computedTax minTax ∧
+    minTax ≤ corpPayableWithMinTax computedTax minTax := by
+  unfold corpPayableWithMinTax
+  omega
+
+/-- Conservation (§ 46b ods. 1, 5): the payable amount is exactly the
+computed tax plus the carry-forward credit — the minimum top-up is
+preserved in full as a credit. -/
+theorem corpPayableWithMinTax_conservation (computedTax minTax : Nat) :
+    corpPayableWithMinTax computedTax minTax =
+      computedTax + corpMinTaxCreditCarryForward computedTax minTax := by
+  unfold corpPayableWithMinTax corpMinTaxCreditCarryForward
+  omega
+
+/-! ## 6. Individual de minimis exemption (§ 46a) -/
+
+/-- Individual tax payable after the de minimis exemption
+(*minimálna výška dane fyzickej osoby*, § 46a), in euro cents.
+
+The tax is neither assessed nor payable (`0`) when the taxpayer does
+not claim the child bonus (§ 33), the interest bonus (§ 33a), a
+withholding tax (§ 43) or advances (§ 35, § 44) — aggregated here in
+the single flag `hasBonusOrWithholding` — **and** either the computed
+tax does not exceed 17 € (`1_700` cents) **or** total taxable revenue
+does not exceed 50 % of the § 11 ods. 2 písm. a) amount
+(`21.0 × zmCents`, halved to `10.5 × zmCents` = `105 * zm` cents in
+the 10-cent `zm` units of this module). Otherwise the computed tax
+stands. -/
+def individualTaxPayableAfterDeMinimis (zm revenueCents computedTaxCents : Nat)
+    (hasBonusOrWithholding : Bool) : Nat :=
+  if !hasBonusOrWithholding && (computedTaxCents ≤ 1_700 || revenueCents ≤ 105 * zm) then 0
+  else computedTaxCents
+
+/-- The exemption never increases the payable tax (§ 46a): the result
+is `0` or the computed tax. -/
+theorem deMinimis_le_computed (zm revenueCents computedTaxCents : Nat)
+    (hasBonusOrWithholding : Bool) :
+    individualTaxPayableAfterDeMinimis zm revenueCents computedTaxCents
+      hasBonusOrWithholding ≤ computedTaxCents := by
+  unfold individualTaxPayableAfterDeMinimis
+  split <;> omega
+
+/-- Computed tax up to 17.00 € is waived when no bonus or withholding
+applies (§ 46a, first prong). -/
+theorem deMinimis_zero_below_17eur {zm revenueCents computedTaxCents : Nat}
+    (h : computedTaxCents ≤ 1_700) :
+    individualTaxPayableAfterDeMinimis zm revenueCents computedTaxCents false = 0 := by
+  unfold individualTaxPayableAfterDeMinimis
+  rw [if_pos (by simp [h])]
+
+/-- Revenue up to half of the § 11 ods. 2 písm. a) allowance is waived
+when no bonus or withholding applies (§ 46a, second prong):
+`revenue ≤ 105 * zm` cents. -/
+theorem deMinimis_zero_below_half_allowance {zm revenueCents computedTaxCents : Nat}
+    (h : revenueCents ≤ 105 * zm) :
+    individualTaxPayableAfterDeMinimis zm revenueCents computedTaxCents false = 0 := by
+  unfold individualTaxPayableAfterDeMinimis
+  rw [if_pos (by simp [h])]
+
+/-- With a bonus claimed or tax withheld (or advances creditable), the
+exemption is inapplicable and the computed tax stands in full
+(§ 46a, second sentence). -/
+theorem deMinimis_inapplicable_with_bonus (zm revenueCents computedTaxCents : Nat) :
+    individualTaxPayableAfterDeMinimis zm revenueCents computedTaxCents true =
+      computedTaxCents := by
+  unfold individualTaxPayableAfterDeMinimis
+  rw [if_neg (by simp)]
+
+/-! ## 7. Withholding and special tax rates (§ 43 ods. 1, § 15) -/
+
+/-- Category of income subject to withholding tax (§ 43 ods. 1):
+dividends at 7 % (písm. a), the special § 43 ods. 3 písm. v) income at
+13 % (písm. d), the standard income at 19 % (písm. b), and income paid
+to a taxpayer of a non-cooperative state at 35 % (písm. c). -/
+inductive WithholdingCategory where
+  | dividends7
+  | special13
+  | standard19
+  | nonCooperative35
+deriving DecidableEq, Repr
+
+/-- Withholding rate in percent (§ 43 ods. 1 písm. a–d): 7, 13, 19, 35. -/
+def withholdingRatePct : WithholdingCategory → Nat
+  | .dividends7 => 7
+  | .special13 => 13
+  | .standard19 => 19
+  | .nonCooperative35 => 35
+
+/-- Withholding tax in euro cents (§ 43 ods. 1): the amount times the
+category rate, floored to the cent. -/
+def withholdingTaxCents (category : WithholdingCategory) (amountCents : Nat) : Nat :=
+  amountCents * withholdingRatePct category / 100
+
+/-- The non-cooperative-state rate of 35 % strictly exceeds every other
+withholding rate — 7 % (dividends), 13 % (special) and 19 % (standard)
+(§ 43 ods. 1 písm. a–d). -/
+theorem nonCooperative_dominates_withholding :
+    withholdingRatePct .dividends7 < withholdingRatePct .nonCooperative35 ∧
+    withholdingRatePct .special13 < withholdingRatePct .nonCooperative35 ∧
+    withholdingRatePct .standard19 < withholdingRatePct .nonCooperative35 := by
+  decide
+
+/-- Withholding tax is monotonically non-decreasing in the amount for a
+fixed category (§ 43 ods. 1). -/
+theorem withholdingTax_mono_amount {category : WithholdingCategory} {a b : Nat}
+    (h : a ≤ b) :
+    withholdingTaxCents category a ≤ withholdingTaxCents category b := by
+  unfold withholdingTaxCents
+  exact Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
+
+/-- Special tax base (*osobitný základ dane*) category and its rate
+under § 15:
+
+- `capital7_19` — 19 % of the § 7 special base (§ 15 písm. a) bod 4);
+- `dividends51e_7` — 7 % of the § 51e ods. 3 písm. a) dividend base
+  (§ 15 písm. a) bod 5);
+- `dividendsNonCoop_35` — 35 % of the § 51e non-cooperative-state
+  dividend base (§ 15 písm. a) bod 6; likewise § 15 písm. b) bod 2);
+- `special51ea_13` — 13 % of the § 51ea state-bond base
+  (§ 15 písm. a) bod 7, písm. b) bod 4);
+- `exitTax17f_21` — 21 % of the § 17f exit-tax base
+  (§ 15 písm. b) bod 3);
+- `special51eb_54` — 54 % of the § 51eb payment-card gambling-fee base
+  (§ 15 písm. b) bod 5). -/
+inductive SpecialTaxBase where
+  | capital7_19
+  | dividends51e_7
+  | dividendsNonCoop_35
+  | special51ea_13
+  | exitTax17f_21
+  | special51eb_54
+deriving DecidableEq, Repr
+
+/-- Special-base rate in percent (§ 15): 19, 7, 35, 13, 21, 54. -/
+def specialBaseRatePct : SpecialTaxBase → Nat
+  | .capital7_19 => 19
+  | .dividends51e_7 => 7
+  | .dividendsNonCoop_35 => 35
+  | .special51ea_13 => 13
+  | .exitTax17f_21 => 21
+  | .special51eb_54 => 54
+
+/-- The § 51eb rate of 54 % is at least every special-base rate
+(§ 15 písm. a) body 4–7, písm. b) body 2–5): it dominates the 35 %
+non-cooperative dividend rate, the 21 % exit tax, the 19 % capital,
+13 % state-bond and 7 % dividend rates. -/
+theorem special51eb_dominates_all (base : SpecialTaxBase) :
+    specialBaseRatePct base ≤ specialBaseRatePct .special51eb_54 := by
+  cases base <;> decide
+
+/-! ## 8. Concrete boundary tests (`by decide`)
 
 All tests use the round illustrative value `zm = 2800` (280.00 € in
 10-cent units), so the thresholds are: `91.8 * zm` = 2,570,400 cents
@@ -739,6 +1082,73 @@ as the scaled definitions. -/
 theorem boundary_centsWrappers_2026 :
     personalAllowanceCents 28000 2570400 = 588000 ∧
     progressivePitCents 28000 4334400 = 823536 := by
+  decide
+
+/-- Corporate minimum tax at all five § 46b ods. 2 revenue boundaries:
+340 € at 50,000.00 € rising to 960 € one cent above, 1,920 € above
+250,000 €, 3,840 € above 500,000 € and 11,520 € above 5,000,000 €. -/
+theorem boundary_corpMinTaxAnnual :
+    corpMinTaxAnnualCents 5_000_000 = 34_000 ∧
+    corpMinTaxAnnualCents 5_000_001 = 96_000 ∧
+    corpMinTaxAnnualCents 25_000_000 = 96_000 ∧
+    corpMinTaxAnnualCents 25_000_001 = 192_000 ∧
+    corpMinTaxAnnualCents 50_000_000 = 192_000 ∧
+    corpMinTaxAnnualCents 50_000_001 = 384_000 ∧
+    corpMinTaxAnnualCents 500_000_000 = 384_000 ∧
+    corpMinTaxAnnualCents 500_000_001 = 1_152_000 := by
+  decide
+
+/-- Minimum tax due (§ 46b ods. 3, 6, 7): a full period at the lowest
+tier pays 34,000, halved to 17,000 by the ≥ 20 % disability share;
+a 6-month period pro-rates to 17,000 (8,500 halved) and 3 months to
+8,500; the first filing year pays 0; the top tier halves from
+1,152,000 to 576,000. -/
+theorem boundary_corpMinTaxDue :
+    corpMinTaxDueCents 5_000_000 false 12 false = 34_000 ∧
+    corpMinTaxDueCents 5_000_000 true 12 false = 17_000 ∧
+    corpMinTaxDueCents 5_000_000 false 6 false = 17_000 ∧
+    corpMinTaxDueCents 5_000_000 false 3 false = 8_500 ∧
+    corpMinTaxDueCents 5_000_000 true 6 false = 8_500 ∧
+    corpMinTaxDueCents 5_000_000 false 12 true = 0 ∧
+    corpMinTaxDueCents 500_000_001 true 12 false = 576_000 ∧
+    corpMinTaxDueCents 500_000_001 false 24 false = 1_152_000 := by
+  decide
+
+/-- De minimis exemption (§ 46a) at `zm = 2800` (half-allowance revenue
+threshold `105 * zm` = 294,000 cents): computed tax 17.00 € is waived
+but 17.01 € stands when revenue is above the threshold; revenue at
+294,000 waives even a large tax; a bonus flag disables the exemption
+entirely. -/
+theorem boundary_individualDeMinimis :
+    individualTaxPayableAfterDeMinimis 2800 294001 1700 false = 0 ∧
+    individualTaxPayableAfterDeMinimis 2800 294001 1701 false = 1701 ∧
+    individualTaxPayableAfterDeMinimis 2800 294000 999999 false = 0 ∧
+    individualTaxPayableAfterDeMinimis 2800 294001 999999 false = 999999 ∧
+    individualTaxPayableAfterDeMinimis 2800 0 1700 true = 1700 := by
+  decide
+
+/-- Withholding rates (§ 43 ods. 1): dividends 7 %, special 13 %,
+standard 19 %, non-cooperative 35 %; on 100,000 cents the dividend
+tax is 7,000 and the non-cooperative tax 35,000. -/
+theorem boundary_withholdingRates :
+    withholdingRatePct .dividends7 = 7 ∧
+    withholdingRatePct .special13 = 13 ∧
+    withholdingRatePct .standard19 = 19 ∧
+    withholdingRatePct .nonCooperative35 = 35 ∧
+    withholdingTaxCents .dividends7 100000 = 7000 ∧
+    withholdingTaxCents .nonCooperative35 100000 = 35000 := by
+  decide
+
+/-- Special-base rates (§ 15): capital (§ 7) 19 %, § 51e dividends 7 %,
+non-cooperative dividends 35 %, § 51ea state bonds 13 %, § 17f exit
+tax 21 %, § 51eb payment-card fees 54 %. -/
+theorem boundary_specialBaseRates :
+    specialBaseRatePct .capital7_19 = 19 ∧
+    specialBaseRatePct .dividends51e_7 = 7 ∧
+    specialBaseRatePct .dividendsNonCoop_35 = 35 ∧
+    specialBaseRatePct .special51ea_13 = 13 ∧
+    specialBaseRatePct .exitTax17f_21 = 21 ∧
+    specialBaseRatePct .special51eb_54 = 54 := by
   decide
 
 end SkLaw.Rules.TaxAct

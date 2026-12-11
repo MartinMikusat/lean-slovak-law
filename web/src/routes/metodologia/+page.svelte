@@ -8,6 +8,7 @@
 	const prec = summary.precision_audit;
 	const l3 = summary.l3_pilot;
 	const l3Tax = summary.l3_tax_pilot;
+	const l3Crim = summary.l3_criminal_pilot;
 	const build = summary.build_telemetry;
 
 	const totalRefs =
@@ -226,6 +227,39 @@
 
 			<div class="main-col l3-list">
 				{#each t.methodology.l3TaxItems as item}
+					<article class="l3-row">
+						<div class="l3-ref mono">{item.ref}</div>
+						<div class="l3-body">
+							<h3>{item.title}</h3>
+							<p>{item.body}</p>
+						</div>
+					</article>
+				{/each}
+			</div>
+		</div>
+	</section>
+{/if}
+
+{#if l3Crim}
+	<section class="band">
+		<div class="editorial-grid">
+			<div class="margin-col">
+				<h2>{t.methodology.l3CrimTitle}</h2>
+				<p class="section-desc">{t.methodology.l3CrimDesc}</p>
+				<p class="telemetry-note mono ok">
+					{t.methodology.l3Badge(
+						appState.fmt(l3Crim.theorems_total),
+						appState.fmt(l3Crim.general_theorems),
+						appState.fmt(l3Crim.boundary_theorems)
+					)}
+				</p>
+				<a href={l3Crim.url} target="_blank" rel="noreferrer" class="ext-link mono">
+					{t.methodology.l3CrimOpenSlovlex} ↗
+				</a>
+			</div>
+
+			<div class="main-col l3-list">
+				{#each t.methodology.l3CrimItems as item}
 					<article class="l3-row">
 						<div class="l3-ref mono">{item.ref}</div>
 						<div class="l3-body">
