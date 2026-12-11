@@ -1,0 +1,1509 @@
+{
+  "snapshot_date": "2026-12-10",
+  "counts": {
+    "catalog_total_acts": 25922,
+    "catalog_repealed_acts": 8545,
+    "instruments": 4865,
+    "skipped_no_body": 0,
+    "by_kind": {
+      "zakon": 1410,
+      "vyhlaska": 2447,
+      "nariadenie": 738,
+      "ustavny_zakon": 69,
+      "opatrenie": 201
+    },
+    "sections": 71354,
+    "repealed_sections": 2,
+    "subdivisions": 468654,
+    "footnotes": 46547,
+    "tagged_internal_refs": 108150,
+    "tagged_internal_faults": 9,
+    "tagged_footnote_refs": 63757,
+    "tagged_footnote_faults": 0,
+    "tagged_external_refs": 24443,
+    "tagged_external_footnote_refs": 69387,
+    "tagged_external_faults": 0,
+    "tagged_repealed_external_refs": 16849,
+    "non_zz_refs": 1819,
+    "amending_article_refs": 413,
+    "amending_articles_skipped": 2585,
+    "duplicate_sections": 19,
+    "plain_int_refs": 11109,
+    "plain_int_faults": 2912,
+    "historical_int_refs": 217,
+    "plain_ext_refs": 5794,
+    "plain_ext_faults": 59,
+    "cross_anchor_refs": 41493,
+    "cross_anchor_faults": 1968,
+    "cross_theorems": 2735,
+    "cross_shards": 142,
+    "commencement_int_refs": 354,
+    "shards": 161,
+    "plain_cross_refs": 411,
+    "plain_cross_faults": 56,
+    "plain_cross_citing_acts": 181,
+    "plain_cross_faulty_acts": 35,
+    "plain_cross_target_acts": 198,
+    "plain_cross_shards_imported": 92,
+    "meta_theorems": 27,
+    "mem_linear_proofs": 172,
+    "gap_theorems": 1876,
+    "non_membership_proofs": 2048,
+    "rule_theorems": 44,
+    "plain_cross_theorems": 183,
+    "total_modules": 431,
+    "total_theorems": 39092,
+    "unique_targets_certified": 3618
+  },
+  "post_1993_plain_int_faults": 843,
+  "unique_repealed_targets_cited": 3091,
+  "history": [
+    {
+      "date": "2026-12-10",
+      "catalog_total_acts": 25922,
+      "catalog_repealed_acts": 8545,
+      "instruments": 4865,
+      "sections": 71354,
+      "subdivisions": 468654,
+      "tagged_internal_faults": 9,
+      "tagged_repealed_external_refs": 16849,
+      "plain_int_faults": 2912,
+      "duplicate_sections": 19,
+      "cross_anchor_faults": 1968,
+      "plain_cross_faults": 56
+    }
+  ],
+  "plain_by_decade": [
+    [
+      "1940s",
+      993
+    ],
+    [
+      "1950s",
+      31
+    ],
+    [
+      "1960s",
+      76
+    ],
+    [
+      "1970s",
+      213
+    ],
+    [
+      "1980s",
+      149
+    ],
+    [
+      "1990s",
+      711
+    ],
+    [
+      "2000s",
+      427
+    ],
+    [
+      "2010s",
+      248
+    ],
+    [
+      "2020s",
+      64
+    ]
+  ],
+  "top_repealed_targets": [
+    {
+      "iri": "1976/50",
+      "year": 1976,
+      "citation": "50/1976 Zb.",
+      "title": "Zákon o územnom plánovaní a stavebnom poriadku (stavebný zákon)",
+      "kind": "zakon",
+      "ref_count": 524,
+      "citing_acts": 217,
+      "sample_citers": [
+        "1961/135",
+        "1977/96",
+        "1978/144",
+        "1979/120",
+        "1982/17"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1976/50/"
+    },
+    {
+      "iri": "2002/131",
+      "year": 2002,
+      "citation": "131/2002 Z. z.",
+      "title": "Zákon o vysokých školách a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "ref_count": 307,
+      "citing_acts": 110,
+      "sample_citers": [
+        "1991/229",
+        "1991/455",
+        "1992/323",
+        "1992/78",
+        "1995/233"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/131/"
+    },
+    {
+      "iri": "2007/330",
+      "year": 2007,
+      "citation": "330/2007 Z. z.",
+      "title": "Zákon o registri trestov a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "ref_count": 292,
+      "citing_acts": 156,
+      "sample_citers": [
+        "1988/51",
+        "1990/369",
+        "1991/2",
+        "1991/330",
+        "1992/138"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/330/"
+    },
+    {
+      "iri": "1966/20",
+      "year": 1966,
+      "citation": "20/1966 Zb.",
+      "title": "Zákon o starostlivosti o zdravie ľudu",
+      "kind": "zakon",
+      "ref_count": 232,
+      "citing_acts": 88,
+      "sample_citers": [
+        "1968/62",
+        "1972/1",
+        "1972/26",
+        "1972/59",
+        "1973/71"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1966/20/"
+    },
+    {
+      "iri": "2002/428",
+      "year": 2002,
+      "citation": "428/2002 Z. z.",
+      "title": "Zákon o ochrane osobných údajov",
+      "kind": "zakon",
+      "ref_count": 216,
+      "citing_acts": 76,
+      "sample_citers": [
+        "1988/51",
+        "1990/85",
+        "1991/564",
+        "1992/566",
+        "1993/171"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/428/"
+    },
+    {
+      "iri": "1999/264",
+      "year": 1999,
+      "citation": "264/1999 Z. z.",
+      "title": "Zákon o technických požiadavkách na výrobky a o posudzovaní zhody a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "ref_count": 175,
+      "citing_acts": 66,
+      "sample_citers": [
+        "1988/51",
+        "1995/270",
+        "1998/178",
+        "1998/194",
+        "2000/136"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1999/264/"
+    },
+    {
+      "iri": "1965/65",
+      "year": 1965,
+      "citation": "65/1965 Zb.",
+      "title": "Zákonník práce",
+      "kind": "zakon",
+      "ref_count": 150,
+      "citing_acts": 76,
+      "sample_citers": [
+        "1964/40",
+        "1966/1",
+        "1967/129",
+        "1967/75",
+        "1970/100"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1965/65/"
+    },
+    {
+      "iri": "1988/100",
+      "year": 1988,
+      "citation": "100/1988 Zb.",
+      "title": "Zákon o sociálnom zabezpečení",
+      "kind": "zakon",
+      "ref_count": 143,
+      "citing_acts": 44,
+      "sample_citers": [
+        "1988/114",
+        "1989/37",
+        "1990/111",
+        "1990/119",
+        "1990/20"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1988/100/"
+    },
+    {
+      "iri": "2001/276",
+      "year": 2001,
+      "citation": "276/2001 Z. z.",
+      "title": "Zákon o regulácii v sieťových odvetviach a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "ref_count": 140,
+      "citing_acts": 31,
+      "sample_citers": [
+        "1993/182",
+        "1995/233",
+        "2002/442",
+        "2002/532",
+        "2002/543"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/276/"
+    },
+    {
+      "iri": "1992/511",
+      "year": 1992,
+      "citation": "511/1992 Zb.",
+      "title": "Zákon Slovenskej národnej rady o správe daní a poplatkov a o zmenách v sústave územných finančných orgánov",
+      "kind": "zakon",
+      "ref_count": 135,
+      "citing_acts": 62,
+      "sample_citers": [
+        "1990/111",
+        "1991/455",
+        "1991/92",
+        "1992/600",
+        "1993/14"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1992/511/"
+    },
+    {
+      "iri": "1973/138",
+      "year": 1973,
+      "citation": "138/1973 Zb.",
+      "title": "Zákon o vodách (vodný zákon)",
+      "kind": "zakon",
+      "ref_count": 132,
+      "citing_acts": 59,
+      "sample_citers": [
+        "1974/130",
+        "1975/26",
+        "1975/49",
+        "1975/63",
+        "1976/126"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1973/138/"
+    },
+    {
+      "iri": "1961/140",
+      "year": 1961,
+      "citation": "140/1961 Zb.",
+      "title": "Trestný zákon.",
+      "kind": "zakon",
+      "ref_count": 131,
+      "citing_acts": 63,
+      "sample_citers": [
+        "1964/40",
+        "1964/62",
+        "1967/123",
+        "1967/129",
+        "1968/143"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1961/140/"
+    },
+    {
+      "iri": "1963/99",
+      "year": 1963,
+      "citation": "99/1963 Zb.",
+      "title": "Občiansky súdny poriadok",
+      "kind": "zakon",
+      "ref_count": 129,
+      "citing_acts": 71,
+      "sample_citers": [
+        "1961/135",
+        "1977/25",
+        "1981/64",
+        "1990/105",
+        "1990/47"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1963/99/"
+    },
+    {
+      "iri": "1994/198",
+      "year": 1994,
+      "citation": "198/1994 Z. z.",
+      "title": "Zákon Národnej rady Slovenskej republiky o Vojenskom spravodajstve",
+      "kind": "zakon",
+      "ref_count": 117,
+      "citing_acts": 53,
+      "sample_citers": [
+        "1991/564",
+        "1993/171",
+        "1993/278",
+        "1995/233",
+        "1998/139"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1994/198/"
+    },
+    {
+      "iri": "1961/141",
+      "year": 1961,
+      "citation": "141/1961 Zb.",
+      "title": "Zákon o trestnom konaní súdnom (trestný poriadok).",
+      "kind": "zakon",
+      "ref_count": 111,
+      "citing_acts": 58,
+      "sample_citers": [
+        "1963/92",
+        "1975/110",
+        "1977/25",
+        "1988/114",
+        "1989/8"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1961/141/"
+    },
+    {
+      "iri": "1998/200",
+      "year": 1998,
+      "citation": "200/1998 Z. z.",
+      "title": "Zákon o štátnej službe colníkov a o zmene a doplnení niektorých ďalších zákonov",
+      "kind": "zakon",
+      "ref_count": 107,
+      "citing_acts": 47,
+      "sample_citers": [
+        "1964/40",
+        "1992/189",
+        "1992/71",
+        "1993/40",
+        "1994/152"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1998/200/"
+    },
+    {
+      "iri": "1984/29",
+      "year": 1984,
+      "citation": "29/1984 Zb.",
+      "title": "Zákon o sústave základných a stredných škôl (školský zákon)",
+      "kind": "zakon",
+      "ref_count": 106,
+      "citing_acts": 51,
+      "sample_citers": [
+        "1984/84",
+        "1984/95",
+        "1985/133",
+        "1985/59",
+        "1985/61"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1984/29/"
+    },
+    {
+      "iri": "1995/303",
+      "year": 1995,
+      "citation": "303/1995 Z. z.",
+      "title": "Zákon Národnej rady Slovenskej republiky o rozpočtových pravidlách",
+      "kind": "zakon",
+      "ref_count": 104,
+      "citing_acts": 39,
+      "sample_citers": [
+        "1961/135",
+        "1992/189",
+        "1993/278",
+        "1994/42",
+        "1995/233"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1995/303/"
+    },
+    {
+      "iri": "2010/129",
+      "year": 2010,
+      "citation": "129/2010 Z. z.",
+      "title": "Zákon o spotrebiteľských úveroch a o iných úveroch a pôžičkách pre spotrebiteľov a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "ref_count": 103,
+      "citing_acts": 31,
+      "sample_citers": [
+        "1991/455",
+        "1992/566",
+        "1995/87",
+        "2001/147",
+        "2001/483"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2010/129/"
+    },
+    {
+      "iri": "1998/140",
+      "year": 1998,
+      "citation": "140/1998 Z. z.",
+      "title": "Zákon o liekoch a zdravotníckych pomôckach, o zmene zákona č. 455/1991 Zb. o živnostenskom podnikaní (živnostenský zákon) v znení neskorších predpisov a o zmene a doplnení zákona Národnej rady Slovenskej republiky č. 220/1996 Z. z. o reklame",
+      "kind": "zakon",
+      "ref_count": 96,
+      "citing_acts": 38,
+      "sample_citers": [
+        "1995/233",
+        "1995/270",
+        "2001/416",
+        "2001/553",
+        "2002/151"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1998/140/"
+    },
+    {
+      "iri": "1964/109",
+      "year": 1964,
+      "citation": "109/1964 Zb.",
+      "title": "Hospodársky zákonník",
+      "kind": "zakon",
+      "ref_count": 93,
+      "citing_acts": 42,
+      "sample_citers": [
+        "1967/13",
+        "1967/2",
+        "1972/76",
+        "1973/26",
+        "1976/60"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/109/"
+    },
+    {
+      "iri": "2006/275",
+      "year": 2006,
+      "citation": "275/2006 Z. z.",
+      "title": "Zákon o informačných systémoch verejnej správy a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "ref_count": 92,
+      "citing_acts": 54,
+      "sample_citers": [
+        "1990/85",
+        "1992/323",
+        "1992/566",
+        "1992/71",
+        "1993/31"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2006/275/"
+    },
+    {
+      "iri": "2011/351",
+      "year": 2011,
+      "citation": "351/2011 Z. z.",
+      "title": "Zákon o elektronických komunikáciách",
+      "kind": "zakon",
+      "ref_count": 90,
+      "citing_acts": 46,
+      "sample_citers": [
+        "1993/171",
+        "1993/278",
+        "1995/152",
+        "1995/233",
+        "1998/253"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2011/351/"
+    },
+    {
+      "iri": "1992/286",
+      "year": 1992,
+      "citation": "286/1992 Zb.",
+      "title": "Zákon o daniach z príjmov",
+      "kind": "zakon",
+      "ref_count": 85,
+      "citing_acts": 29,
+      "sample_citers": [
+        "1990/111",
+        "1991/330",
+        "1992/337",
+        "1992/42",
+        "1992/588"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1992/286/"
+    },
+    {
+      "iri": "2003/530",
+      "year": 2003,
+      "citation": "530/2003 Z. z.",
+      "title": "Zákon o obchodnom registri a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "ref_count": 83,
+      "citing_acts": 47,
+      "sample_citers": [
+        "1992/566",
+        "1992/71",
+        "1995/270",
+        "2000/211",
+        "2001/153"
+      ],
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/530/"
+    }
+  ],
+  "top_faulty_acts": [
+    {
+      "iri": "1948/114",
+      "year": 1948,
+      "citation": "114/1948 Zb.",
+      "title": "Zákon o znárodnění některých dalších průmyslových a jiných podniků a závodů a o úpravě některých poměrů znárodněných a národních podniků.",
+      "kind": "zakon",
+      "fault_count": 59,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/114/"
+    },
+    {
+      "iri": "1991/390",
+      "year": 1991,
+      "citation": "390/1991 Zb.",
+      "title": "Zákon České národní rady o předškolních zařízeních a školských zařízeních",
+      "kind": "zakon",
+      "fault_count": 58,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/390/"
+    },
+    {
+      "iri": "1992/340",
+      "year": 1992,
+      "citation": "340/1992 Zb.",
+      "title": "Vyhláška Českého báňského úřadu o požadavcích na kvalifikaci a odbornou způsobilost a o ověřování odborné způsobilosti pracovníků k hornické činnosti a činnosti prováděné hornickým způsobem a o změně některých předpisů vydaných Českým báňským úřadem k zajištění bezpečnosti a ochrany zdraví při práci a bezpečnosti provozu při hornické činnosti a činnosti prováděné hornickým způsobem",
+      "kind": "vyhlaska",
+      "fault_count": 50,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1992/340/"
+    },
+    {
+      "iri": "1948/115",
+      "year": 1948,
+      "citation": "115/1948 Zb.",
+      "title": "Zákon o znárodnění dalších průmyslových a jiných výrobních podniků a závodů v oboru potravinářském a o úpravě některých poměrů znárodněných a národních podniků tohoto oboru.",
+      "kind": "zakon",
+      "fault_count": 43,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/115/"
+    },
+    {
+      "iri": "1945/158",
+      "year": 1945,
+      "citation": "158/1945 Zb.",
+      "title": "Zákon o úpravě a rozšíření tříd ve veřejnoprávním sociálním pojištění.",
+      "kind": "zakon",
+      "fault_count": 41,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1945/158/"
+    },
+    {
+      "iri": "1991/144",
+      "year": 1991,
+      "citation": "144/1991 Zb.",
+      "title": "Zákon České národní rady o změnách v působnosti orgánů České republiky a o působnosti obcí v sociálním zabezpečení",
+      "kind": "zakon",
+      "fault_count": 41,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/144/"
+    },
+    {
+      "iri": "1990/119",
+      "year": 1990,
+      "citation": "119/1990 Zb.",
+      "title": "Zákon o súdnej rehabilitácii",
+      "kind": "zakon",
+      "fault_count": 38,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1990/119/"
+    },
+    {
+      "iri": "1947/212",
+      "year": 1947,
+      "citation": "212/1947 Zb.",
+      "title": "Vládní nařízení jímž se provádí zákon ze dne 31. října 1947, č. 200 Sb., o dani z předmětů zbytné potřeby (přepychová daň).",
+      "kind": "nariadenie",
+      "fault_count": 33,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1947/212/"
+    },
+    {
+      "iri": "1990/210",
+      "year": 1990,
+      "citation": "210/1990 Zb.",
+      "title": "Zákon České národní rady o změnách v působnosti orgánů České republiky o sociálním zabezpečení a o změně zákona č. 20/1966 Sb., o péči o zdraví lidu",
+      "kind": "zakon",
+      "fault_count": 31,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1990/210/"
+    },
+    {
+      "iri": "1992/37",
+      "year": 1992,
+      "citation": "37/1992 Zb.",
+      "title": "Vyhláška ministerstva spravedlnosti České republiky o jednacím řádu pro okresní a krajské soudy",
+      "kind": "vyhlaska",
+      "fault_count": 28,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1992/37/"
+    },
+    {
+      "iri": "2003/461",
+      "year": 2003,
+      "citation": "461/2003 Z. z.",
+      "title": "Zákon o sociálnom poistení",
+      "kind": "zakon",
+      "fault_count": 28,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/"
+    },
+    {
+      "iri": "2011/362",
+      "year": 2011,
+      "citation": "362/2011 Z. z.",
+      "title": "Zákon o liekoch a zdravotníckych pomôckach a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "fault_count": 28,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2011/362/"
+    },
+    {
+      "iri": "1993/13",
+      "year": 1993,
+      "citation": "13/1993 Z. z.",
+      "title": "Zákon Národnej rady Slovenskej republiky o umeleckých fondoch",
+      "kind": "zakon",
+      "fault_count": 27,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/13/"
+    },
+    {
+      "iri": "1948/119",
+      "year": 1948,
+      "citation": "119/1948 Zb.",
+      "title": "Zákon o státní organisaci zahraničního obchodu a mezinárodního zasilatelství.",
+      "kind": "zakon",
+      "fault_count": 25,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/119/"
+    },
+    {
+      "iri": "2001/483",
+      "year": 2001,
+      "citation": "483/2001 Z. z.",
+      "title": "Zákon o bankách a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "fault_count": 25,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/483/"
+    },
+    {
+      "iri": "1992/395",
+      "year": 1992,
+      "citation": "395/1992 Zb.",
+      "title": "Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny",
+      "kind": "vyhlaska",
+      "fault_count": 24,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1992/395/"
+    },
+    {
+      "iri": "2008/448",
+      "year": 2008,
+      "citation": "448/2008 Z. z.",
+      "title": "Zákon o sociálnych službách a o zmene a doplnení zákona č. 455/1991 Zb. o živnostenskom podnikaní (živnostenský zákon) v znení neskorších predpisov",
+      "kind": "zakon",
+      "fault_count": 24,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2008/448/"
+    },
+    {
+      "iri": "1947/144",
+      "year": 1947,
+      "citation": "144/1947 Zb.",
+      "title": "Zákon o sjednocení některých předpisů o platových a služebních poměrech státních a jiných veřejných zaměstnanců.",
+      "kind": "zakon",
+      "fault_count": 23,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1947/144/"
+    },
+    {
+      "iri": "1947/175",
+      "year": 1947,
+      "citation": "175/1947 Zb.",
+      "title": "Vládní nařízení o náhradách za osobní úkony a věcná plnění.",
+      "kind": "nariadenie",
+      "fault_count": 22,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1947/175/"
+    },
+    {
+      "iri": "1948/133",
+      "year": 1948,
+      "citation": "133/1948 Zb.",
+      "title": "Zákon o splacení zápůjček zaručených státem podle některých zákonů o stavebním ruchu a o změně zákona o náhradě podle zákonů o stavebním ruchu.",
+      "kind": "zakon",
+      "fault_count": 22,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/133/"
+    },
+    {
+      "iri": "1949/205",
+      "year": 1949,
+      "citation": "205/1949 Zb.",
+      "title": "Vládne nariadenie o zmene pôsobnosti v odbore starostlivosti o vojenských a vojnových poškodencov a obete vojny a fašistickej perzekúcie.",
+      "kind": "nariadenie",
+      "fault_count": 20,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1949/205/"
+    },
+    {
+      "iri": "1971/126",
+      "year": 1971,
+      "citation": "126/1971 Zb.",
+      "title": "Zákonné opatrenie Predsedníctva Českej národnej rady o národných výboroch v mestách Brne, Ostrave a Plzni",
+      "kind": "zakon",
+      "fault_count": 20,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1971/126/"
+    },
+    {
+      "iri": "1990/575",
+      "year": 1990,
+      "citation": "575/1990 Zb.",
+      "title": "Zákon České národní rady o opatřeních v soustavě ústředních orgánů státní správy České republiky",
+      "kind": "zakon",
+      "fault_count": 20,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1990/575/"
+    },
+    {
+      "iri": "2001/223",
+      "year": 2001,
+      "citation": "223/2001 Z. z.",
+      "title": "Zákon o odpadoch a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "fault_count": 20,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/223/"
+    },
+    {
+      "iri": "1946/139",
+      "year": 1946,
+      "citation": "139/1946 Zb.",
+      "title": "Zákon, jímž se zatímně upravují platové a některé služební poměry vojenských a četnických gážistů.",
+      "kind": "zakon",
+      "fault_count": 19,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1946/139/"
+    },
+    {
+      "iri": "1970/147",
+      "year": 1970,
+      "citation": "147/1970 Zb.",
+      "title": "Zákon České národní rady o změnách v soustavě ministerstev a jiných ústředních orgánů státní správy České socialistické republiky",
+      "kind": "zakon",
+      "fault_count": 19,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1970/147/"
+    },
+    {
+      "iri": "1976/77",
+      "year": 1976,
+      "citation": "77/1976 Zb.",
+      "title": "Zákon Českej národnej rady o pôsobnosti orgánov ochrana poľnohospodárskeho pôdneho fondu Českej socialistickej republiky",
+      "kind": "zakon",
+      "fault_count": 19,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1976/77/"
+    },
+    {
+      "iri": "1992/600",
+      "year": 1992,
+      "citation": "600/1992 Zb.",
+      "title": "Zákon o cenných papieroch",
+      "kind": "zakon",
+      "fault_count": 19,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1992/600/"
+    },
+    {
+      "iri": "2004/5",
+      "year": 2004,
+      "citation": "5/2004 Z. z.",
+      "title": "Zákon o službách zamestnanosti a o zmene a doplnení niektorých zákonov",
+      "kind": "zakon",
+      "fault_count": 17,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/5/"
+    },
+    {
+      "iri": "1947/135",
+      "year": 1947,
+      "citation": "135/1947 Zb.",
+      "title": "Vládní nařízení jímž se provádí zákon ze dne 1. dubna 1947, č. 51 Sb., kterým se zabezpečuje snížení cen některého zboží lidové potřeby a ustálení cen jiných důležitých statků.",
+      "kind": "nariadenie",
+      "fault_count": 16,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1947/135/"
+    }
+  ],
+  "cross_anchor_faults_by_target": [
+    {
+      "iri": "2002/488",
+      "citation": "488/2002 Z. z.",
+      "title": "Zákon o veterinárnej starostlivosti a o zmene niektorých zákonov",
+      "fault_count": 253,
+      "citing_acts": 33,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/488/"
+    },
+    {
+      "iri": "2004/656",
+      "citation": "656/2004 Z. z.",
+      "title": "Zákon o energetike a o zmene niektorých zákonov",
+      "fault_count": 74,
+      "citing_acts": 15,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/656/"
+    },
+    {
+      "iri": "1948/119",
+      "citation": "119/1948 Zb.",
+      "title": "Zákon o státní organisaci zahraničního obchodu a mezinárodního zasilatelství.",
+      "fault_count": 70,
+      "citing_acts": 34,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/119/"
+    },
+    {
+      "iri": "2001/223",
+      "citation": "223/2001 Z. z.",
+      "title": "Zákon o odpadoch a o zmene a doplnení niektorých zákonov",
+      "fault_count": 66,
+      "citing_acts": 22,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/223/"
+    },
+    {
+      "iri": "2007/355",
+      "citation": "355/2007 Z. z.",
+      "title": "Zákon o ochrane, podpore a rozvoji verejného zdravia a o zmene a doplnení niektorých zákonov",
+      "fault_count": 63,
+      "citing_acts": 38,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/355/"
+    },
+    {
+      "iri": "1964/40",
+      "citation": "40/1964 Zb.",
+      "title": "Občiansky zákonník",
+      "fault_count": 41,
+      "citing_acts": 20,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/40/"
+    },
+    {
+      "iri": "2012/250",
+      "citation": "250/2012 Z. z.",
+      "title": "Zákon o regulácii v sieťových odvetviach",
+      "fault_count": 39,
+      "citing_acts": 12,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2012/250/"
+    },
+    {
+      "iri": "1991/513",
+      "citation": "513/1991 Zb.",
+      "title": "Obchodný zákonník",
+      "fault_count": 37,
+      "citing_acts": 26,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/513/"
+    },
+    {
+      "iri": "2001/483",
+      "citation": "483/2001 Z. z.",
+      "title": "Zákon o bankách a o zmene a doplnení niektorých zákonov",
+      "fault_count": 36,
+      "citing_acts": 22,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/483/"
+    },
+    {
+      "iri": "2001/566",
+      "citation": "566/2001 Z. z.",
+      "title": "Zákon o cenných papieroch a investičných službách a o zmene a doplnení niektorých zákonov (zákon o cenných papieroch)",
+      "fault_count": 35,
+      "citing_acts": 14,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/566/"
+    },
+    {
+      "iri": "1993/278",
+      "citation": "278/1993 Z. z.",
+      "title": "Zákon Národnej rady Slovenskej republiky o správe majetku štátu",
+      "fault_count": 32,
+      "citing_acts": 27,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/278/"
+    },
+    {
+      "iri": "2001/312",
+      "citation": "312/2001 Z. z.",
+      "title": "Zákon o štátnej službe a o zmene a doplnení niektorých zákonov",
+      "fault_count": 31,
+      "citing_acts": 19,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/312/"
+    },
+    {
+      "iri": "2003/594",
+      "citation": "594/2003 Z. z.",
+      "title": "Zákon o kolektívnom investovaní a o zmene a doplnení niektorých zákonov",
+      "fault_count": 30,
+      "citing_acts": 12,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/594/"
+    },
+    {
+      "iri": "2004/105",
+      "citation": "105/2004 Z. z.",
+      "title": "Zákon o spotrebnej dani z liehu a o zmene a doplnení zákona č. 467/2002 Z. z. o výrobe a uvádzaní liehu na trh v znení zákona č. 211/2003 Z. z.",
+      "fault_count": 30,
+      "citing_acts": 3,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/105/"
+    },
+    {
+      "iri": "2008/8",
+      "citation": "8/2008 Z. z.",
+      "title": "Zákon o poisťovníctve a o zmene a doplnení niektorých zákonov",
+      "fault_count": 29,
+      "citing_acts": 13,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2008/8/"
+    },
+    {
+      "iri": "2006/25",
+      "citation": "25/2006 Z. z.",
+      "title": "Zákon o verejnom obstarávaní a o zmene a doplnení niektorých zákonov",
+      "fault_count": 28,
+      "citing_acts": 20,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2006/25/"
+    },
+    {
+      "iri": "2003/461",
+      "citation": "461/2003 Z. z.",
+      "title": "Zákon o sociálnom poistení",
+      "fault_count": 28,
+      "citing_acts": 26,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/"
+    },
+    {
+      "iri": "2008/245",
+      "citation": "245/2008 Z. z.",
+      "title": "Zákon o výchove a vzdelávaní (školský zákon) a o zmene a doplnení niektorých zákonov",
+      "fault_count": 22,
+      "citing_acts": 13,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2008/245/"
+    },
+    {
+      "iri": "2008/448",
+      "citation": "448/2008 Z. z.",
+      "title": "Zákon o sociálnych službách a o zmene a doplnení zákona č. 455/1991 Zb. o živnostenskom podnikaní (živnostenský zákon) v znení neskorších predpisov",
+      "fault_count": 20,
+      "citing_acts": 8,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2008/448/"
+    },
+    {
+      "iri": "2004/43",
+      "citation": "43/2004 Z. z.",
+      "title": "Zákon o starobnom dôchodkovom sporení a o zmene a doplnení niektorých zákonov",
+      "fault_count": 20,
+      "citing_acts": 3,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/43/"
+    }
+  ],
+  "plain_cross_faults_by_target": [
+    {
+      "iri": "2002/510",
+      "citation": "510/2002 Z. z.",
+      "title": "Zákon o platobnom styku a o zmene a doplnení niektorých zákonov",
+      "fault_count": 5,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/510/"
+    },
+    {
+      "iri": "2007/343",
+      "citation": "343/2007 Z. z.",
+      "title": "Zákon o podmienkach evidencie, verejného šírenia a uchovávania audiovizuálnych diel, multimediálnych diel a zvukových záznamov umeleckých výkonov a o zmene a doplnení niektorých zákonov (audiovizuálny zákon)",
+      "fault_count": 5,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/343/"
+    },
+    {
+      "iri": "2004/572",
+      "citation": "572/2004 Z. z.",
+      "title": "Zákon o obchodovaní s emisnými kvótami a o zmene a doplnení niektorých zákonov",
+      "fault_count": 3,
+      "citing_acts": 3,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/572/"
+    },
+    {
+      "iri": "2002/488",
+      "citation": "488/2002 Z. z.",
+      "title": "Zákon o veterinárnej starostlivosti a o zmene niektorých zákonov",
+      "fault_count": 2,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/488/"
+    },
+    {
+      "iri": "2001/312",
+      "citation": "312/2001 Z. z.",
+      "title": "Zákon o štátnej službe a o zmene a doplnení niektorých zákonov",
+      "fault_count": 2,
+      "citing_acts": 2,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/312/"
+    },
+    {
+      "iri": "2007/355",
+      "citation": "355/2007 Z. z.",
+      "title": "Zákon o ochrane, podpore a rozvoji verejného zdravia a o zmene a doplnení niektorých zákonov",
+      "fault_count": 2,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/355/"
+    },
+    {
+      "iri": "2004/5",
+      "citation": "5/2004 Z. z.",
+      "title": "Zákon o službách zamestnanosti a o zmene a doplnení niektorých zákonov",
+      "fault_count": 2,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/5/"
+    },
+    {
+      "iri": "1948/123",
+      "citation": "123/1948 Zb.",
+      "title": "Zákon o znárodnění polygrafických podniků.",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/123/"
+    },
+    {
+      "iri": "1956/40",
+      "citation": "40/1956 Zb.",
+      "title": "Zákon o štátnej ochrane prírody",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1956/40/"
+    },
+    {
+      "iri": "1957/22",
+      "citation": "22/1957 Zb.",
+      "title": "Vyhláška Ústrednej správy pre bytovú a občiansku výstavbu, ktorou sa určujú orgány rád ďalších miestnych národných výborov ako stavebný úrad prvej stolice",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1957/22/"
+    },
+    {
+      "iri": "1964/53",
+      "citation": "53/1964 Zb.",
+      "title": "Zákon o udeľovaní vedeckých hodností a o Štátnej komisii pre vedecké hodnosti",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/53/"
+    },
+    {
+      "iri": "1988/194",
+      "citation": "194/1988 Zb.",
+      "title": "Zákon o pôsobnosti federálnych ústredných orgánov štátnej správy",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1988/194/"
+    },
+    {
+      "iri": "1948/118",
+      "citation": "118/1948 Zb.",
+      "title": "Zákon o organisaci velkoobchodní činnosti a o znárodnění velkoobchodních podniků.",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/118/"
+    },
+    {
+      "iri": "1991/455",
+      "citation": "455/1991 Zb.",
+      "title": "Zákon o živnostenskom podnikaní (živnostenský zákon)",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/"
+    },
+    {
+      "iri": "1948/114",
+      "citation": "114/1948 Zb.",
+      "title": "Zákon o znárodnění některých dalších průmyslových a jiných podniků a závodů a o úpravě některých poměrů znárodněných a národních podniků.",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/114/"
+    },
+    {
+      "iri": "1948/115",
+      "citation": "115/1948 Zb.",
+      "title": "Zákon o znárodnění dalších průmyslových a jiných výrobních podniků a závodů v oboru potravinářském a o úpravě některých poměrů znárodněných a národních podniků tohoto oboru.",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/115/"
+    },
+    {
+      "iri": "1948/120",
+      "citation": "120/1948 Zb.",
+      "title": "Zákon o znárodnění obchodních podniků s 50 nebo více činnými osobami.",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/120/"
+    },
+    {
+      "iri": "1948/124",
+      "citation": "124/1948 Zb.",
+      "title": "Zákon o znárodnění některých hostinských a výčepnických podniků a ubytovacích zařízení.",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/124/"
+    },
+    {
+      "iri": "1990/83",
+      "citation": "83/1990 Zb.",
+      "title": "Zákon o združovaní občanov",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1990/83/"
+    },
+    {
+      "iri": "1991/92",
+      "citation": "92/1991 Zb.",
+      "title": "Zákon o podmienkach prevodu majetku štátu na iné osoby",
+      "fault_count": 1,
+      "citing_acts": 1,
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/92/"
+    }
+  ],
+  "plainCrossFaults": [
+    {
+      "iri": "1948/114",
+      "year": 1948,
+      "citation": "114/1948 Zb.",
+      "title": "Zákon o znárodnění některých dalších průmyslových a jiných podniků a závodů a o úpravě některých poměrů znárodněných a národních podniků.",
+      "kind": "zakon",
+      "site": "paragraf-3.odsek-1",
+      "targetIri": "1948/123",
+      "targetCitation": "123/1948 Zb.",
+      "targetTitle": "Zákon o znárodnění polygrafických podniků.",
+      "targetAnchor": "paragraf-3",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/114/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/123/"
+    },
+    {
+      "iri": "1958/22",
+      "year": 1958,
+      "citation": "22/1958 Zb.",
+      "title": "Zákon o kultúrnych pamiatkach.",
+      "kind": "zakon",
+      "site": "paragraf-27.odsek-1.bod-5",
+      "targetIri": "1956/40",
+      "targetCitation": "40/1956 Zb.",
+      "targetTitle": "Zákon o štátnej ochrane prírody",
+      "targetAnchor": "paragraf-15",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1958/22/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1956/40/"
+    },
+    {
+      "iri": "1965/98",
+      "year": 1965,
+      "citation": "98/1965 Zb.",
+      "title": "Vyhláška Rady juhočeského krajského národného výboru v Českých Budějoviciach ktorou sa odníma niektorým mestským národným výborom v kraji pôsobnosti stavebného úradu a mení obvod pôsobnosti",
+      "kind": "vyhlaska",
+      "site": "body",
+      "targetIri": "1957/22",
+      "targetCitation": "22/1957 Zb.",
+      "targetTitle": "Vyhláška Ústrednej správy pre bytovú a občiansku výstavbu, ktorou sa určujú orgány rád ďalších miestnych národných výborov ako stavebný úrad prvej stolice",
+      "targetAnchor": "paragraf-1.odsek-2",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1965/98/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1957/22/"
+    },
+    {
+      "iri": "1979/144",
+      "year": 1979,
+      "citation": "144/1979 Zb.",
+      "title": "Vyhláška Českej komisie pre vedecké hodnosti o obhajobách kandidátskych a doktorských dizeračných prác československých štátnych občanov v členských štátoch Rady vzájomnej a hospodárskej pomoci",
+      "kind": "vyhlaska",
+      "site": "body",
+      "targetIri": "1964/53",
+      "targetCitation": "53/1964 Zb.",
+      "targetTitle": "Zákon o udeľovaní vedeckých hodností a o Štátnej komisii pre vedecké hodnosti",
+      "targetAnchor": "paragraf-142.odsek-3",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1979/144/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/53/"
+    },
+    {
+      "iri": "1990/83",
+      "year": 1990,
+      "citation": "83/1990 Zb.",
+      "title": "Zákon o združovaní občanov",
+      "kind": "zakon",
+      "site": "paragraf-21.bod-6",
+      "targetIri": "1988/194",
+      "targetCitation": "194/1988 Zb.",
+      "targetTitle": "Zákon o pôsobnosti federálnych ústredných orgánov štátnej správy",
+      "targetAnchor": "paragraf-45.odsek-1.pismeno-c",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1990/83/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1988/194/"
+    },
+    {
+      "iri": "1990/403",
+      "year": 1990,
+      "citation": "403/1990 Zb.",
+      "title": "Zákon o zmiernení následkov niektorých majetkových krívd",
+      "kind": "zakon",
+      "site": "paragraf-25.odsek-2",
+      "targetIri": "1948/118",
+      "targetCitation": "118/1948 Zb.",
+      "targetTitle": "Zákon o organisaci velkoobchodní činnosti a o znárodnění velkoobchodních podniků.",
+      "targetAnchor": "paragraf-6.odsek-1",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1990/403/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/118/"
+    },
+    {
+      "iri": "1991/451",
+      "year": 1991,
+      "citation": "451/1991 Zb.",
+      "title": "Zákon, ktorým sa ustanovujú niektoré ďalšie predpoklady na výkon niektorých funkcií v štátnych orgánoch a organizáciách Českej a Slovenskej Federatívnej Republiky, Českej republiky a Slovenskej republiky",
+      "kind": "zakon",
+      "site": "poznamky.poznamka-1",
+      "targetIri": "1991/455",
+      "targetCitation": "455/1991 Zb.",
+      "targetTitle": "Zákon o živnostenskom podnikaní (živnostenský zákon)",
+      "targetAnchor": "paragraf-27.odsek-2",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/451/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/"
+    },
+    {
+      "iri": "1991/455",
+      "year": 1991,
+      "citation": "455/1991 Zb.",
+      "title": "Zákon o živnostenskom podnikaní (živnostenský zákon)",
+      "kind": "zakon",
+      "site": "paragraf-80.bod-3",
+      "targetIri": "1948/114",
+      "targetCitation": "114/1948 Zb.",
+      "targetTitle": "Zákon o znárodnění některých dalších průmyslových a jiných podniků a závodů a o úpravě některých poměrů znárodněných a národních podniků.",
+      "targetAnchor": "paragraf-4",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/114/"
+    },
+    {
+      "iri": "1991/455",
+      "year": 1991,
+      "citation": "455/1991 Zb.",
+      "title": "Zákon o živnostenskom podnikaní (živnostenský zákon)",
+      "kind": "zakon",
+      "site": "paragraf-80.bod-4",
+      "targetIri": "1948/115",
+      "targetCitation": "115/1948 Zb.",
+      "targetTitle": "Zákon o znárodnění dalších průmyslových a jiných výrobních podniků a závodů v oboru potravinářském a o úpravě některých poměrů znárodněných a národních podniků tohoto oboru.",
+      "targetAnchor": "paragraf-3",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/115/"
+    },
+    {
+      "iri": "1991/455",
+      "year": 1991,
+      "citation": "455/1991 Zb.",
+      "title": "Zákon o živnostenskom podnikaní (živnostenský zákon)",
+      "kind": "zakon",
+      "site": "paragraf-80.bod-5",
+      "targetIri": "1948/120",
+      "targetCitation": "120/1948 Zb.",
+      "targetTitle": "Zákon o znárodnění obchodních podniků s 50 nebo více činnými osobami.",
+      "targetAnchor": "paragraf-3",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/",
+      "targetUrl": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1948/120/"
+    }
+  ],
+  "gap_cert_counts": {
+    "gap_shards": 113,
+    "acts_certified": 960,
+    "unique_anchor_targets_certified": 3569,
+    "unique_external_targets_certified": 49,
+    "total_unique_targets_certified": 3618,
+    "total_gap_theorems": 1876,
+    "by_class_unique_targets": {
+      "tagged_internal": 9,
+      "plain_internal": 2276,
+      "cross_anchor": 1282,
+      "plain_cross": 53,
+      "plain_external": 49
+    }
+  },
+  "precision_audit": {
+    "seed": 20261210,
+    "population_N": 4945,
+    "sampled_n": 215,
+    "parser_precision": {
+      "pooled_unweighted": {
+        "k": 215,
+        "n": 215,
+        "p": 1.0,
+        "wilson95": [
+          0.982446,
+          1.0
+        ]
+      },
+      "stratified_ci95": [
+        1.0,
+        1.0
+      ],
+      "stratified_se": 0.0,
+      "weighted_p": 1.0
+    },
+    "substantive_precision": {
+      "pooled_unweighted": {
+        "k": 106,
+        "n": 215,
+        "p": 0.493023,
+        "wilson95": [
+          0.426907,
+          0.559384
+        ]
+      },
+      "stratified_ci95": [
+        0.485094,
+        0.626931
+      ],
+      "stratified_se": 0.036184,
+      "weighted_p": 0.556012
+    },
+    "context_counts": {
+      "citing_in_footnote": 57,
+      "citing_in_operative_body": 106,
+      "citing_in_transitional_or_final": 52
+    },
+    "why_counts": {
+      "section_deleted_or_nonexistent": 151,
+      "structural_container_anchor": 1,
+      "subdivision_missing_in_existing_section": 63
+    },
+    "strata": [
+      {
+        "code": "A",
+        "label": "Post-1993 cross-anchor (citing year >= 1993)",
+        "N": 1667,
+        "n": 50,
+        "is_census": false,
+        "parser_k": 50,
+        "parser_p": 1.0,
+        "substantive_k": 11,
+        "substantive_p": 0.22,
+        "substantive_ci95": [
+          0.127539,
+          0.352415
+        ]
+      },
+      {
+        "code": "B",
+        "label": "Pre-1993 cross-anchor (citing year < 1993)",
+        "N": 301,
+        "n": 25,
+        "is_census": false,
+        "parser_k": 25,
+        "parser_p": 1.0,
+        "substantive_k": 17,
+        "substantive_p": 0.68,
+        "substantive_ci95": [
+          0.484103,
+          0.827948
+        ]
+      },
+      {
+        "code": "C",
+        "label": "Post-1993 plain-internal (citing year >= 1993)",
+        "N": 843,
+        "n": 50,
+        "is_census": false,
+        "parser_k": 50,
+        "parser_p": 1.0,
+        "substantive_k": 19,
+        "substantive_p": 0.38,
+        "substantive_ci95": [
+          0.258628,
+          0.518496
+        ]
+      },
+      {
+        "code": "D",
+        "label": "Pre-1993 plain-internal (citing year < 1993)",
+        "N": 2069,
+        "n": 25,
+        "is_census": false,
+        "parser_k": 25,
+        "parser_p": 1.0,
+        "substantive_k": 22,
+        "substantive_p": 0.88,
+        "substantive_ci95": [
+          0.700442,
+          0.958332
+        ]
+      },
+      {
+        "code": "E",
+        "label": "Internal faults (census)",
+        "N": 9,
+        "n": 9,
+        "is_census": true,
+        "parser_k": 9,
+        "parser_p": 1.0,
+        "substantive_k": 2,
+        "substantive_p": 0.222222,
+        "substantive_ci95": [
+          0.063225,
+          0.547411
+        ]
+      },
+      {
+        "code": "F",
+        "label": "Plain cross-anchor faults (census)",
+        "N": 56,
+        "n": 56,
+        "is_census": true,
+        "parser_k": 56,
+        "parser_p": 1.0,
+        "substantive_k": 35,
+        "substantive_p": 0.625,
+        "substantive_ci95": [
+          0.494054,
+          0.739898
+        ]
+      }
+    ]
+  },
+  "l3_pilot": {
+    "iri": "2001/311",
+    "citation": "311/2001 Z. z.",
+    "sections": "§ 62, § 76",
+    "module": "SkLaw.Rules.LabourCode",
+    "theorems_total": 44,
+    "general_theorems": 33,
+    "boundary_theorems": 11,
+    "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/"
+  },
+  "build_telemetry": {
+    "recorded_at_utc": "2026-12-10T22:53:14Z",
+    "lean_toolchain": "leanprover/lean4:v4.23.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "jobs": 2,
+    "cross_jobs": 1,
+    "act_shards": 161,
+    "cross_shards": 142,
+    "gap_shards": 114,
+    "rule_modules": 1,
+    "total_wall_seconds": 189.79,
+    "peak_child_rss_mb": 1324.4,
+    "phases_seconds": {
+      "layer1_2_core_s": 0.15,
+      "layer3_acts_s": 12.18,
+      "layer4_cross_s": 65.46,
+      "layer4b_gaps_s": 8.57,
+      "layer6_rules_s": 0.15,
+      "layer5_verify_s": 101.21,
+      "root_s": 2.07
+    }
+  },
+  "notable_cases": [
+    {
+      "iri": "2005/300",
+      "citation": "300/2005 Z. z.",
+      "name": "Trestný zákon (Criminal Code)",
+      "site": "§ 39 ods. 3 písm. a)",
+      "target": "§ 425 ods. 2",
+      "kind": "Plain-text internal fault",
+      "explanation": "Cites \"neľudskosti podľa § 425 ods. 2\" for extraordinary sentence reduction, but § 425 (Neľudskosť) has no ods. 2 — it is a single unnumbered paragraph.",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2005/300/"
+    },
+    {
+      "iri": "2005/300",
+      "citation": "300/2005 Z. z.",
+      "name": "Trestný zákon (Criminal Code)",
+      "site": "§ 135d ods. 1 písm. a)",
+      "target": "§ 135 ods. 2",
+      "kind": "Plain-text internal fault",
+      "explanation": "The active drug-quantity threshold definition cites \"v § 135 ods. 2\", but § 135 no longer exists in the consolidated Criminal Code after being replaced by § 135a–135d.",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2005/300/"
+    },
+    {
+      "iri": "2005/301",
+      "citation": "301/2005 Z. z.",
+      "name": "Trestný poriadok (Criminal Procedure Code)",
+      "site": "§ 567a ods. 1",
+      "target": "§ 12 ods. 1 písm. b)",
+      "kind": "Tagged internal fault",
+      "explanation": "Carries a broken Slov-Lex hyperlink pointing to #paragraf-12.odsek-1.pismeno-b, which does not exist in the consolidated statute.",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2005/301/"
+    },
+    {
+      "iri": "1976/50",
+      "citation": "50/1976 Zb.",
+      "name": "Stavebný zákon (1976 Building Act)",
+      "site": "526 active references",
+      "target": "Repealed statute",
+      "kind": "Repealed external reference",
+      "explanation": "The most frequently cited repealed statute in live Slovak law, still referenced 526 times across active laws, regulations, and footnotes.",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1976/50/"
+    }
+  ]
+}
